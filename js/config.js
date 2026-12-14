@@ -5,8 +5,8 @@ MV.CONFIG = {
   appName: 'Moestuinvriendje',
   defaultLang: 'nl',
   appwrite: {
-    endpoint: '',            // bv. https://cloud.appwrite.io/v1  of  https://appwrite.jouwdomein.nl/v1
-    projectId: '',           // Project ID uit de Appwrite console
+    endpoint: 'https://fra.cloud.appwrite.io/v1',            // bv. https://cloud.appwrite.io/v1  of  https://appwrite.jouwdomein.nl/v1
+    projectId: '6b1fec1d0002d9ecbb97',           // Project ID uit de Appwrite console
     databaseId: 'moestuin',  // wordt aangemaakt door appwrite/setup.mjs
     bucketId: 'photos',
     apiStyle: 'auto',        // 'auto' | 'tablesdb' (Appwrite 1.8+) | 'documents' (oudere/legacy API)

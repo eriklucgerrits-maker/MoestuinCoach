@@ -1,0 +1,11 @@
+/* ext3.css - versie 2.3. De klassen no-health / no-oauth worden door js/tweaks.js op <html> gezet (vlaggen bovenin dat bestand). */
+.no-health .doc-tabs,
+.no-health [data-act=idDiagnose],
+.no-health #view a.sos.small[href^="#/doctor?plant="]{display:none!important}
+.no-oauth .auth-card .social,
+.no-oauth .auth-card .or:has(+ .social){display:none!important}
+.pers-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-self:flex-start}
+/* inlogscherm op heel smalle schermen (iPhone SE 1e generatie, 320 px): kaart blijft binnen het scherm */
+.auth{grid-template-columns:minmax(0,440px);justify-content:center}
+.auth-card{min-width:0}
+.auth-card .seg>*{flex:1 1 0;min-width:0;padding-inline:8px}

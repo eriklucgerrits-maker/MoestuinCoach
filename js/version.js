@@ -1,11 +1,9 @@
 /* version.js - appversie. Verhoog 'v' bij elke release; de app vergelijkt dit met de versie op de server (updatebanner). */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.2.0', date: '2026-12-14',
+  v: '2.3.0', date: '2026-12-14',
   notes: {
-    nl: ['Rondleiding bij de eerste keer openen (met overslaan en volgende); opnieuw starten via Profiel.', 'Persoonlijk profiel: profielfoto, korte omschrijving en eigen kleur.', 'Deel je voortgang (of één plant) als plaatje via WhatsApp, Instagram, Facebook, X, LinkedIn of e-mail.',
-      'Weerkaart compacter: de 5-daagse voorspelling staat naast de temperatuur.', 'Demo starten in één tik via Beheer, Testlab of Profiel.'],
-    en: ['Guided tour on first launch (with skip and next); restart it from Profile.', 'Personal profile: photo, short description and your own colour.', 'Share your progress (or a single plant) as an image via WhatsApp, Instagram, Facebook, X, LinkedIn or email.',
-      'Compact weather card: the 5-day forecast sits next to the temperature.', 'Start a demo in one tap from Admin, Test lab or Profile.']
+    nl: ['Plantendokter heet nu Planten scanner: herken een plant aan blad, bloem of vrucht. “Wat is er mis?” (gezondheid) is tijdelijk verborgen.', 'Uitloggen staat nu bovenaan in Profiel, direct onder je naam en e-mailadres.', 'Doorgaan met Google en Apple is van het inlogscherm gehaald (werkte nog niet).'],
+    en: ['Plant doctor is now Plant scanner: identify a plant from a leaf, flower or fruit. “What’s wrong?” (health) is hidden for now.', 'Log out is now at the top of Profile, right under your name and email.', 'Continue with Google and Apple has been removed from the login screen (it did not work yet).']
   }
 };

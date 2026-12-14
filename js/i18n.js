@@ -1,4 +1,4 @@
-/* i18n.js - meertaligheid. Ingebouwde NL/EN teksten + overrides uit de database (beheer > vertalingen) + extra talen. */
+/* i18n.js - meertaligheid. Ingebouwde NL/EN teksten (+ i18n2.js) + overrides uit de database (beheer > vertalingen) + extra talen. */
 window.MV = window.MV || {};
 (function () {
   const NL = {
@@ -6,24 +6,20 @@ window.MV = window.MV || {};
     'common.search': 'Zoeken…', 'common.all': 'Alles', 'common.more': 'Meer', 'common.sure': 'Weet je het zeker?', 'common.undo': 'Ongedaan maken', 'common.noResults': 'Niets gevonden.',
     'nav.home': 'Home', 'nav.garden': 'Mijn tuin', 'nav.calendar': 'Kalender', 'nav.seeds': 'Zaaddoos', 'nav.doctor': 'Plantendokter', 'nav.settings': 'Profiel', 'nav.admin': 'Beheer',
     'greet.night': 'Nog wakker, {name}?', 'greet.morning': 'Goedemorgen, {name}', 'greet.afternoon': 'Goedemiddag, {name}', 'greet.evening': 'Goedenavond, {name}',
-    'demo.bar': 'Demo-modus: je gegevens blijven alleen op dit apparaat.',
+    'demo.bar': 'Demo-modus: gegevens blijven op dit apparaat',
     'boot.failTitle': 'Geen verbinding', 'boot.fail': 'De app kon de server niet bereiken.', 'boot.retry': 'Opnieuw proberen', 'boot.demo': 'Verbinding resetten (demo-modus)',
-    // auth & onboarding
     'auth.title': 'Jouw moestuinvriendje', 'auth.sub': 'Van zaadje tot oogst, stap voor stap.', 'auth.login': 'Inloggen', 'auth.register': 'Account maken', 'auth.name': 'Naam', 'auth.email': 'E-mailadres', 'auth.password': 'Wachtwoord (min. 8 tekens)',
-    'auth.logout': 'Uitloggen', 'auth.or': 'of', 'auth.google': 'Doorgaan met Google', 'auth.apple': 'Doorgaan met Apple', 'auth.startDemo': 'Start de demo', 'auth.demo': 'Demo-modus: geen wachtwoord nodig, alles blijft op dit apparaat.',
+    'auth.logout': 'Uitloggen', 'auth.or': 'of', 'auth.google': 'Doorgaan met Google', 'auth.apple': 'Doorgaan met Apple', 'auth.startDemo': 'Start leeg', 'auth.demo': 'Demo-modus: geen wachtwoord nodig, alles blijft op dit apparaat.',
     'auth.forgot': 'Wachtwoord vergeten?', 'auth.forgotSub': 'We sturen je een link om een nieuw wachtwoord te kiezen.', 'auth.forgotSend': 'Stuur link', 'auth.forgotSent': 'Als dit adres bestaat, is er een e-mail onderweg.', 'auth.resetTitle': 'Nieuw wachtwoord kiezen', 'auth.newPw': 'Nieuw wachtwoord (min. 8 tekens)', 'auth.resetDone': 'Wachtwoord gewijzigd. Log nu in.',
     'auth.errEmail': 'Vul een geldig e-mailadres in.', 'auth.errPw': 'Het wachtwoord moet minstens 8 tekens hebben.', 'auth.errCred': 'E-mail of wachtwoord klopt niet.', 'auth.errExists': 'Er bestaat al een account met dit e-mailadres.',
     'onb.welcome': 'Welkom!', 'onb.nameQ': 'Hoe mogen we je noemen?', 'onb.whereQ': 'Waar ligt je tuin?', 'onb.whereWhy': 'Voor lokaal weer en nachtvorst-waarschuwingen.', 'onb.gardenQ': 'Wat voor tuin heb je?',
     'onb.ready': 'Klaar om te zaaien!', 'onb.readySub': 'Je kunt je eerste plantvriendje nu starten.', 'onb.start': 'Naar mijn tuin',
     'loc.city': 'Zoek je plaats…', 'loc.none': 'Kies een provincie of zoek je plaats.', 'loc.pick': 'Kies eerst een locatie.', 'loc.mine': 'Mijn locatie', 'loc.denied': 'Locatie niet toegestaan.', 'loc.offline': 'Zoeken lukt nu niet.',
     'garden.grond': 'Volle grond', 'garden.grond.sub': 'Gewone moestuin', 'garden.bak': 'Moestuinbak', 'garden.bak.sub': 'Bak of vakken', 'garden.kas': 'Kas', 'garden.kas.sub': 'Kas of tunnelkas', 'garden.balkon': 'Balkon / potten', 'garden.balkon.sub': 'Potten en bakken',
-    // iOS
     'ios.why': 'Zet de app op je beginscherm, dan werken meldingen op iPhone en iPad betrouwbaar.', 'ios.how': 'Laat zien hoe', 'ios.title': 'Zet op beginscherm', 'ios.intro': 'In twee stappen staat Moestuinvriendje als app op je beginscherm:',
     'ios.s1': 'Tik in Safari op de deel-knop', 'ios.s2': 'Kies “Zet op beginscherm”', 'ios.addHome': 'Zet op beginscherm', 'ios.outro': 'Open de app daarna vanaf je beginscherm en zet meldingen aan.',
-    // home
-    'home.today': 'Vandaag te doen', 'home.nTasks': '{n} taken', 'home.allDone': 'Alles is bijgewerkt. Je plantjes zijn blij! 🎉', 'home.noPlants': 'Nog geen plantvriendjes. Start je eerste zaadje!', 'home.buddies': 'Mijn plantvriendjes', 'home.all': 'Alles', 'home.thisMonth': 'In {month}',
+    'home.today': 'Vandaag te doen', 'home.nTasks': '{n} taken', 'home.allDone': 'Alles is bijgewerkt. Je plantjes zijn blij!', 'home.noPlants': 'Nog geen plantvriendjes. Start je eerste zaadje!', 'home.buddies': 'Mijn plantvriendjes', 'home.all': 'Alles', 'home.thisMonth': 'In {month}',
     'sos.title': 'Noodhulp – scan mijn plant', 'sos.sub': 'Foto maken en direct een diagnose krijgen', 'sos.plant': 'Noodhulp voor deze plant',
-    // taken
     'task.sow': 'Zaaien', 'task.germinate': 'Is het zaadje gekiemd?', 'task.prick': 'Verspenen / overpotten', 'task.harden': 'Afharden (wennen aan buiten)', 'task.transplant': 'Uitplanten', 'task.thin': 'Uitdunnen', 'task.support': 'Steun plaatsen / opbinden',
     'task.harvest': 'Eerste oogst', 'task.water': 'Water geven', 'task.feed': 'Bijmesten', 'task.prune': 'Dieven / snoeien',
     'task.today': 'Vandaag', 'task.overdue': '{n} d. over tijd', 'task.late': 'Te laat! {n} dagen', 'task.inDays': 'Over {n} d. ({date})', 'task.waiting': 'Wacht tot na de nachtvorst (vanaf {date})',
@@ -37,11 +33,9 @@ window.MV = window.MV || {};
     'rescue.water': 'Geef nu langzaam water aan de voet tot de grond 5 cm diep vochtig is, liefst ’s ochtends.', 'rescue.feed': 'Geef een gift bijmesting (bv. tomaten- of plantenvoeding) en let op de dosering.', 'rescue.prune': 'Dief nu: haal zijscheuten in de bladoksels weg zodat de energie naar de vruchten gaat.',
     'checkin.date': 'Datum', 'checkin.note': 'Notitie (optioneel)', 'checkin.notePh': 'Bijv. 12 plantjes, mooi dik stengeltje…', 'checkin.takePhoto': 'Maak foto', 'checkin.choosePhoto': 'Kies foto', 'checkin.confirm': 'Bevestigen', 'checkin.withPhoto': 'Met foto of notitie',
     'toast.logged': 'Vastgelegd', 'toast.harvest': 'Eerste oogst! Geniet ervan.', 'toast.finished': 'Plant afgerond', 'toast.saved': 'Opgeslagen', 'toast.started': '{name} is gestart!',
-    // mood / fase
     'mood.happy': 'Blij', 'mood.thirsty': 'Dorstig', 'mood.attention': 'Aandacht nodig',
     'phase.germination': 'Ontkiemen', 'phase.pricking': 'Verspenen', 'phase.hardening': 'Afharden', 'phase.transplant': 'Uitplanten', 'phase.care': 'Verzorgen', 'phase.harvest': 'Oogsten', 'phase.done': 'Afgerond',
     'method.indoor': 'Binnen voorzaaien', 'method.indoor.sub': 'Vroeg starten op de vensterbank', 'method.direct': 'Direct buiten zaaien', 'method.direct.sub': 'Zaaien op de plek zelf',
-    // tuin
     'garden.active': 'Actief', 'garden.done': 'Afgerond', 'garden.new': 'Nieuwe plant', 'garden.empty': 'Je tuin is nog leeg. Tijd om te zaaien!', 'garden.emptyDone': 'Nog geen afgeronde planten.', 'garden.firstPlant': 'Start je eerste plant',
     'plant.notFound': 'Deze plant bestaat niet (meer).', 'plant.growth': 'Groei', 'plant.photo': 'Foto', 'plant.photos': 'Fotodagboek', 'plant.addPhoto': 'Foto toevoegen', 'plant.noPhotos': 'Nog geen foto’s. Maak er een bij elke mijlpaal!', 'plant.timelapse': 'Timelapse',
     'plant.rename': 'Naam wijzigen', 'plant.sownOn': 'gezaaid op {date}', 'plant.harvestExp': 'Verwachte oogst vanaf {date}', 'plant.now': 'Nu aan de beurt', 'plant.timeline': 'Tijdlijn', 'plant.care': 'Terugkerende verzorging',
@@ -50,34 +44,28 @@ window.MV = window.MV || {};
     'plant.harvestLog': 'Oogstlogboek', 'plant.addHarvest': 'Oogst registreren', 'plant.noHarvest': 'Nog niets geoogst.', 'plant.harvestEntry': 'Oogst', 'plant.amount': 'Hoeveelheid', 'plant.amountPh': 'Bijv. 350 g of 6 stuks',
     'plant.logbook': 'Logboek', 'plant.addNote': 'Notitie', 'plant.note': 'Notitie', 'plant.noLogs': 'Nog geen gebeurtenissen.', 'plant.doctorLog': 'Plantendokter', 'plant.finish': 'Plant afronden', 'plant.reopen': 'Heropenen', 'plant.delete': 'Verwijderen',
     'plant.finishConfirm': 'Is deze plant klaar? Hij verhuist naar “Afgerond”.', 'plant.deleteConfirm': '{name} en alle foto’s en notities verwijderen?', 'plant.delLogConfirm': 'Dit logboekitem verwijderen?', 'plant.undoConfirm': 'Deze bevestiging ongedaan maken? De planning past zich weer aan.',
-    // start
     'start.pick': 'Kies een groente', 'start.details': 'Jouw plantvriendje', 'start.name': 'Geef je plant een naam (optioneel)', 'start.method': 'Hoe start je?', 'start.date': 'Zaaidatum', 'start.seedFrom': 'Zaadje uit je zaaddoos', 'start.noSeed': '– geen –', 'start.preview': 'Zo ziet je planning eruit', 'start.go': 'Start mijn plantvriendje',
     'warn.frostDirect': 'Te vroeg: deze plant is vorstgevoelig. Wacht met buiten zaaien tot na {date}.', 'warn.offSeason': 'Let op: dit is geen gebruikelijke zaaimaand voor deze methode.', 'warn.noIndoor': 'Voorzaaien is voor dit gewas niet gebruikelijk.', 'warn.noDirect': 'Direct buiten zaaien is voor dit gewas niet gebruikelijk.',
-    // kalender
     'cal.question': 'Wat kan ik deze maand zaaien of oogsten?', 'cal.month': 'Maand', 'cal.sow_indoor': 'Binnen voorzaaien', 'cal.sow_outdoor': 'Buiten zaaien', 'cal.transplant': 'Uitplanten', 'cal.harvest': 'Oogsten', 'cal.none': 'Deze maand niets.', 'cal.crop': 'Gewas',
     'cal.showYear': 'Jaaroverzicht tonen', 'cal.hideYear': 'Jaaroverzicht verbergen', 'cal.frostNote': 'Vorstgevoelige planten pas na {date} naar buiten (IJsheiligen).',
-    // zaaddoos
     'seeds.intro': 'Registreer je zakjes zaad en start er direct een plantvriendje mee.', 'seeds.add': 'Zaad toevoegen', 'seeds.edit': 'Zaad bewerken', 'seeds.crop': 'Gewas', 'seeds.brand': 'Merk', 'seeds.variety': 'Ras', 'seeds.amount': 'Aantal zaadjes', 'seeds.expiry': 'Houdbaar tot', 'seeds.qty': '{n} zaadjes',
     'seeds.start': 'Starten', 'seeds.expired': 'Verlopen', 'seeds.soon': 'Bijna verlopen', 'seeds.until': 'Tot {date}', 'seeds.empty': 'Je zaaddoos is nog leeg.', 'seeds.delConfirm': 'Dit zakje verwijderen?',
-    // dokter
-    'doctor.title': 'Plantendokter', 'doctor.intro': 'Maak een foto van het probleem. Je krijgt een diagnose, de waarschijnlijke oorzaak en een stappenplan.', 'doctor.modeDemo': 'Foto-analyse staat uit (demo/offline). Je vraag wordt vergeleken met de ingebouwde kennisbank.', 'doctor.which': 'Welke plant?', 'doctor.general': 'Geen specifieke plant',
+    'doctor.title': 'Plantendokter', 'doctor.intro': 'Maak een foto van het probleem. Je krijgt een diagnose, de waarschijnlijke oorzaak en een stappenplan.', 'doctor.modeDemo': 'Foto-analyse staat uit (demo/offline). Je vraag wordt vergeleken met de ingebouwde kennisbank.', 'doctor.which': 'Welke plant?', 'doctor.general': 'Algemeen',
     'doctor.cropOpt': 'Gewas (optioneel)', 'doctor.photo': 'Foto van het probleem', 'doctor.question': 'Wat zie je? (optioneel)', 'doctor.questionPh': 'Bijv. de onderste bladeren worden geel en krullen…', 'doctor.scan': 'Scan mijn plant', 'doctor.needInput': 'Voeg een foto toe of beschrijf het probleem.',
     'doctor.analysing': 'Je plantendokter kijkt mee…', 'doctor.cause': 'Waarschijnlijke oorzaak', 'doctor.steps': 'Wat ga je doen?', 'doctor.prevent': 'Voorkomen', 'doctor.confidence': 'Zekerheid: {n}%', 'doctor.saved': 'Opgeslagen in het logboek van je plant.', 'doctor.again': 'Nieuwe scan',
     'doctor.error': 'De AI-dokter is nu niet bereikbaar; antwoord uit de kennisbank.', 'doctor.demoNote': 'Dit antwoord komt uit de ingebouwde kennisbank, niet uit je foto.', 'doctor.unknown': 'Nog niet duidelijk', 'doctor.unknownCause': 'Zonder foto-analyse is het lastig te zeggen. Controleer de basis.',
     'doctor.generic1': 'Controleer de vochtigheid van de grond (3 cm diep).', 'doctor.generic2': 'Kijk onder de bladeren naar beestjes, webjes of vlekken.', 'doctor.generic3': 'Verwijder zwaar aangetaste bladeren en maak een foto om de ontwikkeling te volgen.',
     'doctor.sym.yellow': 'Gele bladeren', 'doctor.sym.spots': 'Bruine vlekken', 'doctor.sym.holes': 'Gaten in bladeren (slakken)', 'doctor.sym.aphids': 'Luizen of plakkerig blad', 'doctor.sym.wilt': 'Plant hangt slap', 'doctor.sym.white': 'Wit poeder op blad (meeldauw)',
+    'doctor.kind.pest': 'Een plaag knabbelt of zuigt aan je plant.', 'doctor.kind.disease': 'Waarschijnlijk een schimmel- of bladziekte, vaak bij vochtig weer.', 'doctor.kind.cultural': 'Meestal een teeltprobleem: water, temperatuur of voeding.',
     'sev.low': 'Rustig aan', 'sev.medium': 'Pak het aan', 'sev.high': 'Urgent', 'cat.nutrient': 'Voeding', 'cat.pest': 'Plaag', 'cat.disease': 'Ziekte', 'cat.water': 'Water', 'cat.light': 'Licht', 'cat.temperature': 'Temperatuur', 'cat.other': 'Overig', 'cat.healthy': 'Gezond',
     'ai.crop': 'Gewas', 'ai.phase': 'Groeifase', 'ai.days': 'Dagen sinds zaaien', 'ai.garden': 'Tuintype', 'ai.recent': 'Recente verzorging', 'ai.weather': 'Weer vandaag', 'ai.question': 'Vraag van de gebruiker', 'ai.noQuestion': 'Geen specifieke vraag; beoordeel de foto.',
-    // weer & meldingen
     'alert.frost.title': 'Nachtvorst op komst', 'alert.frost': 'Op {date} wordt het {value} °C. Zet vorstgevoelige plantjes binnen of dek ze af.', 'alert.groundfrost.title': 'Kans op grondvorst', 'alert.groundfrost': 'Op {date} koelt het af tot {value} °C. Dek jonge plantjes af.',
     'alert.heat.title': 'Hittegolf', 'alert.heat': 'Op {date} wordt het {value} °C. Geef extra water (ochtend of avond) en schaduw aan bladgroenten.', 'alert.warm.title': 'Warm weer', 'alert.warm': 'Op {date} wordt het {value} °C. Check de vochtigheid van de grond.',
     'alert.wind.title': 'Harde wind', 'alert.wind': 'Windstoten tot {value} km/u op {date}. Zet potten en hoge planten vast.', 'alert.ijsheiligen.title': 'IJsheiligen', 'alert.ijsheiligen': 'Tot en met 15 mei kan nog nachtvorst komen. Plant vorstgevoelige groenten (tomaat, courgette, komkommer…) pas daarna uit.', 'alert.affected': 'Let op: {names}.',
     'notif.title': 'Meldingen', 'notif.desc': 'Herinneringen voor verzorging, te-laat-meldingen met spoedadvies en weerswaarschuwingen.', 'notif.status': 'Status', 'notif.granted': 'Aan', 'notif.denied': 'Geblokkeerd', 'notif.default': 'Nog niet gevraagd', 'notif.unsupported': 'Niet ondersteund',
     'notif.enable': 'Meldingen aanzetten', 'notif.on': 'Meldingen staan aan', 'notif.test': 'Testmelding', 'notif.testBody': 'Dit is een testmelding. Je plantvriendjes zeggen hoi!', 'notif.late': '{plant} heeft hulp nodig',
-    // instellingen
     'settings.profile': 'Profiel', 'settings.language': 'Taal', 'settings.garden': 'Type tuin', 'settings.location': 'Locatie', 'settings.account': 'Account', 'settings.export': 'Mijn gegevens exporteren', 'settings.reset': 'Demo-gegevens wissen', 'settings.resetConfirm': 'Alle demo-gegevens op dit apparaat wissen?',
     'settings.mode.local': 'Demo-modus (lokaal)', 'settings.mode.appwrite': 'Verbonden met Appwrite', 'conn.title': 'Verbinding', 'conn.desc': 'Koppel Appwrite en de AI-dokter. Wordt lokaal in deze browser bewaard.', 'conn.aiMode': 'AI-modus', 'conn.keyWarn': 'alleen voor testen', 'conn.save': 'Opslaan en herladen', 'conn.clear': 'Terug naar demo',
-    // kweektips
     'sun.full': 'Volle zon', 'sun.partial': 'Zon tot halfschaduw', 'soil.rich': 'Voedselrijke, humusrijke grond', 'soil.light': 'Losse, luchtige grond', 'soil.lime': 'Voedzaam en kalkrijk', 'soil.standard': 'Gewone tuingrond of potgrond',
     'hardy.tender': 'Vorstgevoelig: pas na de IJsheiligen naar buiten', 'hardy.semi': 'Verdraagt lichte vorst', 'hardy.hardy': 'Winterhard',
     'light.any': 'Lichtbehoefte bij kieming: niet kritisch.', 'light.light': 'Lichtkiemer: zaad nauwelijks of niet afdekken.', 'light.dark': 'Donkerkiemer: zaad goed afdekken met grond.',
@@ -86,7 +74,6 @@ window.MV = window.MV || {};
     'tip.harden': 'Zet de plantjes ongeveer {harden} dagen lang overdag steeds langer buiten (beschut), ’s nachts nog binnen. Zo wennen ze aan zon, wind en kou.',
     'tip.transplant': 'Plantafstand {spacing} cm. Grond: {soil}. Zon: {sun}.', 'tip.frost': 'Pas uitplanten na de laatste nachtvorst; heb je haast, dek af met fleece.', 'tip.balcony': 'Op balkon: kies een pot van minstens 10 liter en zet hem beschut tegen wind.',
     'tip.water': 'Controleer elke {water} dagen de vochtigheid en geef water aan de voet, liefst ’s ochtends.', 'tip.feed': 'Geef om de {feed} dagen een gift bijmesting zodra de plant is aangeslagen.', 'tip.prune': 'Dief regelmatig de zijscheuten en verwijder verwelkte bladeren.', 'tip.support': 'Geef steun (stok, touw of klimrek) en bind de plant los op.', 'tip.harvestMore': 'Oogst regelmatig; dat stimuleert veel gewassen om door te blijven produceren.',
-    // beheer
     'admin.noAccess': 'Alleen beheerders hebben toegang tot deze pagina.', 'admin.tab.crops': 'Groenten', 'admin.tab.translations': 'Vertalingen', 'admin.tab.users': 'Gebruikers', 'admin.tab.stats': 'Statistieken', 'admin.tab.settings': 'Instellingen',
     'admin.newCrop': 'Nieuw gewas', 'admin.import': 'Importeren', 'admin.cropsCount': '{n} gewassen', 'admin.group': 'Groep', 'admin.basics': 'Basis', 'admin.species': 'Soort (basis)', 'admin.tags': 'Tags (komma): gebruikt voor buren', 'admin.enabled': 'Zichtbaar in de app', 'admin.texts': 'Teksten per taal', 'admin.name': 'Naam', 'admin.tip': 'Kweektip', 'admin.harvestTip': 'Oogsttip',
     'admin.months': 'Maanden', 'admin.params': 'Kweekparameters', 'admin.depth': 'Zaaidiepte (cm)', 'admin.germDays': 'Kiemduur (dagen)', 'admin.germTemp': 'Kiemtemperatuur (°C)', 'admin.prickDays': 'Dagen tot verspenen', 'admin.transDays': 'Dagen tot uitplanten', 'admin.harvDays': 'Dagen tot oogst', 'admin.waterDays': 'Waterfrequentie (dagen)', 'admin.feedDays': 'Bijmesten (dagen)', 'admin.spacing': 'Plantafstand (cm)',
@@ -95,19 +82,18 @@ window.MV = window.MV || {};
     'admin.importConfirm': 'Importeren: {n} nieuw, {u} bijwerken. Doorgaan?', 'admin.imported': '{n} gewassen verwerkt.', 'admin.tSearch': 'Zoek sleutel of tekst…', 'admin.onlyMissing': 'Alleen ontbrekende', 'admin.languages': 'Talen', 'admin.addLang': 'Taal toevoegen', 'admin.delLang': 'Deze taal verwijderen? Opgeslagen vertalingen blijven bewaard.',
     'admin.langHint': 'Tip: vertaal groentenamen en tips in het gewassen-formulier of via CSV-kolommen als name_de, tip_de.', 'admin.key': 'Sleutel', 'admin.users': 'Gebruikers ({n})', 'admin.joined': 'Aangemeld', 'admin.usersHint': 'Beheerder maak je in de Appwrite console: gebruiker > Labels > “admin”.',
     'admin.kUsers': 'Gebruikers', 'admin.kPlants': 'Planten', 'admin.kQueries': 'AI-vragen', 'admin.kQ30': 'AI-vragen (30 d.)', 'admin.topQuestions': 'Veelgebruikte woorden in AI-vragen', 'admin.topCategories': 'Soorten problemen', 'admin.topDiagnoses': 'Meest gestelde diagnoses', 'admin.topCrops': 'Gewassen met de meeste vragen', 'admin.popularCrops': 'Populairste gewassen', 'admin.noData': 'Nog geen gegevens.',
-    'admin.climate': 'Klimaat', 'admin.climateHint': 'Laatste vorstdatum (MM-DD). Vorstgevoelige planten worden pas daarna uitgeplant.', 'admin.frostDate': 'Laatste nachtvorst (volle grond)', 'admin.kasDate': 'Laatste vorst (kas)', 'admin.data': 'Gegevens', 'admin.exportAll': 'Alles exporteren (JSON)', 'admin.reseed': 'Gewassen terugzetten naar standaard', 'admin.reseedConfirm': 'Alle gewassen terugzetten naar de standaardlijst?',
-    'group.vruchtgewas': 'Vruchtgroenten', 'group.bladgewas': 'Bladgroenten', 'group.wortelgewas': 'Wortel & knol', 'group.peulvrucht': 'Peulvruchten', 'group.koolgewas': 'Koolsoorten', 'group.bolgewas': 'Ui & prei', 'group.fruit': 'Fruit', 'group.kruid': 'Kruiden'
+    'admin.climate': 'Klimaat', 'admin.climateHint': 'Laatste vorstdatum (MM-DD). Vorstgevoelige planten worden pas daarna uitgeplant.', 'admin.frostDate': 'Laatste nachtvorst (volle grond)', 'admin.kasDate': 'Laatste vorst (kas)', 'admin.data': 'Gegevens', 'admin.exportAll': 'Alles exporteren (JSON)', 'admin.reseed': 'Standaardgewassen bijwerken', 'admin.reseedConfirm': 'De 50 standaardgewassen terugzetten of bijwerken met de nieuwste kennisbank? Eigen wijzigingen aan die 50 gewassen worden overschreven.',
+    'group.vruchtgewas': 'Vruchtgroenten', 'group.bladgewas': 'Bladgroenten', 'group.wortelgewas': 'Wortel & knol', 'group.peulvrucht': 'Peulvruchten', 'group.koolgewas': 'Koolsoorten', 'group.bolgewas': 'Ui, prei & venkel', 'group.fruit': 'Fruit', 'group.kruid': 'Kruiden'
   };
-
   const EN = {
     'common.ok': 'OK', 'common.cancel': 'Cancel', 'common.close': 'Close', 'common.save': 'Save', 'common.delete': 'Delete', 'common.change': 'Change', 'common.next': 'Next', 'common.back': 'Back',
     'common.search': 'Search…', 'common.all': 'All', 'common.more': 'More', 'common.sure': 'Are you sure?', 'common.undo': 'Undo', 'common.noResults': 'Nothing found.',
     'nav.home': 'Home', 'nav.garden': 'My garden', 'nav.calendar': 'Calendar', 'nav.seeds': 'Seed box', 'nav.doctor': 'Plant doctor', 'nav.settings': 'Profile', 'nav.admin': 'Admin',
     'greet.night': 'Still up, {name}?', 'greet.morning': 'Good morning, {name}', 'greet.afternoon': 'Good afternoon, {name}', 'greet.evening': 'Good evening, {name}',
-    'demo.bar': 'Demo mode: your data stays on this device only.',
+    'demo.bar': 'Demo mode: data stays on this device',
     'boot.failTitle': 'No connection', 'boot.fail': 'The app could not reach the server.', 'boot.retry': 'Try again', 'boot.demo': 'Reset connection (demo mode)',
     'auth.title': 'Your veggie buddy', 'auth.sub': 'From seed to harvest, step by step.', 'auth.login': 'Log in', 'auth.register': 'Create account', 'auth.name': 'Name', 'auth.email': 'Email address', 'auth.password': 'Password (min. 8 characters)',
-    'auth.logout': 'Log out', 'auth.or': 'or', 'auth.google': 'Continue with Google', 'auth.apple': 'Continue with Apple', 'auth.startDemo': 'Start the demo', 'auth.demo': 'Demo mode: no password needed, everything stays on this device.',
+    'auth.logout': 'Log out', 'auth.or': 'or', 'auth.google': 'Continue with Google', 'auth.apple': 'Continue with Apple', 'auth.startDemo': 'Start empty', 'auth.demo': 'Demo mode: no password needed, everything stays on this device.',
     'auth.forgot': 'Forgot password?', 'auth.forgotSub': 'We will email you a link to choose a new password.', 'auth.forgotSend': 'Send link', 'auth.forgotSent': 'If this address exists, an email is on its way.', 'auth.resetTitle': 'Choose a new password', 'auth.newPw': 'New password (min. 8 characters)', 'auth.resetDone': 'Password changed. Please log in.',
     'auth.errEmail': 'Enter a valid email address.', 'auth.errPw': 'Password must be at least 8 characters.', 'auth.errCred': 'Email or password is incorrect.', 'auth.errExists': 'An account with this email already exists.',
     'onb.welcome': 'Welcome!', 'onb.nameQ': 'What should we call you?', 'onb.whereQ': 'Where is your garden?', 'onb.whereWhy': 'For local weather and frost warnings.', 'onb.gardenQ': 'What kind of garden do you have?',
@@ -116,7 +102,7 @@ window.MV = window.MV || {};
     'garden.grond': 'Open ground', 'garden.grond.sub': 'Regular vegetable plot', 'garden.bak': 'Raised bed', 'garden.bak.sub': 'Bed or square-foot boxes', 'garden.kas': 'Greenhouse', 'garden.kas.sub': 'Greenhouse or polytunnel', 'garden.balkon': 'Balcony / pots', 'garden.balkon.sub': 'Pots and planters',
     'ios.why': 'Add the app to your home screen so notifications work reliably on iPhone and iPad.', 'ios.how': 'Show me how', 'ios.title': 'Add to Home Screen', 'ios.intro': 'Two steps to get Veggie Buddy on your home screen:',
     'ios.s1': 'In Safari, tap the Share button', 'ios.s2': 'Choose “Add to Home Screen”', 'ios.addHome': 'Add to Home Screen', 'ios.outro': 'Then open the app from your home screen and turn on notifications.',
-    'home.today': 'To do today', 'home.nTasks': '{n} tasks', 'home.allDone': 'All caught up. Your plants are happy! 🎉', 'home.noPlants': 'No plant buddies yet. Start your first seed!', 'home.buddies': 'My plant buddies', 'home.all': 'All', 'home.thisMonth': 'In {month}',
+    'home.today': 'To do today', 'home.nTasks': '{n} tasks', 'home.allDone': 'All caught up. Your plants are happy!', 'home.noPlants': 'No plant buddies yet. Start your first seed!', 'home.buddies': 'My plant buddies', 'home.all': 'All', 'home.thisMonth': 'In {month}',
     'sos.title': 'Emergency help – scan my plant', 'sos.sub': 'Take a photo and get a diagnosis right away', 'sos.plant': 'Emergency help for this plant',
     'task.sow': 'Sow', 'task.germinate': 'Has it germinated?', 'task.prick': 'Prick out / pot on', 'task.harden': 'Harden off (get used to outdoors)', 'task.transplant': 'Plant out', 'task.thin': 'Thin out', 'task.support': 'Add support / tie up',
     'task.harvest': 'First harvest', 'task.water': 'Water', 'task.feed': 'Feed', 'task.prune': 'Side-shoot / prune',
@@ -148,12 +134,13 @@ window.MV = window.MV || {};
     'cal.showYear': 'Show year overview', 'cal.hideYear': 'Hide year overview', 'cal.frostNote': 'Plant frost-tender crops outside only after {date} (Ice Saints).',
     'seeds.intro': 'Register your seed packets and start a plant buddy straight from them.', 'seeds.add': 'Add seeds', 'seeds.edit': 'Edit seeds', 'seeds.crop': 'Crop', 'seeds.brand': 'Brand', 'seeds.variety': 'Variety', 'seeds.amount': 'Number of seeds', 'seeds.expiry': 'Best before', 'seeds.qty': '{n} seeds',
     'seeds.start': 'Start', 'seeds.expired': 'Expired', 'seeds.soon': 'Expires soon', 'seeds.until': 'Until {date}', 'seeds.empty': 'Your seed box is empty.', 'seeds.delConfirm': 'Delete this packet?',
-    'doctor.title': 'Plant doctor', 'doctor.intro': 'Take a photo of the problem. You get a diagnosis, the likely cause and an action plan.', 'doctor.modeDemo': 'Photo analysis is off (demo/offline). Your question is matched against the built-in knowledge base.', 'doctor.which': 'Which plant?', 'doctor.general': 'No specific plant',
+    'doctor.title': 'Plant doctor', 'doctor.intro': 'Take a photo of the problem. You get a diagnosis, the likely cause and an action plan.', 'doctor.modeDemo': 'Photo analysis is off (demo/offline). Your question is matched against the built-in knowledge base.', 'doctor.which': 'Which plant?', 'doctor.general': 'General',
     'doctor.cropOpt': 'Crop (optional)', 'doctor.photo': 'Photo of the problem', 'doctor.question': 'What do you see? (optional)', 'doctor.questionPh': 'E.g. the lower leaves turn yellow and curl…', 'doctor.scan': 'Scan my plant', 'doctor.needInput': 'Add a photo or describe the problem.',
     'doctor.analysing': 'Your plant doctor is taking a look…', 'doctor.cause': 'Likely cause', 'doctor.steps': 'What to do', 'doctor.prevent': 'Prevention', 'doctor.confidence': 'Confidence: {n}%', 'doctor.saved': 'Saved in your plant’s logbook.', 'doctor.again': 'New scan',
     'doctor.error': 'The AI doctor is unreachable; answer from the knowledge base.', 'doctor.demoNote': 'This answer comes from the built-in knowledge base, not from your photo.', 'doctor.unknown': 'Not clear yet', 'doctor.unknownCause': 'Without photo analysis it is hard to say. Check the basics.',
     'doctor.generic1': 'Check soil moisture (3 cm deep).', 'doctor.generic2': 'Look under the leaves for bugs, webs or spots.', 'doctor.generic3': 'Remove badly affected leaves and take a photo to track progress.',
     'doctor.sym.yellow': 'Yellow leaves', 'doctor.sym.spots': 'Brown spots', 'doctor.sym.holes': 'Holes in leaves (slugs)', 'doctor.sym.aphids': 'Aphids or sticky leaves', 'doctor.sym.wilt': 'Plant is wilting', 'doctor.sym.white': 'White powder on leaves (mildew)',
+    'doctor.kind.pest': 'A pest is nibbling or sucking at your plant.', 'doctor.kind.disease': 'Probably a fungal or leaf disease, often in damp weather.', 'doctor.kind.cultural': 'Usually a growing issue: water, temperature or feeding.',
     'sev.low': 'Take it easy', 'sev.medium': 'Act soon', 'sev.high': 'Urgent', 'cat.nutrient': 'Nutrients', 'cat.pest': 'Pest', 'cat.disease': 'Disease', 'cat.water': 'Water', 'cat.light': 'Light', 'cat.temperature': 'Temperature', 'cat.other': 'Other', 'cat.healthy': 'Healthy',
     'ai.crop': 'Crop', 'ai.phase': 'Growth phase', 'ai.days': 'Days since sowing', 'ai.garden': 'Garden type', 'ai.recent': 'Recent care', 'ai.weather': 'Weather today', 'ai.question': 'User question', 'ai.noQuestion': 'No specific question; assess the photo.',
     'alert.frost.title': 'Night frost coming', 'alert.frost': 'On {date} it drops to {value} °C. Bring frost-tender plants inside or cover them.', 'alert.groundfrost.title': 'Chance of ground frost', 'alert.groundfrost': 'On {date} it cools to {value} °C. Cover young plants.',
@@ -179,10 +166,9 @@ window.MV = window.MV || {};
     'admin.importConfirm': 'Import: {n} new, {u} to update. Continue?', 'admin.imported': '{n} crops processed.', 'admin.tSearch': 'Search key or text…', 'admin.onlyMissing': 'Missing only', 'admin.languages': 'Languages', 'admin.addLang': 'Add language', 'admin.delLang': 'Delete this language? Saved translations are kept.',
     'admin.langHint': 'Tip: translate crop names and tips in the crop form or via CSV columns like name_de, tip_de.', 'admin.key': 'Key', 'admin.users': 'Users ({n})', 'admin.joined': 'Joined', 'admin.usersHint': 'Make someone an admin in the Appwrite console: user > Labels > “admin”.',
     'admin.kUsers': 'Users', 'admin.kPlants': 'Plants', 'admin.kQueries': 'AI questions', 'admin.kQ30': 'AI questions (30 d.)', 'admin.topQuestions': 'Common words in AI questions', 'admin.topCategories': 'Problem types', 'admin.topDiagnoses': 'Most frequent diagnoses', 'admin.topCrops': 'Crops with most questions', 'admin.popularCrops': 'Most popular crops', 'admin.noData': 'No data yet.',
-    'admin.climate': 'Climate', 'admin.climateHint': 'Last frost date (MM-DD). Frost-tender plants are only planned out after it.', 'admin.frostDate': 'Last night frost (open ground)', 'admin.kasDate': 'Last frost (greenhouse)', 'admin.data': 'Data', 'admin.exportAll': 'Export everything (JSON)', 'admin.reseed': 'Reset crops to defaults', 'admin.reseedConfirm': 'Reset all crops to the default list?',
-    'group.vruchtgewas': 'Fruiting veg', 'group.bladgewas': 'Leafy veg', 'group.wortelgewas': 'Roots & bulbs', 'group.peulvrucht': 'Legumes', 'group.koolgewas': 'Brassicas', 'group.bolgewas': 'Onion & leek', 'group.fruit': 'Fruit', 'group.kruid': 'Herbs'
+    'admin.climate': 'Climate', 'admin.climateHint': 'Last frost date (MM-DD). Frost-tender plants are only planned out after it.', 'admin.frostDate': 'Last night frost (open ground)', 'admin.kasDate': 'Last frost (greenhouse)', 'admin.data': 'Data', 'admin.exportAll': 'Export everything (JSON)', 'admin.reseed': 'Update default crops', 'admin.reseedConfirm': 'Reset or update the 50 default crops with the latest knowledge base? Your own edits to those 50 crops will be overwritten.',
+    'group.vruchtgewas': 'Fruiting veg', 'group.bladgewas': 'Leafy veg', 'group.wortelgewas': 'Roots & bulbs', 'group.peulvrucht': 'Legumes', 'group.koolgewas': 'Brassicas', 'group.bolgewas': 'Onion, leek & fennel', 'group.fruit': 'Fruit', 'group.kruid': 'Herbs'
   };
-
   const DEF = { nl: NL, en: EN };
   const I = MV.i18n = {
     lang: 'nl', DEF, over: {}, langs: [{ code: 'nl', name: 'Nederlands' }, { code: 'en', name: 'English' }],
@@ -191,14 +177,11 @@ window.MV = window.MV || {};
     setLang(l) { if (!l) return; I.lang = l; localStorage.setItem('mv.lang', l); },
     setLanguages(arr) { if (Array.isArray(arr) && arr.length) I.langs = arr; },
     languages() { return I.langs; },
+    extend(nl, en) { Object.assign(NL, nl); Object.assign(EN, en); },
     setOverrides(docs) { I.over = {}; (docs || []).forEach((d) => { const v = d.values || {}; Object.keys(v).forEach((l) => { (I.over[l] = I.over[l] || {})[d.key] = v[l]; }); }); },
     isOverride(l, k) { return !!(I.over[l] && I.over[l][k]); },
     raw(l, k) { return (I.over[l] && I.over[l][k]) || (DEF[l] && DEF[l][k]) || ''; },
-    t(key, p) {
-      let s = I.raw(I.lang, key) || I.raw('en', key) || I.raw('nl', key) || key;
-      if (p) s = s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m));
-      return s;
-    },
+    t(key, p) { let s = I.raw(I.lang, key) || I.raw('en', key) || I.raw('nl', key) || key; if (p) s = s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m)); return s; },
     allKeys() { const s = new Set(Object.keys(NL)); Object.keys(EN).forEach((k) => s.add(k)); Object.keys(I.over).forEach((l) => Object.keys(I.over[l]).forEach((k) => s.add(k))); return Array.from(s).sort(); }
   };
 })();

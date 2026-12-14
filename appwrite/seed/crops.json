@@ -65,6 +65,42 @@
     "nl": "Oogst de hele krop of pluk losse bladeren; bind de krop enkele dagen vooraf samen voor mildere smaak.",
     "en": "Harvest the whole head or pick single leaves; tie the head together a few days before for a milder taste."
    },
+   "family": "composieten",
+   "difficulty": 2,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 8,
+   "succession": 0,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "doorschieten",
+    "grauwe-schimmel"
+   ],
+   "intro": {
+    "nl": "Stevige herfstgroente die goed tegen kou kan. Zaai pas na half mei voor zomerteelt.",
+    "en": "Sturdy autumn vegetable that handles cold well. For summer crops sow only after mid-May."
+   },
+   "storage": {
+    "nl": "In een doek 4-5 dagen in de koelkast.",
+    "en": "In a cloth 4-5 days in the fridge."
+   },
+   "use": {
+    "nl": "Rauw in salade of gestoofd (stamppot).",
+    "en": "Raw in salad or cooked (mash)."
+   },
+   "fun": {
+    "nl": "Andijvie is familie van sla en witlof.",
+    "en": "Endive is related to lettuce and chicory."
+   },
+   "yield": {
+    "nl": "1 krop per plant",
+    "en": "1 head per plant"
+   },
+   "desc": {
+    "nl": "Krulandijvie: stevige, licht bittere bladgroente voor zomer en herfst. Bind de krop enkele dagen voor de oogst samen voor een mildere kern.",
+    "en": "Curly endive: sturdy, slightly bitter leaf for summer and autumn. Tie the head together a few days before harvest for a milder heart."
+   },
    "id": "andijvie",
    "name": {
     "nl": "Andijvie",
@@ -129,6 +165,41 @@
    "harvest_tip": {
     "nl": "Oogst als de schil glanzend is en iets meegeeft; snij met een stukje steel.",
     "en": "Harvest when the skin is glossy and gives slightly; cut with a bit of stem."
+   },
+   "family": "nachtschade",
+   "difficulty": 3,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 15,
+   "succession": 0,
+   "problems": [
+    "spint",
+    "bladluis",
+    "witte-vlieg"
+   ],
+   "intro": {
+    "nl": "Prachtig maar veeleisend: warmte, beschutting en geduld zijn nodig. Het beste in de kas.",
+    "en": "Beautiful but demanding: needs warmth, shelter and patience. Best in a greenhouse."
+   },
+   "storage": {
+    "nl": "Koel (10-12 °C) en maximaal een week; niet in de vrieskist.",
+    "en": "Cool (10-12 °C) and at most a week; do not freeze raw."
+   },
+   "use": {
+    "nl": "Gegrild, gebakken, in moussaka of baba ganoush.",
+    "en": "Grilled, fried, in moussaka or baba ganoush."
+   },
+   "fun": {
+    "nl": "Aubergines zijn familie van tomaat en aardappel.",
+    "en": "Aubergines are related to tomato and potato."
+   },
+   "yield": {
+    "nl": "4-8 vruchten per plant",
+    "en": "4-8 fruits per plant"
+   },
+   "desc": {
+    "nl": "Klassieke paarse aubergine met glanzende vrucht; kies in Nederland een vroeg ras voor kas of beschutte plek.",
+    "en": "Classic purple aubergine with glossy fruit; in the Netherlands choose an early variety for greenhouse or a sheltered spot."
    },
    "id": "aubergine",
    "name": {
@@ -199,6 +270,42 @@
    "harvest_tip": {
     "nl": "Oogst als de kop stevig en gesloten is, voordat de roosjes uit elkaar gaan.",
     "en": "Harvest when the head is firm and tight, before the florets separate."
+   },
+   "family": "kruisbloemigen",
+   "difficulty": 2,
+   "ph": "6.5-7.5",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "koolwitje",
+    "koolvlieg",
+    "knolvoet",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Vraagt gelijkmatig vocht en een voedselrijke grond. Bescherm de kop tegen zon voor een zuivere kleur.",
+    "en": "Needs even moisture and rich soil. Shade the head from the sun for a pure colour."
+   },
+   "storage": {
+    "nl": "Een week in de koelkast; blancheren en invriezen.",
+    "en": "A week in the fridge; blanch and freeze."
+   },
+   "use": {
+    "nl": "Gestoomd, geroosterd, als rijst of in soep.",
+    "en": "Steamed, roasted, as rice or in soup."
+   },
+   "fun": {
+    "nl": "Bloemkool is dezelfde soort als boerenkool en broccoli.",
+    "en": "Cauliflower is the same species as kale and broccoli."
+   },
+   "yield": {
+    "nl": "1 kop (500-1000 g)",
+    "en": "1 head (500-1000 g)"
+   },
+   "desc": {
+    "nl": "Witte bloemkool; vouw bij hitte bladeren over de kop voor een zuivere kleur.",
+    "en": "White cauliflower; fold leaves over the head in the heat for a pure colour."
    },
    "id": "bloemkool",
    "name": {
@@ -272,6 +379,43 @@
     "nl": "Snijd de hoofdknop met 10 cm steel; oogst daarna doorlopend de zijscheuten.",
     "en": "Cut the main head with 10 cm of stem; then keep harvesting side shoots."
    },
+   "family": "kruisbloemigen",
+   "difficulty": 2,
+   "ph": "6.5-7.5",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "koolwitje",
+    "koolvlieg",
+    "knolvoet",
+    "bladluis",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Voedzaam en productief: na de hoofdkop volgen weken zijscheuten. Houdt van kalkrijke grond en koele omstandigheden.",
+    "en": "Nutritious and productive: after the main head come weeks of side shoots. Likes limey soil and cool conditions."
+   },
+   "storage": {
+    "nl": "3-5 dagen in de koelkast; blancheren en invriezen.",
+    "en": "3-5 days in the fridge; blanch and freeze."
+   },
+   "use": {
+    "nl": "Gestoomd, geroerbakt, in soep of rauw.",
+    "en": "Steamed, stir-fried, in soup or raw."
+   },
+   "fun": {
+    "nl": "Broccoli, bloemkool, boerenkool en spruitjes zijn dezelfde plantensoort.",
+    "en": "Broccoli, cauliflower, kale and sprouts are the same species."
+   },
+   "yield": {
+    "nl": "1 hoofdkop (300-500 g) + zijscheuten",
+    "en": "1 main head (300-500 g) + side shoots"
+   },
+   "desc": {
+    "nl": "Groene broccoli met één stevige hoofdkop en veel zijscheuten: een lange oogstperiode.",
+    "en": "Green broccoli with one firm main head and plenty of side shoots: a long harvest."
+   },
    "id": "broccoli",
    "name": {
     "nl": "Broccoli",
@@ -339,6 +483,41 @@
     "nl": "Oogst jong (15-20 cm): beste smaak en de plant blijft nieuwe vruchten zetten.",
     "en": "Harvest young (15-20 cm): best taste, and the plant keeps setting new fruit."
    },
+   "family": "pompoenachtigen",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "heavy",
+   "pot_l": 30,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "slakken",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Supervruchtbaar en vergevingsgezind: een of twee planten voeden een gezin. Heeft ruimte, zon en veel water nodig.",
+    "en": "Very productive and forgiving: one or two plants feed a family. Needs space, sun and plenty of water."
+   },
+   "storage": {
+    "nl": "Ongeveer een week in de koelkast; geraspt invriezen voor later.",
+    "en": "About a week in the fridge; grate and freeze for later."
+   },
+   "use": {
+    "nl": "Gegrild, gevuld, in soep, ratatouille of cake.",
+    "en": "Grilled, stuffed, in soup, ratatouille or cake."
+   },
+   "fun": {
+    "nl": "De bloemen zijn eetbaar en heerlijk gevuld en gebakken.",
+    "en": "The flowers are edible and delicious stuffed and fried."
+   },
+   "yield": {
+    "nl": "10-25 vruchten per plant",
+    "en": "10-25 fruits per plant"
+   },
+   "desc": {
+    "nl": "Gele courgette: mild en boterzacht, goed te zien tussen het blad voor een tijdige oogst.",
+    "en": "Yellow courgette: mild and buttery, easy to spot among the leaves for a timely harvest."
+   },
    "id": "courgette-geel",
    "name": {
     "nl": "Courgette – Geel",
@@ -405,6 +584,41 @@
    "harvest_tip": {
     "nl": "Oogst jong (15-20 cm): beste smaak en de plant blijft nieuwe vruchten zetten.",
     "en": "Harvest young (15-20 cm): best taste, and the plant keeps setting new fruit."
+   },
+   "family": "pompoenachtigen",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "heavy",
+   "pot_l": 30,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "slakken",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Supervruchtbaar en vergevingsgezind: een of twee planten voeden een gezin. Heeft ruimte, zon en veel water nodig.",
+    "en": "Very productive and forgiving: one or two plants feed a family. Needs space, sun and plenty of water."
+   },
+   "storage": {
+    "nl": "Ongeveer een week in de koelkast; geraspt invriezen voor later.",
+    "en": "About a week in the fridge; grate and freeze for later."
+   },
+   "use": {
+    "nl": "Gegrild, gevuld, in soep, ratatouille of cake.",
+    "en": "Grilled, stuffed, in soup, ratatouille or cake."
+   },
+   "fun": {
+    "nl": "De bloemen zijn eetbaar en heerlijk gevuld en gebakken.",
+    "en": "The flowers are edible and delicious stuffed and fried."
+   },
+   "yield": {
+    "nl": "10-25 vruchten per plant",
+    "en": "10-25 fruits per plant"
+   },
+   "desc": {
+    "nl": "Klassieke donkergroene courgette; zeer productief en vergevingsgezind.",
+    "en": "Classic dark green courgette; very productive and forgiving."
    },
    "id": "courgette-groen",
    "name": {
@@ -476,6 +690,41 @@
     "nl": "Oogst als de knol tennisbalgrootte heeft; het loof is ook eetbaar.",
     "en": "Harvest at tennis-ball size; the fronds are edible too."
    },
+   "family": "schermbloemigen",
+   "difficulty": 3,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 12,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "slakken",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "Anijsachtig en elegant. Schiet door bij droogte of wisselende temperatuur; houd de grond gelijkmatig vochtig.",
+    "en": "Aniseedy and elegant. Bolts with drought or temperature swings; keep the soil evenly moist."
+   },
+   "storage": {
+    "nl": "Een week in de koelkast.",
+    "en": "A week in the fridge."
+   },
+   "use": {
+    "nl": "Rauw in salade, gegrild of uit de oven.",
+    "en": "Raw in salad, grilled or roasted."
+   },
+   "fun": {
+    "nl": "Het loof is ook eetbaar als kruid.",
+    "en": "The fronds are edible as an herb too."
+   },
+   "yield": {
+    "nl": "1 knol per plant (200-400 g)",
+    "en": "1 bulb per plant (200-400 g)"
+   },
+   "desc": {
+    "nl": "Knolvenkel met anijssmaak: lekker rauw in salade of uit de oven.",
+    "en": "Florence fennel with aniseed flavour: lovely raw in salad or roasted."
+   },
    "id": "knolvenkel",
    "name": {
     "nl": "Knolvenkel",
@@ -545,6 +794,42 @@
     "nl": "Oogst regelmatig, jong en stevig; doorlopend plukken houdt de plant productief.",
     "en": "Harvest often while young and firm; continuous picking keeps the plant productive."
    },
+   "family": "pompoenachtigen",
+   "difficulty": 2,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 15,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "spint",
+    "bladluis",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Snelgroeiend en dankbaar, maar warmte- en windgevoelig. In de kas of tegen een beschutte muur geeft hij de meeste oogst.",
+    "en": "Fast-growing and rewarding, but sensitive to cold and wind. Best in a greenhouse or against a sheltered wall."
+   },
+   "storage": {
+    "nl": "Bewaar rond 10-12 °C en gebruik binnen een week; kou maakt hem snel slap.",
+    "en": "Keep at about 10-12 °C and use within a week; cold makes it go limp."
+   },
+   "use": {
+    "nl": "Rauw, in salades, tzatziki of ingelegd.",
+    "en": "Raw, in salads, tzatziki or pickled."
+   },
+   "fun": {
+    "nl": "Een komkommer bestaat voor ongeveer 95% uit water.",
+    "en": "A cucumber is about 95% water."
+   },
+   "yield": {
+    "nl": "10-20 vruchten per plant",
+    "en": "10-20 fruits per plant"
+   },
+   "desc": {
+    "nl": "Slangenkomkommer voor kas of beschutte plek: lange, gladde vruchten.",
+    "en": "Long cucumber for greenhouse or sheltered spot: long, smooth fruits."
+   },
    "id": "komkommer",
    "name": {
     "nl": "Komkommer",
@@ -613,6 +898,42 @@
    "harvest_tip": {
     "nl": "Oogst regelmatig, jong en stevig; doorlopend plukken houdt de plant productief.",
     "en": "Harvest often while young and firm; continuous picking keeps the plant productive."
+   },
+   "family": "pompoenachtigen",
+   "difficulty": 2,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 15,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "spint",
+    "bladluis",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Snelgroeiend en dankbaar, maar warmte- en windgevoelig. In de kas of tegen een beschutte muur geeft hij de meeste oogst.",
+    "en": "Fast-growing and rewarding, but sensitive to cold and wind. Best in a greenhouse or against a sheltered wall."
+   },
+   "storage": {
+    "nl": "Bewaar rond 10-12 °C en gebruik binnen een week; kou maakt hem snel slap.",
+    "en": "Keep at about 10-12 °C and use within a week; cold makes it go limp."
+   },
+   "use": {
+    "nl": "Rauw, in salades, tzatziki of ingelegd.",
+    "en": "Raw, in salads, tzatziki or pickled."
+   },
+   "fun": {
+    "nl": "Een komkommer bestaat voor ongeveer 95% uit water.",
+    "en": "A cucumber is about 95% water."
+   },
+   "yield": {
+    "nl": "10-20 vruchten per plant",
+    "en": "10-20 fruits per plant"
+   },
+   "desc": {
+    "nl": "Mini-komkommer (snack): kleine, zoete vruchtjes, ideaal voor pot of balkon.",
+    "en": "Mini snack cucumber: small, sweet fruits, ideal for pots or balconies."
    },
    "id": "komkommer-klein",
    "name": {
@@ -692,6 +1013,41 @@
     "nl": "Oogst als de knol tennisbalgrootte heeft; groter wordt hij houtig.",
     "en": "Harvest at tennis-ball size; bigger turns woody."
    },
+   "family": "kruisbloemigen",
+   "difficulty": 1,
+   "ph": "6.5-7.5",
+   "feeder": "medium",
+   "pot_l": 8,
+   "succession": 3,
+   "problems": [
+    "koolvlieg",
+    "koolwitje",
+    "aardvlooien"
+   ],
+   "intro": {
+    "nl": "Snelle koolsoort met een knapperige knol; je eet ook de jonge bladeren.",
+    "en": "Fast brassica with a crunchy bulb; the young leaves are edible too."
+   },
+   "storage": {
+    "nl": "Zonder blad 1-2 weken in de koelkast.",
+    "en": "Without leaves 1-2 weeks in the fridge."
+   },
+   "use": {
+    "nl": "Rauw geraspt, gestoofd of in soep.",
+    "en": "Raw grated, braised or in soup."
+   },
+   "fun": {
+    "nl": "De knol is een opgezwollen stengel, geen wortel.",
+    "en": "The bulb is a swollen stem, not a root."
+   },
+   "yield": {
+    "nl": "1 knol per plant",
+    "en": "1 bulb per plant"
+   },
+   "desc": {
+    "nl": "Koolrabi: knapperige knol met snelle teelt; zaai doorlopend voor een lange oogst.",
+    "en": "Kohlrabi: crunchy bulb with a fast crop; sow continuously for a long harvest."
+   },
    "id": "koolrabi",
    "name": {
     "nl": "Koolrabi",
@@ -754,6 +1110,41 @@
     "nl": "Rijp als de steel rond de vrucht begint te scheuren en de geur zoet is.",
     "en": "Ripe when the stem starts to crack around the fruit and it smells sweet."
    },
+   "family": "pompoenachtigen",
+   "difficulty": 3,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 30,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "spint",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "In Nederland vooral succesvol in kas of folietunnel. Beperk het aantal vruchten voor meer smaak.",
+    "en": "In the Netherlands mostly successful in a greenhouse or poly tunnel. Limit the number of fruits for more flavour."
+   },
+   "storage": {
+    "nl": "Een rijpe meloen ruikt zoet; 2-3 dagen koel bewaren.",
+    "en": "A ripe melon smells sweet; keep cool for 2-3 days."
+   },
+   "use": {
+    "nl": "Vers, met ham of in fruitsalade.",
+    "en": "Fresh, with ham or in fruit salad."
+   },
+   "fun": {
+    "nl": "Een meloen is familie van de komkommer.",
+    "en": "A melon is related to the cucumber."
+   },
+   "yield": {
+    "nl": "2-5 vruchten per plant",
+    "en": "2-5 fruits per plant"
+   },
+   "desc": {
+    "nl": "Galia-meloen: groen vruchtvlees en zoete, aromatische vrucht; vraagt een kas of warme muur.",
+    "en": "Galia melon: green flesh and sweet, aromatic fruit; needs a greenhouse or warm wall."
+   },
    "id": "meloen-galia",
    "name": {
     "nl": "Meloen – Galia",
@@ -815,6 +1206,41 @@
    "harvest_tip": {
     "nl": "Rijp als de steel rond de vrucht begint te scheuren en de geur zoet is.",
     "en": "Ripe when the stem starts to crack around the fruit and it smells sweet."
+   },
+   "family": "pompoenachtigen",
+   "difficulty": 3,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 30,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "spint",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "In Nederland vooral succesvol in kas of folietunnel. Beperk het aantal vruchten voor meer smaak.",
+    "en": "In the Netherlands mostly successful in a greenhouse or poly tunnel. Limit the number of fruits for more flavour."
+   },
+   "storage": {
+    "nl": "Een rijpe meloen ruikt zoet; 2-3 dagen koel bewaren.",
+    "en": "A ripe melon smells sweet; keep cool for 2-3 days."
+   },
+   "use": {
+    "nl": "Vers, met ham of in fruitsalade.",
+    "en": "Fresh, with ham or in fruit salad."
+   },
+   "fun": {
+    "nl": "Een meloen is familie van de komkommer.",
+    "en": "A melon is related to the cucumber."
+   },
+   "yield": {
+    "nl": "2-5 vruchten per plant",
+    "en": "2-5 fruits per plant"
+   },
+   "desc": {
+    "nl": "Italiaanse cantaloupe: oranje, geurig vruchtvlees; heeft veel warmte en zon nodig.",
+    "en": "Italian cantaloupe: orange, fragrant flesh; needs lots of warmth and sun."
    },
    "id": "meloen-cantaloupe",
    "name": {
@@ -882,6 +1308,42 @@
     "nl": "Oogst groen of laat uitkleuren voor een zoetere smaak; snij met schaar, niet trekken.",
     "en": "Harvest green or let it colour up for a sweeter taste; cut with scissors, do not pull."
    },
+   "family": "nachtschade",
+   "difficulty": 3,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 12,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "spint",
+    "trips",
+    "neusrot"
+   ],
+   "intro": {
+    "nl": "Heeft een lange, warme zomer nodig. Zaai vroeg binnen en plant uit in de kas of op een beschutte, zonnige plek.",
+    "en": "Needs a long, warm summer. Sow early indoors and plant out in a greenhouse or a sheltered, sunny spot."
+   },
+   "storage": {
+    "nl": "Heel in de koelkast 1-2 weken; in stukken goed in te vriezen.",
+    "en": "Whole in the fridge for 1-2 weeks; freezes well in pieces."
+   },
+   "use": {
+    "nl": "Rauw, gegrild, gevuld of in sauzen.",
+    "en": "Raw, grilled, stuffed or in sauces."
+   },
+   "fun": {
+    "nl": "Groene paprika is onrijpe paprika: laat je hem hangen, dan kleurt hij en wordt hij zoeter.",
+    "en": "A green pepper is an unripe pepper: left on the plant it colours up and turns sweeter."
+   },
+   "yield": {
+    "nl": "6-12 vruchten per plant",
+    "en": "6-12 fruits per plant"
+   },
+   "desc": {
+    "nl": "Klassieke blokpaprika, groen geoogst of uitgerijpt tot rood; vroeg zaaien is essentieel.",
+    "en": "Classic blocky pepper, picked green or ripened to red; early sowing is essential."
+   },
    "id": "paprika-rode-blok",
    "name": {
     "nl": "Paprika – Rode blok",
@@ -947,6 +1409,42 @@
    "harvest_tip": {
     "nl": "Oogst groen of laat uitkleuren voor een zoetere smaak; snij met schaar, niet trekken.",
     "en": "Harvest green or let it colour up for a sweeter taste; cut with scissors, do not pull."
+   },
+   "family": "nachtschade",
+   "difficulty": 3,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 12,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "spint",
+    "trips",
+    "neusrot"
+   ],
+   "intro": {
+    "nl": "Heeft een lange, warme zomer nodig. Zaai vroeg binnen en plant uit in de kas of op een beschutte, zonnige plek.",
+    "en": "Needs a long, warm summer. Sow early indoors and plant out in a greenhouse or a sheltered, sunny spot."
+   },
+   "storage": {
+    "nl": "Heel in de koelkast 1-2 weken; in stukken goed in te vriezen.",
+    "en": "Whole in the fridge for 1-2 weeks; freezes well in pieces."
+   },
+   "use": {
+    "nl": "Rauw, gegrild, gevuld of in sauzen.",
+    "en": "Raw, grilled, stuffed or in sauces."
+   },
+   "fun": {
+    "nl": "Groene paprika is onrijpe paprika: laat je hem hangen, dan kleurt hij en wordt hij zoeter.",
+    "en": "A green pepper is an unripe pepper: left on the plant it colours up and turns sweeter."
+   },
+   "yield": {
+    "nl": "6-12 vruchten per plant",
+    "en": "6-12 fruits per plant"
+   },
+   "desc": {
+    "nl": "Hete peper: kleine vruchten en veel warmte nodig; draag handschoenen bij het verwerken.",
+    "en": "Hot pepper: small fruits and lots of warmth needed; wear gloves when handling."
    },
    "id": "paprika-hete-peper",
    "name": {
@@ -1014,6 +1512,42 @@
     "nl": "Oogst groen of laat uitkleuren voor een zoetere smaak; snij met schaar, niet trekken.",
     "en": "Harvest green or let it colour up for a sweeter taste; cut with scissors, do not pull."
    },
+   "family": "nachtschade",
+   "difficulty": 3,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 12,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "spint",
+    "trips",
+    "neusrot"
+   ],
+   "intro": {
+    "nl": "Heeft een lange, warme zomer nodig. Zaai vroeg binnen en plant uit in de kas of op een beschutte, zonnige plek.",
+    "en": "Needs a long, warm summer. Sow early indoors and plant out in a greenhouse or a sheltered, sunny spot."
+   },
+   "storage": {
+    "nl": "Heel in de koelkast 1-2 weken; in stukken goed in te vriezen.",
+    "en": "Whole in the fridge for 1-2 weeks; freezes well in pieces."
+   },
+   "use": {
+    "nl": "Rauw, gegrild, gevuld of in sauzen.",
+    "en": "Raw, grilled, stuffed or in sauces."
+   },
+   "fun": {
+    "nl": "Groene paprika is onrijpe paprika: laat je hem hangen, dan kleurt hij en wordt hij zoeter.",
+    "en": "A green pepper is an unripe pepper: left on the plant it colours up and turns sweeter."
+   },
+   "yield": {
+    "nl": "6-12 vruchten per plant",
+    "en": "6-12 fruits per plant"
+   },
+   "desc": {
+    "nl": "Oranje puntpaprika: zoet en dunwandig, rijpt sneller dan blokpaprika.",
+    "en": "Orange pointed pepper: sweet and thin-walled, ripens faster than blocky peppers."
+   },
    "id": "paprika-oranje-punt",
    "name": {
     "nl": "Paprika – Oranje punt",
@@ -1080,6 +1614,42 @@
     "nl": "Oogst groen of laat uitkleuren voor een zoetere smaak; snij met schaar, niet trekken.",
     "en": "Harvest green or let it colour up for a sweeter taste; cut with scissors, do not pull."
    },
+   "family": "nachtschade",
+   "difficulty": 3,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 12,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "spint",
+    "trips",
+    "neusrot"
+   ],
+   "intro": {
+    "nl": "Heeft een lange, warme zomer nodig. Zaai vroeg binnen en plant uit in de kas of op een beschutte, zonnige plek.",
+    "en": "Needs a long, warm summer. Sow early indoors and plant out in a greenhouse or a sheltered, sunny spot."
+   },
+   "storage": {
+    "nl": "Heel in de koelkast 1-2 weken; in stukken goed in te vriezen.",
+    "en": "Whole in the fridge for 1-2 weeks; freezes well in pieces."
+   },
+   "use": {
+    "nl": "Rauw, gegrild, gevuld of in sauzen.",
+    "en": "Raw, grilled, stuffed or in sauces."
+   },
+   "fun": {
+    "nl": "Groene paprika is onrijpe paprika: laat je hem hangen, dan kleurt hij en wordt hij zoeter.",
+    "en": "A green pepper is an unripe pepper: left on the plant it colours up and turns sweeter."
+   },
+   "yield": {
+    "nl": "6-12 vruchten per plant",
+    "en": "6-12 fruits per plant"
+   },
+   "desc": {
+    "nl": "Oranje snackpaprika: kleine zoete vruchtjes aan een productieve, compacte plant.",
+    "en": "Orange snack pepper: small sweet fruits on a productive, compact plant."
+   },
    "id": "paprika-snack-oranje",
    "name": {
     "nl": "Paprika – Snack paprika oranje",
@@ -1143,6 +1713,41 @@
     "nl": "Oogst pas als het steeltje kurkachtig en verhout is; dan zijn ze maandenlang houdbaar.",
     "en": "Harvest only when the stem is corky and woody; then they keep for months."
    },
+   "family": "pompoenachtigen",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 50,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "slakken",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Makkelijk en indrukwekkend: een pompoenplant rankt over meters. Laat de pompoenen goed uitrijpen voor lang bewaren.",
+    "en": "Easy and impressive: a pumpkin vine sprawls for metres. Let the fruit ripen fully for long storage."
+   },
+   "storage": {
+    "nl": "Droog 1-2 weken in de zon, daarna koel en droog bewaren: 3-6 maanden.",
+    "en": "Cure 1-2 weeks in the sun, then store cool and dry: 3-6 months."
+   },
+   "use": {
+    "nl": "Soep, ovengerecht, puree of taart.",
+    "en": "Soup, roasted, mash or pie."
+   },
+   "fun": {
+    "nl": "Pompoenen zijn botanisch bessen.",
+    "en": "Pumpkins are botanically berries."
+   },
+   "yield": {
+    "nl": "2-6 pompoenen per plant",
+    "en": "2-6 pumpkins per plant"
+   },
+   "desc": {
+    "nl": "Flespompoen (butternut-type): nootachtig, goed bewaarbaar en rankt flink.",
+    "en": "Bottle pumpkin (butternut type): nutty, keeps well and sprawls widely."
+   },
    "id": "pompoen-fles",
    "name": {
     "nl": "Pompoen – Fles",
@@ -1205,6 +1810,41 @@
    "harvest_tip": {
     "nl": "Oogst pas als het steeltje kurkachtig en verhout is; dan zijn ze maandenlang houdbaar.",
     "en": "Harvest only when the stem is corky and woody; then they keep for months."
+   },
+   "family": "pompoenachtigen",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "heavy",
+   "pot_l": 50,
+   "succession": 0,
+   "problems": [
+    "meeldauw",
+    "slakken",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Makkelijk en indrukwekkend: een pompoenplant rankt over meters. Laat de pompoenen goed uitrijpen voor lang bewaren.",
+    "en": "Easy and impressive: a pumpkin vine sprawls for metres. Let the fruit ripen fully for long storage."
+   },
+   "storage": {
+    "nl": "Droog 1-2 weken in de zon, daarna koel en droog bewaren: 3-6 maanden.",
+    "en": "Cure 1-2 weeks in the sun, then store cool and dry: 3-6 months."
+   },
+   "use": {
+    "nl": "Soep, ovengerecht, puree of taart.",
+    "en": "Soup, roasted, mash or pie."
+   },
+   "fun": {
+    "nl": "Pompoenen zijn botanisch bessen.",
+    "en": "Pumpkins are botanically berries."
+   },
+   "yield": {
+    "nl": "2-6 pompoenen per plant",
+    "en": "2-6 pumpkins per plant"
+   },
+   "desc": {
+    "nl": "Oranje pompoen: perfect voor soep en Halloween; houdt van compost.",
+    "en": "Orange pumpkin: perfect for soup and Halloween; loves compost."
    },
    "id": "pompoen-oranje",
    "name": {
@@ -1276,6 +1916,42 @@
     "nl": "Til de prei met een greep voorzichtig uit de grond; winterprei kan blijven staan.",
     "en": "Lift gently with a fork; winter leeks can stay in the ground."
    },
+   "family": "look",
+   "difficulty": 2,
+   "ph": "6.0-7.5",
+   "feeder": "heavy",
+   "pot_l": 10,
+   "succession": 0,
+   "problems": [
+    "preimot",
+    "roest",
+    "uienvlieg",
+    "trips"
+   ],
+   "intro": {
+    "nl": "Trouwe wintergroente met een lange teelt. Plant diep voor een lange, witte schacht.",
+    "en": "Faithful winter vegetable with a long season. Plant deep for a long white shaft."
+   },
+   "storage": {
+    "nl": "Ongewassen 1-2 weken in de koelkast; winterprei kan in de grond blijven.",
+    "en": "Unwashed 1-2 weeks in the fridge; winter leeks can stay in the ground."
+   },
+   "use": {
+    "nl": "Soep, quiche, gestoofd of in stamppot.",
+    "en": "Soup, quiche, braised or in mash."
+   },
+   "fun": {
+    "nl": "Prei is familie van ui en knoflook.",
+    "en": "Leek is related to onion and garlic."
+   },
+   "yield": {
+    "nl": "1 stengel per plant",
+    "en": "1 stalk per plant"
+   },
+   "desc": {
+    "nl": "Herfstprei: zaai in het voorjaar voor oogst in de herfst; zachtere smaak dan winterprei.",
+    "en": "Autumn leek: sow in spring for an autumn harvest; milder than winter leek."
+   },
    "id": "prei-herfst",
    "name": {
     "nl": "Prei – Herfst",
@@ -1344,6 +2020,42 @@
    "harvest_tip": {
     "nl": "Til de prei met een greep voorzichtig uit de grond; winterprei kan blijven staan.",
     "en": "Lift gently with a fork; winter leeks can stay in the ground."
+   },
+   "family": "look",
+   "difficulty": 2,
+   "ph": "6.0-7.5",
+   "feeder": "heavy",
+   "pot_l": 10,
+   "succession": 0,
+   "problems": [
+    "preimot",
+    "roest",
+    "uienvlieg",
+    "trips"
+   ],
+   "intro": {
+    "nl": "Trouwe wintergroente met een lange teelt. Plant diep voor een lange, witte schacht.",
+    "en": "Faithful winter vegetable with a long season. Plant deep for a long white shaft."
+   },
+   "storage": {
+    "nl": "Ongewassen 1-2 weken in de koelkast; winterprei kan in de grond blijven.",
+    "en": "Unwashed 1-2 weeks in the fridge; winter leeks can stay in the ground."
+   },
+   "use": {
+    "nl": "Soep, quiche, gestoofd of in stamppot.",
+    "en": "Soup, quiche, braised or in mash."
+   },
+   "fun": {
+    "nl": "Prei is familie van ui en knoflook.",
+    "en": "Leek is related to onion and garlic."
+   },
+   "yield": {
+    "nl": "1 stengel per plant",
+    "en": "1 stalk per plant"
+   },
+   "desc": {
+    "nl": "Winterprei: vorstbestendige, stevige prei voor oogst tot in het vroege voorjaar.",
+    "en": "Winter leek: frost-hardy, sturdy leek for harvest into early spring."
    },
    "id": "prei-winter",
    "name": {
@@ -1417,6 +2129,41 @@
     "nl": "Oogst op tijd (ca. 4 weken): te lang laten staan maakt ze voos.",
     "en": "Harvest on time (about 4 weeks): left too long they go woody."
    },
+   "family": "kruisbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "light",
+   "pot_l": 3,
+   "succession": 2,
+   "problems": [
+    "aardvlooien",
+    "koolvlieg",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "De snelste oogst: 4 weken van zaad tot bord. Ideaal voor beginners en kinderen.",
+    "en": "The fastest harvest: 4 weeks from seed to plate. Ideal for beginners and kids."
+   },
+   "storage": {
+    "nl": "Zonder loof in de koelkast: 1 week.",
+    "en": "Without tops in the fridge: 1 week."
+   },
+   "use": {
+    "nl": "Rauw, op brood of in salade; het blad is ook eetbaar.",
+    "en": "Raw, on bread or in salad; the leaves are edible too."
+   },
+   "fun": {
+    "nl": "Radijsjes zijn familie van kool en mosterd.",
+    "en": "Radishes are related to cabbage and mustard."
+   },
+   "yield": {
+    "nl": "1 radijs per plantje",
+    "en": "1 radish per plant"
+   },
+   "desc": {
+    "nl": "Rond rood radijsje: de snelste oogst van het jaar.",
+    "en": "Round red radish: the fastest harvest of the year."
+   },
    "id": "radijs",
    "name": {
     "nl": "Radijs",
@@ -1483,6 +2230,41 @@
    "harvest_tip": {
     "nl": "Knip de blaadjes vlak boven de grond af; de plant loopt meerdere keren opnieuw uit.",
     "en": "Cut leaves just above the soil; the plant regrows several times."
+   },
+   "family": "kruisbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "light",
+   "pot_l": 5,
+   "succession": 3,
+   "problems": [
+    "aardvlooien",
+    "slakken",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "Pittige blaadjes die in 3-4 weken oogstbaar zijn en na knippen opnieuw uitlopen.",
+    "en": "Peppery leaves ready in 3-4 weeks that regrow after cutting."
+   },
+   "storage": {
+    "nl": "Kort bewaren: 2-3 dagen in de koelkast.",
+    "en": "Keep briefly: 2-3 days in the fridge."
+   },
+   "use": {
+    "nl": "Op pizza, in salade of door pasta.",
+    "en": "On pizza, in salad or through pasta."
+   },
+   "fun": {
+    "nl": "Rucola werd al in de Romeinse tijd gegeten.",
+    "en": "Rocket was already eaten in Roman times."
+   },
+   "yield": {
+    "nl": "3-4 sneden per zaaiing",
+    "en": "3-4 cuts per sowing"
+   },
+   "desc": {
+    "nl": "Rucola: pittige blaadjes voor salades en pizza; schiet snel door in hitte.",
+    "en": "Rocket: peppery leaves for salads and pizza; bolts quickly in heat."
    },
    "id": "rucola",
    "name": {
@@ -1554,6 +2336,42 @@
    "harvest_tip": {
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
+   },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Baby leaf-sla: jong geoogste bladmix; dicht zaaien en meermaals knippen.",
+    "en": "Baby leaf lettuce: young-harvested leaf mix; sow densely and cut several times."
    },
    "id": "sla-baby-leaf",
    "name": {
@@ -1637,6 +2455,42 @@
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
    },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Botersla: zachte krop met boterachtige bladeren; de klassieker in Nederland.",
+    "en": "Butterhead: soft head with buttery leaves; the Dutch classic."
+   },
    "id": "sla-boter",
    "name": {
     "nl": "Sla – Boter",
@@ -1714,6 +2568,42 @@
    "harvest_tip": {
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
+   },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "IJsbergsla: knapperige, compacte krop; vraagt koele omstandigheden.",
+    "en": "Iceberg lettuce: crunchy, compact head; needs cool conditions."
    },
    "id": "sla-ijsberg",
    "name": {
@@ -1797,6 +2687,42 @@
     "nl": "Pluk steeds de buitenste bladeren vanaf ca. 10 cm; het hart blijft doorgroeien.",
     "en": "Keep picking the outer leaves from about 10 cm; the heart keeps growing."
    },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Plucksla: pluk blad voor blad; blijft wekenlang productief.",
+    "en": "Loose-leaf lettuce: pick leaf by leaf; stays productive for weeks."
+   },
    "id": "sla-pluk",
    "name": {
     "nl": "Sla – Pluk",
@@ -1864,6 +2790,41 @@
    "harvest_tip": {
     "nl": "Pluk buitenste blaadjes of knip 2 cm boven de grond af voor een tweede oogst.",
     "en": "Pick outer leaves or cut 2 cm above the ground for a second harvest."
+   },
+   "family": "ganzenvoetachtigen",
+   "difficulty": 1,
+   "ph": "6.5-7.5",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 3,
+   "problems": [
+    "valse-meeldauw",
+    "slakken",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "Houdt van koel weer: ideaal voor voorjaar en najaar. In hitte schiet hij door.",
+    "en": "Likes cool weather: ideal for spring and autumn. Bolts in heat."
+   },
+   "storage": {
+    "nl": "1-3 dagen in de koelkast; blancheren en invriezen.",
+    "en": "1-3 days in the fridge; blanch and freeze."
+   },
+   "use": {
+    "nl": "Rauw in salade, gestoofd of in quiche.",
+    "en": "Raw in salad, wilted or in quiche."
+   },
+   "fun": {
+    "nl": "Spinazie is familie van biet.",
+    "en": "Spinach is related to beetroot."
+   },
+   "yield": {
+    "nl": "ca. 200 g per plant (meerdere pluk)",
+    "en": "about 200 g per plant (several pickings)"
+   },
+   "desc": {
+    "nl": "Spinazie voor voorjaar en najaar; pluk jong blad of oogst de hele plant.",
+    "en": "Spinach for spring and autumn; pick young leaves or harvest the whole plant."
    },
    "id": "spinazie",
    "name": {
@@ -1933,6 +2894,42 @@
     "nl": "Pluk als de vrucht volledig gekleurd is en iets meegeeft; draai hem met het kelkje los.",
     "en": "Pick when fully coloured and slightly soft; twist off with the calyx."
    },
+   "family": "nachtschade",
+   "difficulty": 2,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "phytophthora",
+    "neusrot",
+    "witte-vlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "De favoriet van elke moestuin. Houdt van warmte, zon en regelmatig water; in Nederland het zekerst onder een afdak of in de kas.",
+    "en": "Every veg garden's favourite. Loves warmth, sun and regular water; in the Netherlands it is safest under a roof or in a greenhouse."
+   },
+   "storage": {
+    "nl": "Bewaar op kamertemperatuur, niet in de koelkast. Groene tomaten rijpen na in een donkere lade.",
+    "en": "Keep at room temperature, not in the fridge. Green tomatoes ripen in a dark drawer."
+   },
+   "use": {
+    "nl": "Vers, in saus, gedroogd of ingevroren.",
+    "en": "Fresh, in sauce, dried or frozen."
+   },
+   "fun": {
+    "nl": "Botanisch is een tomaat een bes, en familie van aardappel en aubergine.",
+    "en": "Botanically a tomato is a berry, related to potato and aubergine."
+   },
+   "yield": {
+    "nl": "3-6 kg per plant",
+    "en": "3-6 kg per plant"
+   },
+   "desc": {
+    "nl": "Cherrytomaat: kleine, zeer zoete trostomaatjes, productief; geschikt voor pot en kas.",
+    "en": "Cherry tomato: small, very sweet truss tomatoes, productive; suits pots and greenhouses."
+   },
    "id": "tomaat-cherry",
    "name": {
     "nl": "Tomaat – Cherry",
@@ -2000,6 +2997,42 @@
    "harvest_tip": {
     "nl": "Pluk als de vrucht volledig gekleurd is en iets meegeeft; draai hem met het kelkje los.",
     "en": "Pick when fully coloured and slightly soft; twist off with the calyx."
+   },
+   "family": "nachtschade",
+   "difficulty": 2,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 10,
+   "succession": 0,
+   "problems": [
+    "phytophthora",
+    "neusrot",
+    "witte-vlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "De favoriet van elke moestuin. Houdt van warmte, zon en regelmatig water; in Nederland het zekerst onder een afdak of in de kas.",
+    "en": "Every veg garden's favourite. Loves warmth, sun and regular water; in the Netherlands it is safest under a roof or in a greenhouse."
+   },
+   "storage": {
+    "nl": "Bewaar op kamertemperatuur, niet in de koelkast. Groene tomaten rijpen na in een donkere lade.",
+    "en": "Keep at room temperature, not in the fridge. Green tomatoes ripen in a dark drawer."
+   },
+   "use": {
+    "nl": "Vers, in saus, gedroogd of ingevroren.",
+    "en": "Fresh, in sauce, dried or frozen."
+   },
+   "fun": {
+    "nl": "Botanisch is een tomaat een bes, en familie van aardappel en aubergine.",
+    "en": "Botanically a tomato is a berry, related to potato and aubergine."
+   },
+   "yield": {
+    "nl": "3-6 kg per plant",
+    "en": "3-6 kg per plant"
+   },
+   "desc": {
+    "nl": "Compacte struiktomaat voor balkon en pot; geen dieven nodig.",
+    "en": "Compact bush tomato for balcony and pot; no side-shooting needed."
    },
    "id": "tomaat-cherry-kort",
    "name": {
@@ -2069,6 +3102,42 @@
     "nl": "Pluk als de vrucht volledig gekleurd is en iets meegeeft; draai hem met het kelkje los.",
     "en": "Pick when fully coloured and slightly soft; twist off with the calyx."
    },
+   "family": "nachtschade",
+   "difficulty": 2,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "phytophthora",
+    "neusrot",
+    "witte-vlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "De favoriet van elke moestuin. Houdt van warmte, zon en regelmatig water; in Nederland het zekerst onder een afdak of in de kas.",
+    "en": "Every veg garden's favourite. Loves warmth, sun and regular water; in the Netherlands it is safest under a roof or in a greenhouse."
+   },
+   "storage": {
+    "nl": "Bewaar op kamertemperatuur, niet in de koelkast. Groene tomaten rijpen na in een donkere lade.",
+    "en": "Keep at room temperature, not in the fridge. Green tomatoes ripen in a dark drawer."
+   },
+   "use": {
+    "nl": "Vers, in saus, gedroogd of ingevroren.",
+    "en": "Fresh, in sauce, dried or frozen."
+   },
+   "fun": {
+    "nl": "Botanisch is een tomaat een bes, en familie van aardappel en aubergine.",
+    "en": "Botanically a tomato is a berry, related to potato and aubergine."
+   },
+   "yield": {
+    "nl": "3-6 kg per plant",
+    "en": "3-6 kg per plant"
+   },
+   "desc": {
+    "nl": "Pruimtomaat: stevig met weinig zaad, ideaal voor saus en drogen.",
+    "en": "Plum tomato: firm with few seeds, ideal for sauce and drying."
+   },
    "id": "tomaat-plum",
    "name": {
     "nl": "Tomaat – Plum",
@@ -2136,6 +3205,42 @@
    "harvest_tip": {
     "nl": "Pluk als de vrucht volledig gekleurd is en iets meegeeft; draai hem met het kelkje los.",
     "en": "Pick when fully coloured and slightly soft; twist off with the calyx."
+   },
+   "family": "nachtschade",
+   "difficulty": 2,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "phytophthora",
+    "neusrot",
+    "witte-vlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "De favoriet van elke moestuin. Houdt van warmte, zon en regelmatig water; in Nederland het zekerst onder een afdak of in de kas.",
+    "en": "Every veg garden's favourite. Loves warmth, sun and regular water; in the Netherlands it is safest under a roof or in a greenhouse."
+   },
+   "storage": {
+    "nl": "Bewaar op kamertemperatuur, niet in de koelkast. Groene tomaten rijpen na in een donkere lade.",
+    "en": "Keep at room temperature, not in the fridge. Green tomatoes ripen in a dark drawer."
+   },
+   "use": {
+    "nl": "Vers, in saus, gedroogd of ingevroren.",
+    "en": "Fresh, in sauce, dried or frozen."
+   },
+   "fun": {
+    "nl": "Botanisch is een tomaat een bes, en familie van aardappel en aubergine.",
+    "en": "Botanically a tomato is a berry, related to potato and aubergine."
+   },
+   "yield": {
+    "nl": "3-6 kg per plant",
+    "en": "3-6 kg per plant"
+   },
+   "desc": {
+    "nl": "Ronde trostomaat: de allrounder voor op brood en in salades.",
+    "en": "Round truss tomato: the all-rounder for bread and salads."
    },
    "id": "tomaat-rond",
    "name": {
@@ -2205,6 +3310,42 @@
     "nl": "Pluk als de vrucht volledig gekleurd is en iets meegeeft; draai hem met het kelkje los.",
     "en": "Pick when fully coloured and slightly soft; twist off with the calyx."
    },
+   "family": "nachtschade",
+   "difficulty": 2,
+   "ph": "6.0-6.8",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "phytophthora",
+    "neusrot",
+    "witte-vlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "De favoriet van elke moestuin. Houdt van warmte, zon en regelmatig water; in Nederland het zekerst onder een afdak of in de kas.",
+    "en": "Every veg garden's favourite. Loves warmth, sun and regular water; in the Netherlands it is safest under a roof or in a greenhouse."
+   },
+   "storage": {
+    "nl": "Bewaar op kamertemperatuur, niet in de koelkast. Groene tomaten rijpen na in een donkere lade.",
+    "en": "Keep at room temperature, not in the fridge. Green tomatoes ripen in a dark drawer."
+   },
+   "use": {
+    "nl": "Vers, in saus, gedroogd of ingevroren.",
+    "en": "Fresh, in sauce, dried or frozen."
+   },
+   "fun": {
+    "nl": "Botanisch is een tomaat een bes, en familie van aardappel en aubergine.",
+    "en": "Botanically a tomato is a berry, related to potato and aubergine."
+   },
+   "yield": {
+    "nl": "3-6 kg per plant",
+    "en": "3-6 kg per plant"
+   },
+   "desc": {
+    "nl": "Vleestomaat: grote, vlezige vruchten met weinig sap; later rijp en vraagt steun en geduld.",
+    "en": "Beefsteak tomato: large, meaty fruits with little juice; ripens later and needs support and patience."
+   },
    "id": "tomaat-vlees",
    "name": {
     "nl": "Tomaat – Vlees",
@@ -2268,6 +3409,40 @@
    "harvest_tip": {
     "nl": "Snijd de rozetjes net boven de wortel af of pluk blad voor blad.",
     "en": "Cut rosettes just above the root or pick leaf by leaf."
+   },
+   "family": "valeriaan",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "light",
+   "pot_l": 5,
+   "succession": 0,
+   "problems": [
+    "slakken",
+    "valse-meeldauw"
+   ],
+   "intro": {
+    "nl": "Superwinterhard en perfect voor de koude maanden.",
+    "en": "Very hardy and perfect for the cold months."
+   },
+   "storage": {
+    "nl": "Droog in de koelkast: 3-4 dagen.",
+    "en": "Dry in the fridge: 3-4 days."
+   },
+   "use": {
+    "nl": "Rauw in salade met noten of appel.",
+    "en": "Raw in salad with nuts or apple."
+   },
+   "fun": {
+    "nl": "Veldsla staat ook bekend als valeriaansla.",
+    "en": "Lamb's lettuce is also called corn salad."
+   },
+   "yield": {
+    "nl": "ca. 50 g per plant",
+    "en": "about 50 g per plant"
+   },
+   "desc": {
+    "nl": "Veldsla: winterharde rozetjes voor de koude maanden.",
+    "en": "Lamb's lettuce: hardy rosettes for the cold months."
    },
    "id": "veldsla",
    "name": {
@@ -2338,6 +3513,41 @@
     "nl": "Knip de buitenste halmen af; de plant groeit door.",
     "en": "Cut the outer stems; the plant keeps growing."
    },
+   "family": "look",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "medium",
+   "pot_l": 3,
+   "succession": 0,
+   "problems": [
+    "roest",
+    "bladluis",
+    "uienvlieg"
+   ],
+   "intro": {
+    "nl": "Meerjarig, makkelijk en bijenvriendelijk. Knip regelmatig voor nieuwe groei.",
+    "en": "Perennial, easy and bee-friendly. Cut regularly for fresh growth."
+   },
+   "storage": {
+    "nl": "Vers gebruiken; fijn gesneden invriezen.",
+    "en": "Use fresh; freeze finely chopped."
+   },
+   "use": {
+    "nl": "Eieren, kwark, soep en salade; de bloemen zijn eetbaar.",
+    "en": "Eggs, quark, soup and salad; the flowers are edible."
+   },
+   "fun": {
+    "nl": "Bieslook is familie van ui en knoflook.",
+    "en": "Chives are related to onion and garlic."
+   },
+   "yield": {
+    "nl": "meerdere sneden per jaar",
+    "en": "several cuts per year"
+   },
+   "desc": {
+    "nl": "Bieslook: meerjarig, mild uiig en met eetbare bloemen.",
+    "en": "Chives: perennial, mildly oniony with edible flowers."
+   },
    "id": "bieslook",
    "name": {
     "nl": "Bieslook",
@@ -2405,6 +3615,41 @@
     "nl": "Pluk de toppen regelmatig en haal bloemknoppen weg.",
     "en": "Harvest the tops regularly and remove flower buds."
    },
+   "family": "lipbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 3,
+   "succession": 0,
+   "problems": [
+    "slakken",
+    "valse-meeldauw",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Zonnig kruid dat warmte en bescherming nodig heeft. Top regelmatig voor een bossige plant.",
+    "en": "Sunny herb that needs warmth and shelter. Pinch regularly for a bushy plant."
+   },
+   "storage": {
+    "nl": "Niet in de koelkast (wordt zwart): in een glas water op het aanrecht.",
+    "en": "Not in the fridge (turns black): in a glass of water on the counter."
+   },
+   "use": {
+    "nl": "Pesto, tomatensalade, pizza.",
+    "en": "Pesto, tomato salad, pizza."
+   },
+   "fun": {
+    "nl": "Basilicum is familie van munt.",
+    "en": "Basil is related to mint."
+   },
+   "yield": {
+    "nl": "regelmatig toppen voor veel blad",
+    "en": "pinch regularly for plenty of leaves"
+   },
+   "desc": {
+    "nl": "Basilicum: zoete, geurige bladeren voor pesto en tomaat; kou is zijn vijand.",
+    "en": "Basil: sweet, fragrant leaves for pesto and tomato; cold is its enemy."
+   },
    "id": "basilicum",
    "name": {
     "nl": "Basilicum",
@@ -2470,6 +3715,39 @@
    "harvest_tip": {
     "nl": "Knip de toppen vóór de bloei; zaadkoppen kun je later oogsten.",
     "en": "Cut tips before flowering; harvest seed heads later."
+   },
+   "family": "schermbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "light",
+   "pot_l": 5,
+   "succession": 3,
+   "problems": [
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Luchtig kruid dat bladluisbestrijders aantrekt. Zaai direct op de plek.",
+    "en": "Airy herb that attracts aphid predators. Sow directly in place."
+   },
+   "storage": {
+    "nl": "Vers 3-4 dagen in de koelkast; invriezen.",
+    "en": "Fresh 3-4 days in the fridge; freeze."
+   },
+   "use": {
+    "nl": "Vis, aardappelen, komkommer en augurken.",
+    "en": "Fish, potatoes, cucumber and pickles."
+   },
+   "fun": {
+    "nl": "Dille is familie van wortel en peterselie.",
+    "en": "Dill is related to carrot and parsley."
+   },
+   "yield": {
+    "nl": "meerdere sneden",
+    "en": "several cuts"
+   },
+   "desc": {
+    "nl": "Dille: fijn, luchtig blad voor vis en komkommer; zaai direct.",
+    "en": "Dill: fine, airy leaves for fish and cucumber; sow directly."
    },
    "id": "dille",
    "name": {
@@ -2537,6 +3815,39 @@
    "harvest_tip": {
     "nl": "Knip takjes voor de bloei; snoei nooit in het oude, houtige deel.",
     "en": "Cut sprigs before flowering; never cut into old wood."
+   },
+   "family": "lipbloemigen",
+   "difficulty": 1,
+   "ph": "6.5-8.0",
+   "feeder": "light",
+   "pot_l": 2,
+   "succession": 0,
+   "problems": [
+    "wortelrot"
+   ],
+   "intro": {
+    "nl": "Winterharde meerjarige kruidenstruik voor zonnige, droge plekken.",
+    "en": "Hardy perennial herb shrub for sunny, dry spots."
+   },
+   "storage": {
+    "nl": "Vers in de koelkast of drogen.",
+    "en": "Fresh in the fridge or dried."
+   },
+   "use": {
+    "nl": "Stoofschotels, gegrild vlees en groenten.",
+    "en": "Stews, grilled meat and vegetables."
+   },
+   "fun": {
+    "nl": "Tijm trekt veel bijen aan.",
+    "en": "Thyme attracts lots of bees."
+   },
+   "yield": {
+    "nl": "jarenlang te knippen",
+    "en": "can be cut for years"
+   },
+   "desc": {
+    "nl": "Tijm: winterharde, aromatische kruidenstruik voor zonnige, droge plekken.",
+    "en": "Thyme: hardy, aromatic herb shrub for sunny, dry spots."
    },
    "id": "tijm",
    "name": {
@@ -2608,6 +3919,41 @@
    "harvest_tip": {
     "nl": "Knip steeds de buitenste steeltjes af zodat het hart nieuwe blaadjes maakt.",
     "en": "Always cut the outer stems so the heart produces new leaves."
+   },
+   "family": "schermbloemigen",
+   "difficulty": 2,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 3,
+   "succession": 0,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "wortelvlieg"
+   ],
+   "intro": {
+    "nl": "Traag kiemend maar dankbaar. Tweejarig: het tweede jaar bloeit hij door.",
+    "en": "Slow to germinate but rewarding. Biennial: it flowers in the second year."
+   },
+   "storage": {
+    "nl": "In een glas water of ingevroren.",
+    "en": "In a glass of water or frozen."
+   },
+   "use": {
+    "nl": "Over bijna alles, in tabouleh, saus en soep.",
+    "en": "Over almost anything, in tabbouleh, sauce and soup."
+   },
+   "fun": {
+    "nl": "Peterselie is familie van wortel en selderij.",
+    "en": "Parsley is related to carrot and celery."
+   },
+   "yield": {
+    "nl": "meerdere sneden",
+    "en": "several cuts"
+   },
+   "desc": {
+    "nl": "Peterselie (gekruld of vlak): onmisbaar kruid, traag kiemend maar langdurig oogstbaar.",
+    "en": "Parsley (curly or flat): an indispensable herb, slow to germinate but harvestable for a long time."
    },
    "id": "peterselie",
    "name": {
@@ -2681,6 +4027,40 @@
     "nl": "Oogst bij tennisbalgrootte; het jonge blad is ook eetbaar.",
     "en": "Harvest at tennis-ball size; young leaves are edible too."
    },
+   "family": "ganzenvoetachtigen",
+   "difficulty": 1,
+   "ph": "6.5-7.5",
+   "feeder": "medium",
+   "pot_l": 10,
+   "succession": 3,
+   "problems": [
+    "bladluis",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Eenvoudig en dankbaar; het blad is ook eetbaar. Elk zaadje is een kluwen met meerdere kiemen.",
+    "en": "Easy and rewarding; the leaves are edible too. Each seed is a cluster with several sprouts."
+   },
+   "storage": {
+    "nl": "Zonder loof koel en donker: weken in de koelkast.",
+    "en": "Without tops cool and dark: weeks in the fridge."
+   },
+   "use": {
+    "nl": "Gekookt, geroosterd, rauw geraspt of in soep.",
+    "en": "Boiled, roasted, raw grated or in soup."
+   },
+   "fun": {
+    "nl": "Rode biet is familie van spinazie en snijbiet.",
+    "en": "Beetroot is related to spinach and chard."
+   },
+   "yield": {
+    "nl": "1 bol per plant",
+    "en": "1 bulb per plant"
+   },
+   "desc": {
+    "nl": "Rode biet: zoete, aardse knol met eetbaar blad; makkelijk voor beginners.",
+    "en": "Beetroot: sweet, earthy root with edible leaves; easy for beginners."
+   },
    "id": "rode-biet",
    "name": {
     "nl": "Rode biet",
@@ -2751,6 +4131,42 @@
    "harvest_tip": {
     "nl": "Oogst als de krop hard aanvoelt; snijd af met een scherp mes.",
     "en": "Harvest when the head feels hard; cut with a sharp knife."
+   },
+   "family": "kruisbloemigen",
+   "difficulty": 2,
+   "ph": "6.5-7.5",
+   "feeder": "heavy",
+   "pot_l": 30,
+   "succession": 0,
+   "problems": [
+    "koolwitje",
+    "knolvoet",
+    "koolvlieg",
+    "bladluis"
+   ],
+   "intro": {
+    "nl": "Robuuste, lang bewaarbare kool voor herfst en winter. Heeft veel ruimte, voeding en kalk nodig.",
+    "en": "Robust, long-keeping cabbage for autumn and winter. Needs space, food and lime."
+   },
+   "storage": {
+    "nl": "Koel en donker: weken tot maanden.",
+    "en": "Cool and dark: weeks to months."
+   },
+   "use": {
+    "nl": "Rauw (koolsla), gestoofd of als zuurkool.",
+    "en": "Raw (coleslaw), braised or as sauerkraut."
+   },
+   "fun": {
+    "nl": "Zuurkool is gefermenteerde witte kool.",
+    "en": "Sauerkraut is fermented white cabbage."
+   },
+   "yield": {
+    "nl": "1-3 kg per kop",
+    "en": "1-3 kg per head"
+   },
+   "desc": {
+    "nl": "Witte kool: stevige winterkool, goed te bewaren en perfect voor koolsla of zuurkool.",
+    "en": "White cabbage: sturdy winter cabbage that stores well; perfect for coleslaw or sauerkraut."
    },
    "id": "witte-kool",
    "name": {
@@ -2834,6 +4250,42 @@
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
    },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Lollo Bionda: krullerige, lichtgroene plucksla; sierlijk en mild.",
+    "en": "Lollo Bionda: frilly, light green loose-leaf lettuce; decorative and mild."
+   },
    "id": "sla-lollo-bionda",
    "name": {
     "nl": "Sla – Lollo Bionda",
@@ -2915,6 +4367,42 @@
    "harvest_tip": {
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
+   },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Lollo Rossa: rood-groene krulsla; sierlijk en pluk-baar.",
+    "en": "Lollo Rossa: red-green frilly lettuce; decorative and cut-and-come-again."
    },
    "id": "sla-lollo-rossa",
    "name": {
@@ -2998,6 +4486,42 @@
     "nl": "Pluk buitenste bladeren of snijd de krop af; oogst direct als de plant bij hitte gaat doorschieten.",
     "en": "Pick outer leaves or cut the head; harvest at once if it starts bolting in the heat."
    },
+   "family": "composieten",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 2,
+   "problems": [
+    "slakken",
+    "bladluis",
+    "grauwe-schimmel",
+    "doorschieten"
+   ],
+   "intro": {
+    "nl": "De snelle klassieker voor beginners. Zaai om de 2-3 weken door voor een continue oogst.",
+    "en": "The fast classic for beginners. Re-sow every 2-3 weeks for a continuous harvest."
+   },
+   "storage": {
+    "nl": "Droog in een doek in de koelkast: 3-5 dagen.",
+    "en": "Dry in a cloth in the fridge: 3-5 days."
+   },
+   "use": {
+    "nl": "Salades, wraps, soep of kort gestoomd.",
+    "en": "Salads, wraps, soup or lightly steamed."
+   },
+   "fun": {
+    "nl": "Sla is familie van de zonnebloem.",
+    "en": "Lettuce is related to the sunflower."
+   },
+   "yield": {
+    "nl": "1 krop of ca. 300 g blad per plant",
+    "en": "1 head or about 300 g of leaves per plant"
+   },
+   "desc": {
+    "nl": "Mini romaine: compacte, knapperige bindsla; ideaal voor kleine tuinen en Caesarsalade.",
+    "en": "Mini romaine: compact, crunchy cos lettuce; ideal for small gardens and Caesar salad."
+   },
    "id": "sla-mini-romaine",
    "name": {
     "nl": "Sla – Mini Romaine",
@@ -3070,6 +4594,42 @@
     "nl": "Pluk steeds de onderste bladeren; de top blijft doorgroeien.",
     "en": "Pick the lowest leaves; the top keeps growing."
    },
+   "family": "kruisbloemigen",
+   "difficulty": 1,
+   "ph": "6.5-7.5",
+   "feeder": "heavy",
+   "pot_l": 20,
+   "succession": 0,
+   "problems": [
+    "koolwitje",
+    "bladluis",
+    "witte-vlieg",
+    "knolvoet"
+   ],
+   "intro": {
+    "nl": "De Hollandse winterklassieker. Smaakt na de eerste nachtvorst zoeter.",
+    "en": "The Dutch winter classic. Tastes sweeter after the first night frost."
+   },
+   "storage": {
+    "nl": "Verse bladeren 3-4 dagen in de koelkast; invriezen is ideaal.",
+    "en": "Fresh leaves 3-4 days in the fridge; freezing works well."
+   },
+   "use": {
+    "nl": "Stamppot, soep of in smoothies.",
+    "en": "Mash, soup or in smoothies."
+   },
+   "fun": {
+    "nl": "Boerenkool is dezelfde soort als broccoli en bloemkool.",
+    "en": "Kale is the same species as broccoli and cauliflower."
+   },
+   "yield": {
+    "nl": "ca. 1 kg blad per plant",
+    "en": "about 1 kg of leaves per plant"
+   },
+   "desc": {
+    "nl": "Boerenkool: winterharde krulkool voor stamppot; smaakt zoeter na de eerste vorst.",
+    "en": "Kale: hardy curly kale for mash; sweeter after the first frost."
+   },
    "id": "boerenkool",
    "name": {
     "nl": "Boerenkool",
@@ -3139,6 +4699,40 @@
     "nl": "Oogst zodra de kop minstens 1 cm dik is; los de grond met een greep.",
     "en": "Harvest once the shoulder is at least 1 cm thick; loosen the soil with a fork."
    },
+   "family": "schermbloemigen",
+   "difficulty": 2,
+   "ph": "6.0-7.0",
+   "feeder": "light",
+   "pot_l": 10,
+   "succession": 4,
+   "problems": [
+    "wortelvlieg",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Houdt van losse, steenvrije grond zonder verse mest. Dun voorzichtig uit.",
+    "en": "Likes loose, stone-free soil without fresh manure. Thin carefully."
+   },
+   "storage": {
+    "nl": "Zonder loof in de koelkast of in zand in een koele kelder: maanden.",
+    "en": "Without tops in the fridge or in sand in a cool cellar: months."
+   },
+   "use": {
+    "nl": "Rauw, gestoofd, in soep of als wortelkoek.",
+    "en": "Raw, braised, in soup or as carrot cake."
+   },
+   "fun": {
+    "nl": "Oorspronkelijk waren wortels paars en wit.",
+    "en": "Carrots were originally purple and white."
+   },
+   "yield": {
+    "nl": "1 wortel per plantje",
+    "en": "1 carrot per plant"
+   },
+   "desc": {
+    "nl": "Wortel: oranje klassieker; kies korte rassen voor zware of stenige grond.",
+    "en": "Carrot: orange classic; choose short varieties for heavy or stony soil."
+   },
    "id": "wortel",
    "name": {
     "nl": "Wortel",
@@ -3207,6 +4801,42 @@
    "harvest_tip": {
     "nl": "Pluk regelmatig als de bonen knapperig en volgroeid zijn: stimuleert nieuwe bloei.",
     "en": "Pick regularly while crisp and full: stimulates new flowers."
+   },
+   "family": "vlinderbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "light",
+   "pot_l": 10,
+   "succession": 3,
+   "problems": [
+    "bladluis",
+    "slakken",
+    "roest",
+    "grauwe-schimmel"
+   ],
+   "intro": {
+    "nl": "Zorgeloze oogst en bindt zelf stikstof. Zaai pas als het echt warm is.",
+    "en": "Carefree harvest that fixes its own nitrogen. Sow only when it is really warm."
+   },
+   "storage": {
+    "nl": "Een week in de koelkast; blancheren en invriezen.",
+    "en": "A week in the fridge; blanch and freeze."
+   },
+   "use": {
+    "nl": "Gekookt of gestoomd; nooit rauw eten.",
+    "en": "Cooked or steamed; never eat raw."
+   },
+   "fun": {
+    "nl": "Rauwe bonen bevatten een giftig eiwit: koken is verplicht.",
+    "en": "Raw beans contain a toxic protein: cooking is a must."
+   },
+   "yield": {
+    "nl": "ca. 200-500 g per plant",
+    "en": "about 200-500 g per plant"
+   },
+   "desc": {
+    "nl": "Stamsperziebonen: geen steun nodig, snelle productieve oogst in de zomer.",
+    "en": "Bush green beans: no support needed, fast productive summer harvest."
    },
    "id": "sperzieboon",
    "name": {
@@ -3279,6 +4909,42 @@
     "nl": "Oogst peultjes jong en plat, voordat de erwtjes dik worden.",
     "en": "Harvest snow peas young and flat, before the peas swell."
    },
+   "family": "vlinderbloemigen",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "light",
+   "pot_l": 10,
+   "succession": 0,
+   "problems": [
+    "bladluis",
+    "meeldauw",
+    "vogels",
+    "slakken"
+   ],
+   "intro": {
+    "nl": "Houdt van koel weer: zaai vroeg in het voorjaar. Geef steun en oogst jong.",
+    "en": "Likes cool weather: sow early in spring. Give support and harvest young."
+   },
+   "storage": {
+    "nl": "Direct eten is het lekkerst; 3-4 dagen in de koelkast.",
+    "en": "Best eaten right away; 3-4 days in the fridge."
+   },
+   "use": {
+    "nl": "Rauw, gestoomd of geroerbakt.",
+    "en": "Raw, steamed or stir-fried."
+   },
+   "fun": {
+    "nl": "Gregor Mendel ontdekte erfelijkheid met erwtenplanten.",
+    "en": "Gregor Mendel discovered heredity with pea plants."
+   },
+   "yield": {
+    "nl": "ca. 100-300 g per plant",
+    "en": "about 100-300 g per plant"
+   },
+   "desc": {
+    "nl": "Peultjes en sugar snaps: zoete, knapperige peulen die je heel opeet; vroeg zaaien.",
+    "en": "Snow peas and sugar snaps: sweet, crunchy pods eaten whole; sow early."
+   },
    "id": "peultjes",
    "name": {
     "nl": "Peultjes / Sugar snaps",
@@ -3341,6 +5007,41 @@
    "harvest_tip": {
     "nl": "Oogst als het loof geel is en omgeknikt; laat de uien enkele dagen drogen.",
     "en": "Harvest when the tops yellow and fall over; let bulbs dry for a few days."
+   },
+   "family": "look",
+   "difficulty": 1,
+   "ph": "6.0-7.0",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 0,
+   "problems": [
+    "uienvlieg",
+    "valse-meeldauw",
+    "trips"
+   ],
+   "intro": {
+    "nl": "Eenvoudig en bewaarbaar. Plantuitjes slaan sneller aan dan zaaien.",
+    "en": "Easy and storable. Onion sets establish faster than seed."
+   },
+   "storage": {
+    "nl": "Droog, donker en luchtig: maanden.",
+    "en": "Dry, dark and airy: months."
+   },
+   "use": {
+    "nl": "Overal in en bij.",
+    "en": "In and with almost everything."
+   },
+   "fun": {
+    "nl": "Bij het snijden komt een gas vrij dat je ogen prikkelt: een koude ui helpt.",
+    "en": "Cutting releases a gas that stings the eyes: a chilled onion helps."
+   },
+   "yield": {
+    "nl": "1 ui per plantje",
+    "en": "1 onion per plant"
+   },
+   "desc": {
+    "nl": "Plantuitjes (geel of rood): sneller en zekerder dan zaaien; goed bewaarbaar.",
+    "en": "Onion sets (yellow or red): faster and more reliable than seed; keep well."
    },
    "id": "plantui",
    "name": {
@@ -3405,6 +5106,41 @@
    "harvest_tip": {
     "nl": "Oogst als de onderste bladeren geel zijn; laat drogen op een luchtige plek.",
     "en": "Harvest when the lower leaves yellow; dry in an airy place."
+   },
+   "family": "look",
+   "difficulty": 1,
+   "ph": "6.0-7.5",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 0,
+   "problems": [
+    "roest",
+    "uienvlieg",
+    "wortelrot"
+   ],
+   "intro": {
+    "nl": "Plant in oktober of november voor de grootste bollen in juli. Heeft winterkou nodig.",
+    "en": "Plant in October or November for the biggest bulbs in July. Needs winter cold."
+   },
+   "storage": {
+    "nl": "Droog en luchtig: 6-8 maanden.",
+    "en": "Dry and airy: 6-8 months."
+   },
+   "use": {
+    "nl": "Rauw, gebakken of geroosterd.",
+    "en": "Raw, fried or roasted."
+   },
+   "fun": {
+    "nl": "Knoflook houdt ook sommige plagen op afstand.",
+    "en": "Garlic also keeps some pests away."
+   },
+   "yield": {
+    "nl": "1 bol per teen",
+    "en": "1 bulb per clove"
+   },
+   "desc": {
+    "nl": "Knoflook: plant in de herfst, oogst in de zomer en droog goed na.",
+    "en": "Garlic: plant in autumn, harvest in summer and dry well."
    },
    "id": "knoflook",
    "name": {
@@ -3471,6 +5207,43 @@
    "harvest_tip": {
     "nl": "Pluk volledig rode vruchten in de ochtend, met steeltje.",
     "en": "Pick fully red fruit in the morning, with stalk."
+   },
+   "family": "rozenfamilie",
+   "difficulty": 1,
+   "ph": "5.5-6.5",
+   "feeder": "medium",
+   "pot_l": 5,
+   "succession": 0,
+   "problems": [
+    "slakken",
+    "grauwe-schimmel",
+    "spint",
+    "vogels",
+    "meeldauw"
+   ],
+   "intro": {
+    "nl": "Meerjarig fruit: eerste jaar enkele vruchten, daarna oogst na oogst. Vervang planten na 3-4 jaar.",
+    "en": "Perennial fruit: a few berries in year one, then more each year. Replace plants after 3-4 years."
+   },
+   "storage": {
+    "nl": "Niet wassen; 2-3 dagen in de koelkast.",
+    "en": "Do not wash; 2-3 days in the fridge."
+   },
+   "use": {
+    "nl": "Vers, jam, ijs of taart.",
+    "en": "Fresh, jam, ice cream or tart."
+   },
+   "fun": {
+    "nl": "De zaadjes zitten aan de buitenkant van de vrucht.",
+    "en": "The seeds sit on the outside of the fruit."
+   },
+   "yield": {
+    "nl": "300-500 g per plant per jaar",
+    "en": "300-500 g per plant per year"
+   },
+   "desc": {
+    "nl": "Aardbei: meerjarig fruit; plant in augustus of in het voorjaar en leg stro onder de vruchten.",
+    "en": "Strawberry: perennial fruit; plant in August or spring and lay straw under the fruit."
    },
    "id": "aardbei",
    "name": {
@@ -3634,6 +5407,296 @@
   "aubergine": {
    "nl": "Aubergine",
    "en": "Aubergine"
+  }
+ },
+ "families": {
+  "nachtschade": {
+   "nl": "Nachtschade",
+   "en": "Nightshade family",
+   "rot": 3
+  },
+  "pompoenachtigen": {
+   "nl": "Pompoenachtigen",
+   "en": "Cucurbits",
+   "rot": 3
+  },
+  "composieten": {
+   "nl": "Composieten",
+   "en": "Daisy family",
+   "rot": 2
+  },
+  "kruisbloemigen": {
+   "nl": "Kruisbloemigen",
+   "en": "Brassicas",
+   "rot": 4
+  },
+  "ganzenvoetachtigen": {
+   "nl": "Ganzenvoetachtigen",
+   "en": "Goosefoot family",
+   "rot": 3
+  },
+  "schermbloemigen": {
+   "nl": "Schermbloemigen",
+   "en": "Umbellifers",
+   "rot": 3
+  },
+  "look": {
+   "nl": "Look-achtigen",
+   "en": "Alliums",
+   "rot": 4
+  },
+  "vlinderbloemigen": {
+   "nl": "Vlinderbloemigen",
+   "en": "Legumes",
+   "rot": 3
+  },
+  "rozenfamilie": {
+   "nl": "Rozenfamilie",
+   "en": "Rose family",
+   "rot": 0
+  },
+  "lipbloemigen": {
+   "nl": "Lipbloemigen",
+   "en": "Mint family",
+   "rot": 0
+  },
+  "valeriaan": {
+   "nl": "Valeriaanachtigen",
+   "en": "Valerian family",
+   "rot": 2
+  }
+ },
+ "problems": {
+  "slakken": {
+   "kind": "pest",
+   "nl": {
+    "t": "Slakken",
+    "f": "Verzamel ’s avonds met een zaklamp, geef water in de ochtend en leg een barrière van schelpen of koper. Plant liever voorgezaaide, grotere plantjes uit."
+   },
+   "en": {
+    "t": "Slugs",
+    "f": "Collect with a torch in the evening, water in the morning and lay a barrier of shells or copper. Plant out larger pre-sown seedlings."
+   }
+  },
+  "bladluis": {
+   "kind": "pest",
+   "nl": {
+    "t": "Bladluis",
+    "f": "Spuit af met een krachtige waterstraal of zachte zeep (1 eetlepel per liter). Trek lieveheersbeestjes en zweefvliegen aan met bloemen."
+   },
+   "en": {
+    "t": "Aphids",
+    "f": "Blast off with water or soft soap (1 tbsp per litre). Attract ladybirds and hoverflies with flowers."
+   }
+  },
+  "spint": {
+   "kind": "pest",
+   "nl": {
+    "t": "Spintmijt",
+    "f": "Verhoog de luchtvochtigheid door te sproeien en verwijder zwaar aangetaste bladeren. Roofmijten helpen in de kas."
+   },
+   "en": {
+    "t": "Spider mites",
+    "f": "Raise humidity by misting and remove badly affected leaves. Predatory mites help in a greenhouse."
+   }
+  },
+  "witte-vlieg": {
+   "kind": "pest",
+   "nl": {
+    "t": "Witte vlieg",
+    "f": "Hang gele lijmplaten op, verwijder aangetaste bladeren en zorg voor luchtcirculatie. Sluipwespen (Encarsia) werken in de kas."
+   },
+   "en": {
+    "t": "Whitefly",
+    "f": "Hang yellow sticky traps, remove affected leaves and ensure airflow. Encarsia wasps work in a greenhouse."
+   }
+  },
+  "trips": {
+   "kind": "pest",
+   "nl": {
+    "t": "Trips",
+    "f": "Gebruik blauwe lijmplaten, verhoog de luchtvochtigheid en verwijder aangetaste delen."
+   },
+   "en": {
+    "t": "Thrips",
+    "f": "Use blue sticky traps, raise humidity and remove affected parts."
+   }
+  },
+  "koolwitje": {
+   "kind": "pest",
+   "nl": {
+    "t": "Koolwitje (rupsen)",
+    "f": "Dek kool af met fijn insectengaas en pluk rupsen en gele eitjes van de onderkant van het blad."
+   },
+   "en": {
+    "t": "Cabbage white caterpillars",
+    "f": "Cover brassicas with fine insect netting and pick caterpillars and yellow eggs from leaf undersides."
+   }
+  },
+  "koolvlieg": {
+   "kind": "pest",
+   "nl": {
+    "t": "Koolvlieg",
+    "f": "Gebruik koolkragen of insectengaas bij het uitplanten en wissel van plek."
+   },
+   "en": {
+    "t": "Cabbage root fly",
+    "f": "Use cabbage collars or insect netting when planting out and rotate the bed."
+   }
+  },
+  "aardvlooien": {
+   "kind": "pest",
+   "nl": {
+    "t": "Aardvlooien",
+    "f": "Houd de grond vochtig en dek af met insectengaas; zaai niet te vroeg in droog weer."
+   },
+   "en": {
+    "t": "Flea beetles",
+    "f": "Keep soil moist and cover with insect netting; avoid sowing in dry spells."
+   }
+  },
+  "wortelvlieg": {
+   "kind": "pest",
+   "nl": {
+    "t": "Wortelvlieg",
+    "f": "Dek af met fijn gaas, zaai samen met ui of prei en dun alleen uit bij regen of ’s avonds (de geur lokt de vlieg)."
+   },
+   "en": {
+    "t": "Carrot root fly",
+    "f": "Cover with fine mesh, sow together with onion or leek, and thin only in rain or evening (the scent attracts the fly)."
+   }
+  },
+  "uienvlieg": {
+   "kind": "pest",
+   "nl": {
+    "t": "Uienvlieg",
+    "f": "Gebruik gaas direct na zaaien of planten, wissel de teeltplek en verwijder aangetaste planten."
+   },
+   "en": {
+    "t": "Onion fly",
+    "f": "Use mesh right after sowing or planting, rotate and remove affected plants."
+   }
+  },
+  "preimot": {
+   "kind": "pest",
+   "nl": {
+    "t": "Preimot",
+    "f": "Gebruik insectengaas van mei tot september en verwijder aangetaste bladeren."
+   },
+   "en": {
+    "t": "Leek moth",
+    "f": "Use insect netting from May to September and remove damaged leaves."
+   }
+  },
+  "phytophthora": {
+   "kind": "disease",
+   "nl": {
+    "t": "Tomatenziekte (Phytophthora)",
+    "f": "Houd het blad droog (afdak), geef water aan de voet en verwijder aangetaste delen direct bij het restafval."
+   },
+   "en": {
+    "t": "Late blight (Phytophthora)",
+    "f": "Keep foliage dry (cover), water at the base and bin affected parts at once."
+   }
+  },
+  "meeldauw": {
+   "kind": "disease",
+   "nl": {
+    "t": "Echte meeldauw",
+    "f": "Water aan de voet, geef ruimte en verwijder aangetaste bladeren. Spuit wekelijks melk (1 deel op 9 delen water)."
+   },
+   "en": {
+    "t": "Powdery mildew",
+    "f": "Water at the base, give space and remove affected leaves. Spray milk weekly (1 part to 9 parts water)."
+   }
+  },
+  "valse-meeldauw": {
+   "kind": "disease",
+   "nl": {
+    "t": "Valse meeldauw",
+    "f": "Zorg voor ruimte en droog blad, water ’s ochtends, verwijder aangetaste planten en kies resistente rassen."
+   },
+   "en": {
+    "t": "Downy mildew",
+    "f": "Give space and keep leaves dry, water in the morning, remove affected plants and choose resistant varieties."
+   }
+  },
+  "roest": {
+   "kind": "disease",
+   "nl": {
+    "t": "Roest",
+    "f": "Verwijder aangetaste bladeren, vermijd te veel stikstof en natte bladeren en wissel van plek."
+   },
+   "en": {
+    "t": "Rust",
+    "f": "Remove affected leaves, avoid excess nitrogen and wet foliage, and rotate."
+   }
+  },
+  "grauwe-schimmel": {
+   "kind": "disease",
+   "nl": {
+    "t": "Grauwe schimmel (Botrytis)",
+    "f": "Verwijder rotte vruchten, zorg voor luchtcirculatie en leg stro of houtwol onder de vruchten."
+   },
+   "en": {
+    "t": "Grey mould (Botrytis)",
+    "f": "Remove rotting fruit, ensure airflow and lay straw or wood wool under the fruit."
+   }
+  },
+  "neusrot": {
+   "kind": "cultural",
+   "nl": {
+    "t": "Neusrot",
+    "f": "Geef gelijkmatig water, mulch de grond en verwijder aangetaste vruchten; nieuwe vruchten zijn meestal weer gezond."
+   },
+   "en": {
+    "t": "Blossom-end rot",
+    "f": "Water evenly, mulch and remove affected fruit; new fruit is usually healthy again."
+   }
+  },
+  "knolvoet": {
+   "kind": "disease",
+   "nl": {
+    "t": "Knolvoet",
+    "f": "Wissel kool minstens 4 jaar, houd de grond kalkrijk (pH 7 of hoger) en vernietig aangetaste planten."
+   },
+   "en": {
+    "t": "Clubroot",
+    "f": "Rotate brassicas at least 4 years, keep soil limey (pH 7 or higher) and destroy affected plants."
+   }
+  },
+  "doorschieten": {
+   "kind": "cultural",
+   "nl": {
+    "t": "Doorschieten",
+    "f": "Zaai in koelere perioden, geef schaduw en gelijkmatig water en kies doorschietvaste rassen."
+   },
+   "en": {
+    "t": "Bolting",
+    "f": "Sow in cooler periods, give shade and even water and choose bolt-resistant varieties."
+   }
+  },
+  "vogels": {
+   "kind": "pest",
+   "nl": {
+    "t": "Vogelvraat",
+    "f": "Dek jonge kiemplanten en rijpe vruchten af met gaas of net."
+   },
+   "en": {
+    "t": "Bird damage",
+    "f": "Cover seedlings and ripe fruit with mesh or netting."
+   }
+  },
+  "wortelrot": {
+   "kind": "cultural",
+   "nl": {
+    "t": "Wortelrot",
+    "f": "Voorkom natte voeten: laat de grond tussen gietbeurten opdrogen en zorg voor goede afwatering."
+   },
+   "en": {
+    "t": "Root rot",
+    "f": "Avoid wet feet: let the soil dry between waterings and ensure good drainage."
+   }
   }
  }
 }

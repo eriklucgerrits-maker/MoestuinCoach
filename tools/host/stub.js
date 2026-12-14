@@ -1,67 +1,74 @@
-/* Nabootsing van de hoofd-app (alleen voor testen van de nieuwe modules). Gebruikt dezelfde publieke contracten als de echte app. */
-window.MV = {};
+/* Nabootsing van de hoofd-app (alleen om de nieuwe modules te testen). Zelfde publieke contracten en dezelfde HTML-structuur als de echte app. */
+window.MV = {}; window.__photos = {}; window.__deleted = []; window.__reqs = []; window.__downloads = []; window.__toasts = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-MV.util = { esc, isIOS: () => false, isStandalone: () => false, debounce: (f) => f, jparse: (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } },
-  toISO: (d) => d.toISOString().slice(0, 10), today: () => new Date().toISOString().slice(0, 10), diffDays: (a, b) => Math.round((new Date(a) - new Date(b)) / 864e5),
-  fmtDate: (iso, l, o) => new Date(iso + 'T12:00:00').toLocaleDateString(l || 'nl', o || { day: 'numeric', month: 'short' }),
-  blobToDataURL: (b) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); }),
-  compressImage: (file, maxPx = 1024, q = 0.8) => new Promise((resolve, reject) => { const url = URL.createObjectURL(file); const img = new Image(); img.onload = () => { const r = Math.min(1, maxPx / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => { URL.revokeObjectURL(url); resolve(b); }, 'image/jpeg', q); }; img.onerror = reject; img.src = url; }) };
-MV.CONFIG = { appwrite: { endpoint: 'http://localhost:8765/v1', projectId: 't', doctorFunctionId: 'plant-doctor' } };
+const pad = (n) => String(n).padStart(2, '0');
+const toISO = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const fromISO = (s) => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d, 12); };
+MV.util = { esc, isIOS: () => false, isStandalone: () => false, debounce: (f) => f, jparse: (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } }, toISO, fromISO,
+  realToday: () => toISO(new Date()), today: () => window.__today || toISO(new Date()), addDays: (iso, n) => { const d = fromISO(iso); d.setDate(d.getDate() + n); return toISO(d); }, diffDays: (a, b) => Math.round((fromISO(a) - fromISO(b)) / 864e5),
+  fmtDate: (iso, l, o) => fromISO(iso).toLocaleDateString(l || 'nl', o || { day: 'numeric', month: 'short' }), blobToDataURL: (b) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); }),
+  download(name, blob) { window.__downloads.push({ name, size: blob.size, type: blob.type }); } };
+MV.CONFIG = { appName: 'Moestuinvriendje', appwrite: window.__realCfg ? { endpoint: 'https://x/v1', projectId: 'p' } : { endpoint: '', projectId: '' } };
 const DEF = { nl: {}, en: {} };
-MV.i18n = { lang: 'nl', extend(nl, en) { Object.assign(DEF.nl, nl); Object.assign(DEF.en, en); }, t(k, p) { let s = DEF[MV.i18n.lang][k]; if (s == null) { (window.__missing = window.__missing || new Set()).add(k); s = k; } return p ? s.replace(/\{(\w+)\}/g, (m, x) => (p[x] != null ? p[x] : m)) : s; }, DEF };
-MV.icon = (n, s) => `<svg class="ic" data-i="${n}" width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/></svg>`;
+MV.i18n = { lang: 'nl', DEF, extend(nl, en) { Object.assign(DEF.nl, nl); Object.assign(DEF.en, en); }, t(k, p) { let s = DEF[MV.i18n.lang][k]; if (s == null) { (window.__missing = window.__missing || new Set()).add(k); s = k; } return p ? s.replace(/\{(\w+)\}/g, (m, x) => (p[x] != null ? p[x] : m)) : s; } };
+MV.i18n.extend({ 'common.close': 'Sluiten', 'common.save': 'Opslaan', 'common.sure': 'Weet je het zeker?', 'toast.saved': 'Opgeslagen', 'phase.care': 'Verzorgen', 'phase.germination': 'Ontkiemen' }, { 'common.close': 'Close', 'common.save': 'Save', 'common.sure': 'Sure?', 'toast.saved': 'Saved', 'phase.care': 'Care', 'phase.germination': 'Germinating' });
+MV.icon = (n, s) => `<svg class="ic" data-i="${n}" width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24"><path d="M3 12h18" stroke="currentColor" fill="none"/></svg>`;
 MV.ui = {
-  toast(msg, kind) { let c = document.getElementById('toasts'); if (!c) { c = document.createElement('div'); c.id = 'toasts'; document.body.appendChild(c); } const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg; c.appendChild(el); (window.__toasts = window.__toasts || []).push(msg); setTimeout(() => el.remove(), 3000); },
-  confirmDlg(msg) { window.__confirm = msg; return Promise.resolve(window.__confirmAnswer !== false); },
-  avatar: () => '<svg class="av" width="44" height="44"></svg>', bar: (p) => `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i><span>${Math.round(p * 100)}%</span></div>`,
-  modal() {}, closeModal() {}
+  toast(msg, kind) { window.__toasts.push(msg); let c = document.getElementById('toasts'); if (!c) { c = document.createElement('div'); c.id = 'toasts'; document.body.appendChild(c); } const el = document.createElement('div'); el.className = 'toast ' + (kind || ''); el.textContent = msg; c.appendChild(el); setTimeout(() => el.remove(), 2500); },
+  avatar(stage, mood, group, size) { return `<svg viewBox="0 0 120 120" width="${size || 96}" height="${size || 96}" role="img" aria-label="${mood}"><rect x="30" y="80" width="60" height="30" fill="#C4704F"/><circle cx="60" cy="${70 - stage * 10}" r="${10 + stage * 3}" fill="#6F9A78"/></svg>`; },
+  bar: (p) => `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>`,
+  modal(o) { MV.ui.closeModal(); const el = document.createElement('div'); el.className = 'sheet-wrap'; el.id = 'modal'; el.innerHTML = `<div class="sheet-bg" data-act="closeModal"></div><div class="sheet glass-strong ${o.cls || ''}" role="dialog"><div class="sheet-head"><h2>${esc(o.title)}</h2><button class="icon-btn" data-act="closeModal" aria-label="Sluiten">x</button></div><div class="sheet-body">${o.body || ''}</div>${o.foot ? `<div class="sheet-foot">${o.foot}</div>` : ''}</div>`; document.body.appendChild(el); document.body.classList.add('no-scroll'); return el; },
+  closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); document.body.classList.remove('no-scroll'); }
 };
-// echte execFunction-logica uit store.js (zelfde contract: gooit bij status >= 400)
+let photoN = 0;
+const crops = [{ id: 'tomaat-rond', name: { nl: 'Tomaat – Rond', en: 'Tomato – Round' }, group: 'vruchtgewas', emoji: '🍅' }, { id: 'sla-boter', name: { nl: 'Sla – Boter', en: 'Lettuce' }, group: 'bladgewas', emoji: '🥬' }];
 MV.store = {
-  user: { $id: 'u1', name: 'Test', labels: ['admin'] }, isAdmin: true, profile: { lat: 52.7, lon: 5.29 }, plants: [{ $id: 'p1', name: 'Tommie', cropId: 'tomaat-rond', startDate: '2027-04-01', state: {} }], logs: [],
-  crops: [
-    { id: 'tomaat-rond', species: 'tomaat', name: { nl: 'Tomaat – Rond', en: 'Tomato – Round' }, emoji: '🍅', sort: 1, enabled: true, group: 'vruchtgewas' },
-    { id: 'tomaat-cherry', species: 'tomaat', name: { nl: 'Tomaat – Cherry', en: 'Tomato – Cherry' }, emoji: '🍅', sort: 2, enabled: true, group: 'vruchtgewas' },
-    { id: 'broccoli', species: 'broccoli', name: { nl: 'Broccoli', en: 'Broccoli' }, emoji: '🥦', sort: 3, enabled: true, group: 'koolgewas' },
-    { id: 'bloemkool', species: 'bloemkool', name: { nl: 'Bloemkool', en: 'Cauliflower' }, emoji: '🥦', sort: 4, enabled: true, group: 'koolgewas' },
-    { id: 'aardbei', species: 'aardbei', name: { nl: 'Aardbei', en: 'Strawberry' }, emoji: '🍓', sort: 5, enabled: true, group: 'fruit' },
-    { id: 'uit', species: 'tomaat', name: { nl: 'Uitgeschakeld', en: 'Disabled' }, emoji: '🍅', sort: 6, enabled: false, group: 'vruchtgewas' }],
-  mode: () => window.__mode || 'appwrite', labsEnabled: () => true, crop(id) { return this.crops.find((c) => c.id === id); }, logsFor: () => [],
-  async loadPublic() { window.__loads = (window.__loads || 0) + 1; if (window.__failLoad) throw new Error('boom'); }, async loadUserData() { window.__uloads = (window.__uloads || 0) + 1; },
-  logQuery(q) { (window.__queries = window.__queries || []).push(q); }, async addLog(l) { (window.__logs = window.__logs || []).push(l); }, async savePhoto() { return 'ph1'; }, async savePlant() {},
-  backend: { get kind() { return window.__mode || 'appwrite'; }, async execFunction(fid, payload) {
-    const res = await fetch(`http://localhost:8765/v1/functions/${fid}/executions`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ body: JSON.stringify(payload), async: false, method: 'POST', path: '/', headers: { 'content-type': 'application/json' } }) });
-    const txt = await res.text(); let j = {}; try { j = JSON.parse(txt); } catch (e) { j = { message: txt }; }
-    if (!res.ok) { const e = new Error(j.message || res.statusText); e.code = res.status; e.type = j.type; throw e; }
-    if (j.responseStatusCode && j.responseStatusCode >= 400) throw new Error(j.responseBody || 'function error');
-    try { return JSON.parse(j.responseBody); } catch (e) { return {}; } } }
+  user: { $id: 'u1', name: 'Erik', email: 'erik@example.com', labels: ['admin'] }, isAdmin: true, isTester: false, profile: { name: 'Erik', onboarded: true, lang: 'nl', lat: 52.7, lon: 5.29 }, crops,
+  plants: [{ $id: 'p1', name: 'Tommie', cropId: 'tomaat-rond', startDate: '2026-10-01', state: {}, _prog: 0.6, _stage: 3 }, { $id: 'p2', name: 'Krokant', cropId: 'sla-boter', startDate: '2026-11-20', state: {}, _prog: 0.3, _stage: 1 }, { $id: 'p3', name: 'Oudje', cropId: 'sla-boter', startDate: '2026-08-01', state: { finished: '2026-10-10' }, _prog: 1, _stage: 4 }],
+  logs: [], seeds: [],
+  mode() { return window.__mode || 'local'; }, labsEnabled() { return true; }, crop(id) { return crops.find((c) => c.id === id); },
+  backend: { get kind() { return window.__mode || 'local'; }, async req(m, p, o) { window.__reqs.push({ m, p, body: o && o.body }); if (window.__failReq) throw new Error('offline'); if (m === 'GET') return JSON.parse(JSON.stringify(window.__remotePrefs || {})); window.__remotePrefs = o.body.prefs; return o.body.prefs; },
+    async photoUrl(id) { return window.__photos[id] || ''; }, async deletePhoto(id) { window.__deleted.push(id); delete window.__photos[id]; } },
+  async savePhoto(blob) { const id = 'ph' + (++photoN); window.__photos[id] = URL.createObjectURL(blob); return id; }, async saveProfile(patch) { Object.assign(this.profile, patch); return this.profile; },
+  async wipeData() { window.__wiped = (window.__wiped || 0) + 1; this.plants = []; this.logs = []; }, async signOut() { this.user = null; this.profile = null; }
 };
-MV.helpers = { cname: (c) => c.name[MV.i18n.lang] || c.name.en, calc: () => ({ stage: 2, mood: 'happy', phase: 'care' }), active() { return MV.store.plants; }, garden: () => 'bak',
-  titleRow: (t, r) => `<div class="title-row"><h1 class="large-title" data-title="${esc(t)}">${esc(t)}</h1>${r || ''}</div>` };
-MV.S = { doc: { plantId: '', cropId: '', blob: null, prev: '', question: '', result: null, loading: false }, cache: new Map(), weather: null };
-MV.ai = { mode: () => (MV.store.mode() === 'appwrite' ? 'proxy' : 'demo'), parse(text) { const m = String(text || '').match(/\{[\s\S]*\}/); if (!m) throw new Error('no json'); const j = JSON.parse(m[0]);
-  return { diagnosis: j.diagnosis || '', category: j.category || 'other', severity: j.severity || 'low', confidence: +j.confidence || 0, cause: j.cause || '', steps: j.steps || [], prevention: j.prevention || '' }; },
-  demo: (o) => ({ demo: true, diagnosis: 'Demo: ' + (o.question || ''), category: 'other', severity: 'low', confidence: 0.5, cause: 'c', steps: ['a'], prevention: '' }), async analyze() { throw new Error('direct'); } };
-MV.views = {
-  settings: () => '<div class="page"><h1 class="large-title">Profiel</h1><section class="sec"><div class="card">instellingen</div></section></div>',
-  admin: (tab) => `<div class="page wide"><div class="title-row"><h1 class="large-title">Beheer</h1></div><div class="seg scroll"><a href="#/admin/crops">Groenten</a><a href="#/admin/settings">Instellingen</a></div><section class="card">tab ${tab || 'crops'}</section></div>`,
-  start: () => '<div class="page"><div class="title-row"><h1 class="large-title">Nieuwe plant</h1></div><section class="card">kies</section></div>',
-  testlab: () => '<div class="page testlab"><div class="title-row"><h1 class="large-title">Testlab</h1></div><section class="card">lab</section></div>',
-  home: () => '<div class="page"><div class="title-row"><h1 class="large-title">Home</h1></div>' + Array.from({ length: 30 }, (_, i) => `<div class="card">kaart ${i}</div>`).join('') + '</div>'
+MV.helpers = { calc: (p) => ({ stage: p._stage || 2, mood: 'happy', progress: p._prog == null ? 0.5 : p._prog, phase: 'care', harvestDue: '2027-03-01' }), cname: (c) => c.name[MV.i18n.lang] || c.name.en, active: () => MV.store.plants.filter((p) => !(p.state && p.state.finished)) };
+MV.S = { cache: new Map() }; MV.act = {}; MV.form = {}; MV.inp = {}; MV.chg = {};
+MV.act.closeModal = () => MV.ui.closeModal();
+MV.act.testAccount = async (el) => { window.__testAccount = (window.__testAccount || 0) + 1; if (el) el.disabled = true; MV.store.user = { $id: 'local-user', name: 'Test Tuinier', email: 'test@moestuin.local', labels: ['admin', 'tester'] }; MV.store.profile = { name: 'Test Tuinier', onboarded: true }; MV.render(); };
+MV.act.loadScenario = async () => { window.__scenario = (window.__scenario || 0) + 1; };
+MV.act.wipeAll = async () => { await MV.store.signOut(); MV.render(); };
+MV.act.toggleTheme = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
+
+const nav = (cls, g) => [['home', 'Home'], ['garden', 'Mijn tuin'], ['discover', 'Ontdek'], ['insights', 'Inzicht'], ['settings', 'Profiel']].map(([n, l]) => `<a href="#/${n}" class="${cls} ${g === n ? 'on' : ''}"><span class="ni">${MV.icon('x', 20)}</span><span class="nl">${l}</span></a>`).join('');
+const wxCard = (alerts) => `<section class="card wx"><div class="wx-head"><div class="wx-now">${MV.icon('cloud', 34)}<div><b>11°C</b><small class="muted">Noord-Holland</small></div></div><div class="wx-days">${['ma', 'di', 'wo', 'do', 'vr'].map((d, i) => `<div class="wd"><small>${d}</small>${MV.icon('rain', 22)}<b>${[11, 11, 11, 8, 9][i]}°</b><small>${[9, 10, 8, 5, 7][i]}°</small></div>`).join('')}</div></div>${alerts || ''}</section>`;
+const V = {
+  home: () => `<div class="page"><header class="page-head"><div class="title-row"><h1 class="large-title" data-title="Hoi">Goedemiddag, Erik</h1></div><p class="sub">maandag</p></header>${wxCard(window.__alerts)}<a class="sos" href="#/doctor"><span class="sos-t"><b>Noodhulp</b></span></a><section class="sec"><div class="sec-head"><h2>Vandaag te doen</h2></div><div class="group"><div class="row">taak</div></div></section></div>`,
+  garden: () => `<div class="page wide"><div class="title-row"><h1 class="large-title">Mijn tuin</h1><a class="btn sm" href="#/start">Nieuwe plant</a></div><div class="seg"><a>Actief</a><a>Afgerond</a><a>Zaaddoos</a></div><div class="card">kaarten</div></div>`,
+  discover: () => `<div class="page wide"><div class="title-row"><h1 class="large-title">Ontdek</h1></div><div class="card">kalender</div></div>`,
+  insights: () => `<div class="page insights"><div class="title-row"><h1 class="large-title">Inzicht</h1></div><div class="kpis"><div class="card kpi">8</div><div class="card kpi">9</div></div></div>`,
+  settings: () => `<div class="page"><div class="title-row"><h1 class="large-title">Profiel</h1></div><section class="card profile-head"><div class="me-big">E</div><div><b>Erik</b><small class="muted">erik@example.com</small></div></section><section class="sec"><div class="sec-head"><h2>Weergave</h2></div><div class="card">thema</div></section></div>`,
+  plant: (id) => { const p = MV.store.plants.find((x) => x.$id === id) || MV.store.plants[0]; return `<div class="page plant-page"><section class="card ph-head"><div class="ph-av">${MV.ui.avatar(2, 'happy', 'v', 100)}</div><div class="ph-info"><div class="ph-title"><h1 class="large-title">${esc(p.name)}</h1><button class="icon-btn" data-act="renamePlant">✎</button></div></div></section></div>`; },
+  start: () => `<div class="page"><div class="title-row"><h1 class="large-title">Nieuwe plant</h1></div><div class="card">kies</div></div>`,
+  doctor: () => `<div class="page"><div class="title-row"><h1 class="large-title">Plantendokter</h1></div></div>`,
+  admin: (tab) => `<div class="page wide"><div class="title-row"><h1 class="large-title">Beheer</h1></div><div class="seg"><a href="#/admin/crops">Groenten</a><a href="#/admin/settings">Instellingen</a></div><section class="card">tab ${tab || 'crops'}</section></div>`,
+  testlab: () => `<div class="page testlab"><div class="title-row"><h1 class="large-title">Testlab</h1></div><section class="card">lab</section></div>`,
+  auth: () => `<div class="auth"><div class="auth-card glass-strong"><h1>Auth</h1><button class="btn" data-act="testAccount">Testaccount</button></div></div>`
 };
-MV.act = {}; MV.form = {}; MV.inp = {}; MV.chg = {};
+const GROUP = { plant: 'garden', start: 'garden', crop: 'discover', admin: 'settings', testlab: 'settings' };
 MV.render = function (o) {
   o = o || {}; const y = window.scrollY; const h = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean); const name = h[0] || 'home'; document.body.dataset.route = name;
-  const v = MV.views[name] || MV.views.home; window.__renders = (window.__renders || 0) + 1;
-  document.getElementById('app').innerHTML = `<header class="topbar glass"><div class="tb-l">logo</div><div class="tb-r"><button class="icon-btn glass" data-act="toggleTheme">T</button><a class="me" href="#/settings">T</a></div></header><main id="view" class="main">${v(h[1])}</main>`;
-  window.scrollTo(0, o.keepScroll ? y : 0); MV.afterRender();
+  let html; if (!MV.store.user) html = V.auth(); else { const g = GROUP[name] || name; const view = (V[name] || V.home)(h[1]);
+    html = `<div class="app"><aside class="side glass"><a class="brand" href="#/home">logo</a><nav>${nav('nv', g)}</nav><a class="side-sos" href="#/doctor"><span>Plantendokter</span></a><div class="side-bottom"><small>Erik</small></div></aside>
+      <div class="main-wrap"><header class="topbar glass-bar" id="topbar"><div class="tb-l"><a class="brand-m" href="#/home">logo</a></div><div class="tb-title" id="tb-title"></div><div class="tb-r"><span class="wx-chip glass">11°</span><button class="icon-btn glass" data-act="toggleTheme">T</button><a class="me" href="#/settings">E</a></div></header><main id="view" class="main">${view}</main></div>
+      <div class="dock"><nav class="tabbar glass">${nav('tb', g)}</nav><a class="fab glass" href="#/doctor" aria-label="Plantendokter">${MV.icon('scan', 24)}</a></div></div>`; }
+  document.getElementById('app').innerHTML = html; window.scrollTo(0, o.keepScroll ? y : 0); window.__renders = (window.__renders || 0) + 1; MV.afterRender();
 };
 MV.afterRender = function () { window.__afterRender = (window.__afterRender || 0) + 1; };
-MV.afterChange = function (o) { if (!(o && o.noRender)) MV.render({ keepScroll: true }); };
-MV.loadWeather = async function () { window.__weather = (window.__weather || 0) + 1; };
-window.addEventListener('hashchange', () => MV.render());
+MV.afterChange = () => MV.render({ keepScroll: true });
+window.addEventListener('hashchange', () => { MV.ui.closeModal(); MV.render(); });
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el) return; const f = MV.act[el.dataset.act]; if (f) { if (el.tagName === 'BUTTON' || el.tagName === 'A') e.preventDefault(); f(el, e); } });
-document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); const h = MV.form[f.dataset.form]; if (h) Promise.resolve(h(f, e)).catch((err) => { console.error(err); MV.ui.toast(err.message || 'Error', 'warn'); }); } });
-document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (el && MV.inp[el.dataset.input]) MV.inp[el.dataset.input](el, e); });
+document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); const h = MV.form[f.dataset.form]; if (h) Promise.resolve(h(f, e)).catch((err) => { console.error(err); MV.ui.toast(err.message, 'warn'); }); } });
 document.addEventListener('change', (e) => { const el = e.target.closest('[data-change]'); if (el && MV.chg[el.dataset.change]) MV.chg[el.dataset.change](el, e); });
-document.addEventListener('DOMContentLoaded', () => { MV.i18n.extend({ 'common.close': 'Sluiten', 'ai.crop': 'Gewas', 'ai.phase': 'Groeifase', 'ai.days': 'Dagen sinds zaaien', 'ai.question': 'Vraag', 'ai.noQuestion': 'Geen vraag', 'doctor.confidence': 'Zekerheid: {n}%' }, { 'common.close': 'Close', 'ai.crop': 'Crop', 'doctor.confidence': 'Confidence: {n}%' }); MV.render(); });
+if (window.__createdAt) MV.store.profile.$createdAt = window.__createdAt;
+if (window.__noUser) { MV.store.user = null; MV.store.profile = null; }

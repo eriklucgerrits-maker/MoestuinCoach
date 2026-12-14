@@ -1,0 +1,52 @@
+/* ext2.css - versie 2.2: compacte weerkaart, profiel, delen, rondleiding. Gebruikt de variabelen uit app.css. */
+
+/* ---------- weerkaart: temperatuur links, 5-daagse voorspelling ernaast ---------- */
+.card.wx{padding:12px 14px}
+.wx .wx-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;flex-wrap:nowrap}
+.wx .wx-now{gap:10px;min-width:0}
+.wx .wx-now>svg{width:30px;height:30px}
+.wx .wx-now div{min-width:0}
+.wx .wx-now b{font-size:1.5rem;line-height:1.05;white-space:nowrap}
+.wx .wx-now small{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11.5ch}
+.wx .wx-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible;justify-items:center;min-width:0}
+.wx .wd{min-width:0;width:100%;font-size:.78rem;gap:1px}.wx .wd b{font-size:.86rem}
+.wx .wd svg{width:20px;height:20px}
+.wx .wd small{font-size:.72rem}
+.wx .note{padding:8px 12px;margin:8px 0 0}
+.wx .note p{font-size:.9rem}
+@media(max-width:339px){.wx .wx-days{grid-template-columns:repeat(4,minmax(0,1fr))}.wx .wd:nth-child(5){display:none}}
+@media(min-width:600px){.wx .wx-days{max-width:420px;justify-self:end;width:100%}.wx .wx-now small{max-width:none}}
+
+/* ---------- profiel ---------- */
+.me{overflow:hidden}.me.has-img{background:var(--surface2)}.me img{width:100%;height:100%;object-fit:cover;display:block}
+.me-big{overflow:hidden}.me-big img{width:100%;height:100%;object-fit:cover;display:block}
+.pers-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pers-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 140px}.pers-info b{font-size:1.1rem;overflow-wrap:anywhere}.pers-info span{overflow-wrap:anywhere}
+.pe-av-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pe-av{width:84px;height:84px;font-size:2rem;flex:none}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;padding:4px 2px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--sl);cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.18);transition:transform .25s var(--spring)}
+[data-theme=dark] .swatch{background:var(--sd)}.swatch:active{transform:scale(.9)}.swatch.on{border-color:var(--text);transform:scale(1.08)}
+
+/* ---------- delen ---------- */
+.sh-wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sh-canvas{width:100%;max-width:340px;height:auto;aspect-ratio:1080/1350;border-radius:22px;box-shadow:var(--shadow);justify-self:center;background:var(--surface2)}
+.sh-side{display:flex;flex-direction:column;gap:12px;min-width:0}.sh-opts{display:flex;gap:14px;flex-wrap:wrap}.sh-opt.off{opacity:.45}
+.sh-main .btn{flex:1 1 150px}.sh-links{display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:700px){.sh-wrap{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start}.sh-canvas{max-width:none}}
+
+/* ---------- rondleiding ---------- */
+.tour{position:fixed;inset:0;z-index:300;touch-action:none;overscroll-behavior:contain}
+.tour-block{position:absolute;inset:0}
+.tour.center .tour-block{background:rgba(4,9,6,.78)}
+.tour-hole{position:fixed;display:none;border-radius:18px;box-shadow:0 0 0 100vmax rgba(4,9,6,.78);outline:2px solid rgba(255,255,255,.85);outline-offset:0;pointer-events:none;transition:left .35s var(--ease),top .35s var(--ease),width .35s var(--ease),height .35s var(--ease)}
+.tour.moving .tour-bubble{opacity:0}
+.tour-bubble{position:fixed;padding:16px 16px 14px;border-radius:26px;max-height:calc(100dvh - 24px);overflow:auto;transition:left .3s var(--ease),top .3s var(--ease),opacity .2s;color:var(--text)}
+.tour-bubble.pop{animation:tourPop .4s var(--spring)}@keyframes tourPop{from{transform:scale(.94);opacity:.4}}
+.tour-bubble:focus{outline:none}
+.tour-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.tour-step{font-size:.76rem;font-weight:700;color:var(--muted)}
+.tour-dots{display:flex;gap:4px}.tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.tour-dots i.on{background:var(--tint);width:16px;border-radius:9px}.tour-dots i.past{background:color-mix(in srgb,var(--tint) 50%,transparent)}
+.tour-bubble h3{margin:0 0 4px;font-size:1.12rem}.tour-p{margin:0 0 12px;font-size:.95rem;line-height:1.45}
+.tour-actions{display:flex;align-items:center;gap:8px}.tour-actions .btn{min-height:40px}
+.tour-arrow{position:absolute;width:14px;height:14px;background:inherit;border:inherit;border-right:0;border-bottom:0;transform:translateX(-50%) rotate(45deg);left:50%;top:-8px;border-radius:3px 0 0 0;background-color:rgb(var(--glass-rgb)/var(--glass-a2))}
+.tour-bubble[data-pos=above] .tour-arrow{top:auto;bottom:-8px;transform:translateX(-50%) rotate(225deg)}
+.tour-bubble[data-pos=right] .tour-arrow{transform:translateY(-50%) rotate(-45deg);top:50%}
+@media(prefers-reduced-motion:reduce){.tour-hole,.tour-bubble{transition:none}.tour-bubble.pop{animation:none}}

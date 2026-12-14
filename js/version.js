@@ -1,11 +1,11 @@
 /* version.js - appversie. Verhoog 'v' bij elke release; de app vergelijkt dit met de versie op de server (updatebanner). */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.1.0', date: '2026-12-14',
+  v: '2.2.0', date: '2026-12-14',
   notes: {
-    nl: ['Naar beneden trekken ververst de app (iPhone en iPad), op desktop de verversknop bovenin.', 'Volledig verversen: wist app-bestanden uit het geheugen en laadt alles opnieuw (ook in Beheer).', 'Versienummer en updatemelding.',
-      'Plantendokter: nieuw tabblad “Welke plant?” herkent een plant aan blad, bloem of vrucht (Pl@ntNet).', 'Plantendokter: foto-diagnose werkt via de Appwrite-functie; verbindingstest in Beheer → Instellingen.'],
-    en: ['Pull down to refresh the app (iPhone and iPad); on desktop use the refresh button at the top.', 'Full refresh: clears cached app files and reloads everything (also in Admin).', 'Version number and update notice.',
-      'Plant doctor: new “Which plant?” tab identifies a plant from a leaf, flower or fruit (Pl@ntNet).', 'Plant doctor: photo diagnosis runs through the Appwrite function; connection test in Admin → Settings.']
+    nl: ['Rondleiding bij de eerste keer openen (met overslaan en volgende); opnieuw starten via Profiel.', 'Persoonlijk profiel: profielfoto, korte omschrijving en eigen kleur.', 'Deel je voortgang (of één plant) als plaatje via WhatsApp, Instagram, Facebook, X, LinkedIn of e-mail.',
+      'Weerkaart compacter: de 5-daagse voorspelling staat naast de temperatuur.', 'Demo starten in één tik via Beheer, Testlab of Profiel.'],
+    en: ['Guided tour on first launch (with skip and next); restart it from Profile.', 'Personal profile: photo, short description and your own colour.', 'Share your progress (or a single plant) as an image via WhatsApp, Instagram, Facebook, X, LinkedIn or email.',
+      'Compact weather card: the 5-day forecast sits next to the temperature.', 'Start a demo in one tap from Admin, Test lab or Profile.']
   }
 };

@@ -1,0 +1,33 @@
+name: Appwrite setup
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: 'Endpoint, bv. https://fra.cloud.appwrite.io/v1'
+        required: true
+      project:
+        description: 'Project ID'
+        required: true
+      admin_email:
+        description: 'E-mailadres van de beheerder (optioneel)'
+        required: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run setup
+        env:
+          APPWRITE_ENDPOINT: ${{ inputs.endpoint }}
+          APPWRITE_PROJECT: ${{ inputs.project }}
+          APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
+          ADMIN_EMAIL: ${{ inputs.admin_email }}
+        run: |
+          if [ -n "$ADMIN_EMAIL" ]; then
+            node appwrite/setup.mjs --admin-email "$ADMIN_EMAIL"
+          else
+            node appwrite/setup.mjs
+          fi

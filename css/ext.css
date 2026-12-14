@@ -1,0 +1,21 @@
+/* ext.css - verversen, updatebanner, pull-to-refresh en Plantendokter v2. Gebruikt de variabelen en klassen uit app.css. */
+html,body{overscroll-behavior-y:contain}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:150;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--tint);pointer-events:none;opacity:0;transform:translate(-50%,-70px);transition:opacity .15s}
+.ptr.on{opacity:1}.ptr.ready{background:var(--tint);color:var(--on-tint)}.ptr.busy{transition:transform .25s var(--ease),opacity .15s}.ptr.busy svg{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+.update-banner{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:120;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:24px;max-width:520px;margin:0 auto;animation:toastIn .45s var(--spring)}
+.update-banner>span{flex:1;min-width:0;line-height:1.25}.update-banner>svg{color:var(--tint)}
+@media(min-width:900px){.update-banner{left:auto;right:24px;bottom:24px;margin:0}}
+.tb-refresh{display:none}@media(min-width:900px){.tb-refresh{display:inline-grid}}
+.tb-refresh.busy svg{animation:ptrspin .8s linear infinite}
+.ver-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.admin-tools{align-items:center}
+.doc-tabs{margin:2px 0 4px}.id-link{align-self:flex-start}
+.id-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;width:100%}
+.id-thumb{position:relative;margin:0;min-width:0}.id-thumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--surface2);display:block}
+.id-thumb figcaption{font-size:.72rem;color:var(--muted);text-align:center;margin-top:2px}
+.id-thumb .icon-btn{position:absolute;top:3px;right:3px;width:28px;height:28px;background:rgba(0,0,0,.55);color:#fff}
+.cands{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cand{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface2);min-width:0}.cand.best{box-shadow:0 0 0 2px var(--tint)}
+.cand-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cand-main{min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}.sci{font-style:italic;overflow-wrap:anywhere}.cand-score{font-weight:800;font-size:1.15rem;flex:none}
+.cand-match{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.chip.ok{background:var(--tint-soft);color:var(--tint)}
+.ai-status .group{margin-top:8px}

@@ -28,7 +28,8 @@
   P.save = async function (patch) {
     const u = uid(); if (!u) return null; const next = Object.assign({}, P.data || {}, patch); P.data = next;
     try { localStorage.setItem(key(u), JSON.stringify(next)); } catch (e) { /* vol */ }
-    const b = st().backend; if (b && b.kind === 'appwrite') { try { await b.req('PATCH', '/account/prefs', { body: { prefs: next } }); } catch (e) { console.warn('prefs', e); } }
+    P.lastSaveError = null;
+    const b = st().backend; if (b && b.kind === 'appwrite') { try { await b.req('PATCH', '/account/prefs', { body: { prefs: next } }); } catch (e) { P.lastSaveError = e; console.warn('prefs', e); } }
     if (patch.accent !== undefined) P.applyAccent();
     return next;
   };
@@ -76,13 +77,36 @@
       <div><b class="lbl">${E(t('pe.color'))}</b><div class="swatches" role="radiogroup" aria-label="${E(t('pe.color'))}">${ACC.map((a) => `<button type="button" class="swatch ${cur === a.id ? 'on' : ''}" role="radio" aria-checked="${cur === a.id}" data-act="pickAccent" data-a="${a.id}" style="--sl:${a.light};--sd:${a.dark}" aria-label="${E(t('acc.' + a.id))}" title="${E(t('acc.' + a.id))}"></button>`).join('')}</div></div>
       <button class="btn block lg" type="submit">${E(t('common.save'))}</button></form>` });
   };
+  // korte, begrijpelijke reden + technische code tussen haakjes (handig om door te sturen)
+  P.explain = function (stage, e) {
+    const c = e && e.code, ty = (e && e.type) || ''; const tech = [stage, c, ty].filter(Boolean).join(' · ');
+    let msg;
+    if (stage === 'read') msg = t('pe.errRead');
+    else if (e instanceof TypeError || (e && /Failed to fetch|NetworkError|network/i.test(e.message || ''))) msg = t('pe.errNet');
+    else if (c === 401) msg = t('pe.err401');
+    else if (c === 404 && stage === 'upload') msg = t('pe.err404');
+    else if (c === 403 && /transformations/.test(ty)) msg = t('pe.errPlan');
+    else if (c === 413 || /file_size|too_large/.test(ty)) msg = t('pe.err413');
+    else if (c === 400 && stage === 'upload') msg = t('pe.err400');
+    else if (c === 429) msg = t('pe.err429');
+    else if (stage === 'show') msg = t('pe.errShow');
+    else msg = t('pe.photoFail');
+    return `${msg} (${tech})`;
+  };
   MV.chg.avatarPick = async (el) => {
     const f = el.files && el.files[0]; el.value = ''; if (!f) return;
+    let stage = 'read', id = '';
     try {
-      const blob = await squareBlob(f, 320); const old = P.get('avatarId', ''); const id = await st().savePhoto(blob);
-      await P.save({ avatarId: id }); P.avatarUrl = (await st().backend.photoUrl(id)) || ''; if (old && old !== id) { try { await st().backend.deletePhoto(old); } catch (e) { /* ignore */ } }
-      const av = document.getElementById('pe-av'); if (av) av.innerHTML = avatarInner(); UI.toast(t('pe.photoSaved')); MV.render({ keepScroll: true });
-    } catch (e) { console.warn(e); UI.toast(t('pe.photoFail'), 'warn'); }
+      const blob = await squareBlob(f, 320);
+      stage = 'upload'; const old = P.get('avatarId', ''); id = await st().savePhoto(blob);
+      stage = 'save'; await P.save({ avatarId: id });
+      stage = 'show'; const url = (await st().backend.photoUrl(id)) || '';
+      if (!url) { const fe = (MV.photoFix && MV.photoFix.lastError) || {}; const err = new Error('show'); err.code = fe.code; err.type = fe.type; throw err; }
+      P.avatarUrl = url; if (old && old !== id) { try { await st().backend.deletePhoto(old); } catch (e) { /* ignore */ } }
+      const av = document.getElementById('pe-av'); if (av) av.innerHTML = avatarInner();
+      MV.render({ keepScroll: true });
+      if (P.lastSaveError) UI.toast(t('pe.syncFail'), 'warn'); else UI.toast(t('pe.photoSaved'));
+    } catch (e) { console.warn('profielfoto', stage, e); UI.toast(P.explain(stage, e), 'warn'); }
   };
   MV.act.avatarRemove = async () => {
     const old = P.get('avatarId', ''); await P.save({ avatarId: '' }); P.avatarUrl = ''; if (old) { try { await st().backend.deletePhoto(old); } catch (e) { /* ignore */ } }

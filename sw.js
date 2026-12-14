@@ -1,9 +1,9 @@
 /* Service worker: offline app-shell (netwerk eerst, dus updates komen direct door) + pushmeldingen (push volgt in een latere fase) */
-const CACHE = 'moestuin-v5';
+const CACHE = 'moestuin-v6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/ext.css', 'css/ext2.css', 'css/ext3.css', 'icons/icon.svg', 'icons/icon-192.png',
   'js/util.js', 'js/config.js', 'js/seed.js', 'js/i18n.js', 'js/i18n2.js', 'js/icons.js', 'js/store.js', 'js/engine.js', 'js/weather.js', 'js/ai.js', 'js/ui.js',
   'js/views-main.js', 'js/views-tools.js', 'js/views-catalog.js', 'js/views-insights.js', 'js/views-test.js', 'js/views-account.js', 'js/views-admin.js', 'js/app.js',
-  'js/version.js', 'js/i18n3.js', 'js/refresh.js', 'js/plantid.js', 'js/i18n4.js', 'js/profile.js', 'js/share.js', 'js/tour.js', 'js/polish.js', 'js/i18n5.js', 'js/tweaks.js'];
+  'js/version.js', 'js/i18n3.js', 'js/refresh.js', 'js/plantid.js', 'js/i18n4.js', 'js/profile.js', 'js/share.js', 'js/tour.js', 'js/polish.js', 'js/i18n5.js', 'js/photofix.js', 'js/tweaks.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

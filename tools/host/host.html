@@ -1,12 +1,14 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Testhost 2.5</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Testhost 2.7</title>
 <script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"light"</script>
-<link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext5.css" id="ext5css"></head>
-<body><div id="app"><div class="splash">…</div></div>
-<script src="/tools/host/stub.js"></script><script src="/tools/host/appwrite_like.js"></script>
+<link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext6.css" id="ext6css"><style id="sabov"></style></head>
+<body><div id="app"></div>
 <script>
- /* ?bare=1 = zonder de 2.5-onderdelen (voor 'voor/na'-vergelijkingen) */
- (function(){var bare=/[?&]bare=1/.test(location.search); window.__bare=bare; if(bare){document.getElementById('ext5css').disabled=true}
-  var list=['version','i18n7','langs','lang-pack-1','lang-pack-2','lang-pack-3','lang-pack-4','photos','calendar','guide','security'];
-  if(!bare) list.forEach(function(f){document.write('<script src="/js/'+f+'.js"><\/script>')});})();
+ /* ?sab=34 = hoogte van het gebied onder de tabbalk (home-indicator); ?bare=1 = zonder de 2.7-onderdelen; ?remote=2.8.0 = nieuwere versie op de server */
+ (function(){var q=new URLSearchParams(location.search);document.getElementById('sabov').textContent=':root{--sab:'+(q.get('sab')||'0')+'px}';window.__remote=q.get('remote')||null;window.__bare=!!q.get('bare');if(q.get('bare'))document.getElementById('ext6css').disabled=true;})();
 </script>
+<script src="/tools/host/stub.js"></script>
+<script>
+ (function(){var list=['version','history','i18n8','changelog','tweaks3'];if(!window.__bare)list.forEach(function(f){document.write('<script src="/js/'+f+'.js"><\/script>')});else document.write('<script src="/js/version.js"><\/script>');})();
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){MV.render()})</script>
 </body></html>

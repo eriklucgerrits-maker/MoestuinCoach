@@ -1,0 +1,31 @@
+/* ext6.css - versie 2.7: versienummer onderin het menu + versiegeschiedenis, Home zonder scan-kaart. */
+:root{--sab:env(safe-area-inset-bottom,0px)}
+
+/* ---------- Home: scan-kaart weg (de scanner staat in het menu) ---------- */
+body[data-route=home] #view a.sos:not(.small){display:none!important}
+
+/* ---------- versienummer: zijbalk (iPad liggend / desktop) ---------- */
+.vchip{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.74rem;font-weight:600;letter-spacing:.01em;padding:0 10px;min-height:28px;border-radius:999px;cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.vchip:hover{background:var(--tint-soft);color:var(--tint)}.vchip:active{transform:scale(.97)}
+.vchip .vdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 2px color-mix(in srgb,var(--warm) 22%,transparent);flex:none}
+.vchip.in-side{align-self:flex-start;margin:4px 0 2px 2px}
+
+/* ---------- versienummer: onder de tabbalk (iPhone / iPad staand) ---------- */
+.vchip.in-dock{background:rgb(var(--glass-rgb)/var(--glass-a));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--glass-edge);box-shadow:var(--shadow);display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + (var(--sab) / 2) - 5px);min-height:20px;padding:0 10px;font-size:.66rem;z-index:41;pointer-events:auto;white-space:nowrap}
+.vchip.in-dock::before{content:"";position:absolute;inset:-10px -18px}   /* groter tikgebied (± 40 px) zonder het label groter te maken */
+.vchip.in-dock:active{transform:translateX(-50%) scale(.97)}
+html.has-sab .vchip.in-dock{display:inline-flex}
+@media(min-width:900px){.vchip.in-dock{display:none!important}}
+@media (prefers-reduced-transparency:reduce){.vchip.in-dock{background:var(--surface)}}
+
+/* ---------- versiegeschiedenis ---------- */
+.cl{display:flex;flex-direction:column;gap:12px}
+.cl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.cl-head b{font-size:1.15rem}
+.cl-list{margin:0;padding:0 0 0 1.15em}.cl-list li{margin:.35em 0;line-height:1.4}
+.cl-h{margin:6px 0 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cl-old{display:flex;flex-direction:column;gap:6px}
+.cl-v{border-radius:var(--r-md);background:var(--surface2);overflow:hidden}
+.cl-v>summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none}.cl-v>summary::-webkit-details-marker{display:none}
+.cl-v>summary small{flex:1}.cl-v>summary svg:last-child{color:var(--muted);transition:transform .2s}.cl-v[open]>summary svg:last-child{transform:rotate(180deg)}
+.cl-v .cl-list,.cl-v>p{padding:0 14px 12px 2.2em;margin:0}
+.cl-update{align-items:center;flex-wrap:wrap}.cl-update p{flex:1 1 140px}

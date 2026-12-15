@@ -1,0 +1,23 @@
+/* ext5.css - versie 2.5: wachtwoord en beveiliging. Gebruikt de variabelen en klassen uit app.css. */
+
+/* ---------- wachtwoordvelden ---------- */
+.pw{position:relative;display:flex;align-items:center}.pw input{padding-right:50px}
+.pw-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.pw-eye:hover{background:var(--tint-soft);color:var(--tint)}.pw-eye.on{color:var(--tint);background:var(--tint-soft)}
+.pw-extra{display:flex;flex-direction:column;gap:6px;margin-top:-6px}
+.pw-meter{display:flex;align-items:center;gap:10px;min-height:18px}.pw-meter .bars{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.pw-meter .bars i{height:6px;border-radius:9px;background:var(--line);transition:background .2s}
+.pw-meter[data-l="1"] .bars i:nth-child(-n+1){background:var(--bad)}.pw-meter[data-l="2"] .bars i:nth-child(-n+2){background:var(--warn)}.pw-meter[data-l="3"] .bars i{background:var(--ok)}
+.pw-lbl{font-size:.8rem;font-weight:650;color:var(--muted);min-width:5.5em;text-align:right}
+.pw-rules{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.84rem;color:var(--muted)}.pw-rules li{display:flex;gap:8px;align-items:baseline}.pw-rules li::before{content:"○";width:1.1em;flex:none;text-align:center}.pw-rules li.ok{color:var(--ok)}.pw-rules li.ok::before{content:"✓";font-weight:800}
+.fg-sent{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.fg-sent>svg{color:var(--tint)}.fg-sent h3{margin:0}.fg-sent p{margin:0 0 6px}
+.sec-ver{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:var(--r-md);background:var(--surface2);margin-bottom:10px}.sec-ver.ok>svg{color:var(--ok)}.sec-ver.no>svg{color:var(--warn)}
+.sec-ver .sv-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column}.sec-card .acc{margin-top:6px}.sec-card .acc ul{padding-left:1.1em}.sec-card .acc li{margin:.4em 0;font-size:.9rem}
+
+/* titel op inlog-/herstelschermen */
+.auth-card>h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+
+/* kop van het inlog-/herstelscherm: merknaam en taalkeuze blijven binnen de kaart (ook op 320 px) */
+.auth-top{gap:10px;min-width:0}
+.auth-top .brand{min-width:0;overflow:hidden;white-space:nowrap}
+.auth-top .brand b{overflow:hidden;text-overflow:ellipsis}
+.auth-top select{flex:none;max-width:none}

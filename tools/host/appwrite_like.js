@@ -1,9 +1,7 @@
-/* Zelfde code als MV.store (store.js 2.x): Appwrite-verbinding via REST. Alleen om photofix en de profielfoto tegen een nagebootste server te testen.
-   De methodes req / putPhoto / photoUrl (oud: /preview) / deletePhoto zijn letterlijk overgenomen uit store.js. */
+/* Zelfde code als de Appwrite-klasse in js/store.js (req, login, register, logout, currentUser, finishOAuth); alleen om security.js tegen een nagebootste server te testen. */
 (function () {
-  const U = MV.util;
   class Appwrite {
-    constructor(cfg) { this.kind = 'appwrite'; this.ep = cfg.endpoint.replace(/\/+$/, ''); this.pid = cfg.projectId; this.db = cfg.databaseId; this.bucket = cfg.bucketId; this._urls = {}; }
+    constructor(cfg) { this.kind = 'appwrite'; this.ep = cfg.endpoint.replace(/\/+$/, ''); this.pid = cfg.projectId; this._urls = {}; }
     async req(method, path, o = {}) {
       const headers = { 'X-Appwrite-Project': this.pid }; const fb = localStorage.getItem('cookieFallback'); if (fb) headers['X-Fallback-Cookies'] = fb;
       let body; if (o.form) body = o.form; else if (o.body) { headers['Content-Type'] = 'application/json'; body = JSON.stringify(o.body); }
@@ -15,15 +13,14 @@
       if (!res.ok) { const e = new Error(j.message || res.statusText); e.code = res.status; e.type = j.type; throw e; }
       return j;
     }
-    async putPhoto(blob, userId) {
-      const f = new FormData(); f.append('fileId', 'unique()'); f.append('file', blob, 'foto.jpg'); ['read', 'update', 'delete'].forEach((a, i) => f.append(`permissions[${i}]`, `${a}("user:${userId}")`));
-      const r = await this.req('POST', `/storage/buckets/${this.bucket}/files`, { form: f }); return r.$id;
+    async currentUser() { try { return await this.req('GET', '/account'); } catch (e) { return null; } }
+    async login(email, password) { await this.req('POST', '/account/sessions/email', { body: { email, password } }); return this.currentUser(); }
+    async register(email, password, name) { await this.req('POST', '/account', { body: { userId: 'unique()', email, password, name } }); return this.login(email, password); }
+    async logout() { try { await this.req('DELETE', '/account/sessions/current'); } catch (e) { /* ignore */ } localStorage.removeItem('cookieFallback'); }
+    async finishOAuth() {
+      const q = new URLSearchParams(location.search); const userId = q.get('userId'), secret = q.get('secret'); if (!userId || !secret || q.get('recovery')) return null;
+      history.replaceState({}, '', location.pathname + location.hash); await this.req('POST', '/account/sessions/token', { body: { userId, secret } }); return this.currentUser();
     }
-    async photoUrl(id) { if (this._urls[id]) return this._urls[id]; try { const blob = await this.req('GET', `/storage/buckets/${this.bucket}/files/${id}/preview`, { query: [['width', '900'], ['quality', '80']], blob: true }); return (this._urls[id] = URL.createObjectURL(blob)); } catch (e) { return ''; } }
-    async deletePhoto(id) { try { await this.req('DELETE', `/storage/buckets/${this.bucket}/files/${id}`); } catch (e) { /* ignore */ } delete this._urls[id]; }
   }
   window.__AppwriteLike = Appwrite;
-  const S = MV.store;
-  S.savePhoto = async function (blob) { return S.backend.putPhoto(blob, S.user.$id); };   // zoals store.js (niet-lokale tak)
-  S.backend = new Appwrite({ endpoint: 'http://localhost:8766/v1', projectId: 'test', databaseId: 'moestuin', bucketId: window.__bucket || 'photos' });
 })();

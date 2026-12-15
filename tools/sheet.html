@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#F3F1E8;font:12px system-ui;color:#333}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:10px;width:1180px}
+.c{background:#fff;border-radius:14px;padding:8px 4px 6px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.c svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+.dark{background:#141914;color:#eee}.dark .c{background:#1C221D}
+</style></head><body><div id="o"></div>
+<script>
+window.MV={util:{esc:s=>String(s),pad:n=>String(n).padStart(2,'0')},store:{crops:[],crop(){return null},plants:[]},i18n:{t(){return ''},lang:'nl'},icon(){return ''},chg:{},SEED:{crops:[]}};
+</script>
+<script src="/js/cropicons.js"></script>
+<script>
+const I=MV.cropIcons; const q=new URLSearchParams(location.search); const which=q.get('w')||'base';
+let html='';
+if(which==='base'){ Object.keys(I.draw).forEach(k=>{ html+=`<div class="c">${I.draw[k]()}<div>${k}</div></div>`; }); }
+else { Object.entries(I.byId).forEach(([id,v])=>{ html+=`<div class="c">${I.draw[v[0]](v[1])}<div>${id}</div></div>`; }); }
+document.getElementById('o').innerHTML='<div class="grid '+(q.get('d')?'dark':'')+'">'+html+'</div>'; if(q.get('d')) document.body.className='dark';
+</script></body></html>

@@ -1,0 +1,60 @@
+/* ext4.css - versie 2.4: bovenkant van het scherm (statusbalk/blur), gewasiconen, tekstcontrole.
+   --sat = hoogte van de statusbalk-zone (env(safe-area-inset-top)); --lower = extra ruimte die alles een paar pixels lager zet. */
+:root{--sat:env(safe-area-inset-top,0px);--lower:6px}
+
+/* ---------- achtergrond helemaal tot bovenaan ---------- */
+html{background:var(--bg);scroll-padding-top:calc(var(--sat) + 86px)}
+body{background:transparent!important;min-height:0!important}
+/* de verlichting (gloed) staat op een vaste laag: iOS negeert 'background-attachment: fixed'. Bovenaan loopt hij naar de effen achtergrondkleur uit,
+   zodat de statusbalk (die de paginakleur overneemt) naadloos aansluit. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 8% -8%,var(--glow1),transparent 70%),radial-gradient(800px 480px at 105% 4%,var(--glow2),transparent 65%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 120px);mask-image:linear-gradient(to bottom,transparent 0,#000 120px)}
+/* geen dvh-hoogtes meer op de pagina zelf: in een geïnstalleerde app zonder translucente statusbalk meet iOS die soms te groot (pagina scrolt dan een stukje) */
+.app{min-height:0}
+.auth{min-height:90dvh}
+
+/* ---------- topbalk: alles een paar pixels lager + zachte blur zonder harde rand ---------- */
+.topbar{padding-top:calc(var(--sat) + 8px + var(--lower))}
+.topbar.scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-16px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(to bottom,rgb(var(--glass-rgb)/.86) 0,rgb(var(--glass-rgb)/.62) 55%,rgb(var(--glass-rgb)/0) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 100%)}
+.topbar.scrolled::before{opacity:1}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar::before{background:linear-gradient(to bottom,var(--bg) 0,var(--bg) 60%,transparent 100%)}}
+@media (prefers-reduced-transparency:reduce){.topbar::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) 60%,transparent 100%)}}
+@media(min-width:900px){
+  .topbar{padding:calc(var(--sat) + 14px + var(--lower)) 28px 10px}     /* iPad liggend: de statusbalk-zone ontbrak hier */
+  .side{top:calc(12px + var(--sat))}
+}
+.sticky-cta{top:calc(var(--sat) + 70px)}
+#toasts{top:calc(var(--sat) + 14px)}
+.ptr{top:calc(var(--sat) + 12px)}
+
+/* ---------- iOS: hulp bij opnieuw installeren / uitleg ---------- */
+.ios-note{display:flex;flex-direction:column;gap:8px}.ios-note .btn-row{margin-top:2px}
+.ios-tabs{margin-bottom:6px}
+.tg{display:inline-block;flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative}
+.tg.on{background:var(--tint)}.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.tg.on::after{transform:translateX(18px)}
+
+/* ---------- gewasiconen (SVG in plaats van emoji) ---------- */
+.cico{display:inline-block;width:var(--cs,1.18em);height:var(--cs,1.18em);vertical-align:-.28em;line-height:0;flex:none}
+.cico svg{width:100%;height:100%;display:block;overflow:visible}
+.has-ico{line-height:1}
+.cc-em .cico,.seed-ic .cico,.row-em .cico{width:1.05em;height:1.05em;vertical-align:0}
+.hero-em .cico{width:1.12em;height:1.12em;vertical-align:0}
+.crop-card .em .cico{width:1.12em;height:1.12em;vertical-align:0}
+.hc-em .cico{width:1.35em;height:1.35em;vertical-align:-.3em}
+.chip.crop .cico,.g-label .cico{width:1.25em;height:1.25em;vertical-align:-.3em}
+.n-ico{pointer-events:none}
+.ico-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:10px 0}
+.ico-cell{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.72rem;min-width:0}.ico-cell small{overflow-wrap:anywhere}
+.cico.big{--cs:52px}
+
+/* ---------- tekstcontrole ---------- */
+.tc-sum{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tc-group{border-radius:var(--r-md);background:var(--surface2);margin:8px 0;overflow:hidden}
+.tc-group>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:650}.tc-group>summary::-webkit-details-marker{display:none}
+.tc-group>summary>span{flex:1;min-width:0}.tc-group ul{margin:0;padding:0 14px 12px 34px}.tc-group li{margin:.3em 0;overflow-wrap:anywhere;font-size:.9rem}
+.tc-ok>summary svg{color:var(--ok)}.tc-warn>summary svg{color:var(--warn)}.tc-err>summary svg{color:var(--bad)}

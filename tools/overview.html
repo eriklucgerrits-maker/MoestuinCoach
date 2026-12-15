@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#F1F0E9;font:13px system-ui,-apple-system,sans-serif;color:#1B241D;width:1240px}
+h1{font-size:22px;margin:18px 20px 2px}p{margin:0 20px 10px;color:#66716A}
+.g{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:10px 12px 18px}
+.c{background:#fff;border-radius:16px;padding:10px 4px 8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.c svg{width:92px;height:92px;display:block;margin:0 auto 6px}.c b{display:block;font-weight:650;font-size:12px;padding:0 4px;line-height:1.2}
+</style></head><body><h1>Gewasiconen – alle 50 standaardgewassen</h1><p>Eigen SVG-set (versie 2.4), vervangt de emoji. Varianten hebben eigen kleur of vorm.</p><div class="g" id="o"></div>
+<script>window.MV={util:{esc:s=>String(s),pad:n=>String(n).padStart(2,'0')},store:{crops:[],crop(){return null},plants:[]},i18n:{t(){return ''},lang:'nl'},icon(){return ''},chg:{},SEED:{crops:[]}};</script>
+<script src="/js/cropicons.js"></script>
+<script>
+const L=[['andijvie','Andijvie'],['aubergine','Aubergine'],['bloemkool','Bloemkool'],['broccoli','Broccoli'],['courgette-geel','Courgette – Geel'],['courgette-groen','Courgette – Groen'],['knolvenkel','Knolvenkel'],['komkommer','Komkommer'],['komkommer-klein','Komkommer – Klein'],['koolrabi','Koolrabi'],['meloen-galia','Meloen – Galia'],['meloen-cantaloupe','Meloen – Cantaloupe'],['paprika-rode-blok','Paprika – Rode blok'],['paprika-hete-peper','Paprika – Hete peper'],['paprika-oranje-punt','Paprika – Oranje punt'],['paprika-snack-oranje','Paprika – Snack oranje'],['pompoen-fles','Pompoen – Fles'],['pompoen-oranje','Pompoen – Oranje'],['prei-herfst','Prei – Herfst'],['prei-winter','Prei – Winter'],['radijs','Radijs'],['rucola','Rucola'],['sla-baby-leaf','Sla – Baby leaf'],['sla-boter','Sla – Boter'],['sla-ijsberg','Sla – IJsberg'],['sla-pluk','Sla – Pluk'],['spinazie','Spinazie'],['tomaat-cherry','Tomaat – Cherry'],['tomaat-cherry-kort','Tomaat – Cherry kort'],['tomaat-plum','Tomaat – Plum'],['tomaat-rond','Tomaat – Rond'],['tomaat-vlees','Tomaat – Vlees'],['veldsla','Veldsla'],['bieslook','Bieslook'],['basilicum','Basilicum'],['dille','Dille'],['tijm','Tijm'],['peterselie','Peterselie'],['rode-biet','Rode biet'],['witte-kool','Witte kool'],['sla-lollo-bionda','Sla – Lollo Bionda'],['sla-lollo-rossa','Sla – Lollo Rossa'],['sla-mini-romaine','Sla – Mini Romaine'],['boerenkool','Boerenkool'],['wortel','Wortel'],['sperzieboon','Sperzieboon'],['peultjes','Peultjes / Sugar snaps'],['plantui','Plantui'],['knoflook','Knoflook'],['aardbei','Aardbei']];
+document.getElementById('o').innerHTML=L.map(([id,n])=>`<div class="c">${MV.cropIcons.svgFor(id)}<b>${n}</b></div>`).join('');
+</script></body></html>

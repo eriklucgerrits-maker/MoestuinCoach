@@ -1,7 +1,12 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Testhost 2.3</title>
-<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"light"</script><link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext2.css"><link rel="stylesheet" href="/css/ext3.css" id="ext3css"></head>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#F3F2EC"><title>Testhost 2.4</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"light";document.documentElement.style.setProperty('--x','1')</script>
+<link rel="stylesheet" href="/tools/host/real-top.css"><link rel="stylesheet" href="/css/ext4.css" id="ext4css"><style id="satov"></style></head>
 <body><div id="app"></div>
+<script>
+ /* test-opties via de URL: ?sat=47 = hoogte statusbalk-zone; ?noext4=1 = zonder 2.4-opmaak */
+ (function(){var q=new URLSearchParams(location.search);document.getElementById('satov').textContent=':root{--sat:'+(q.get('sat')||'0')+'px}';if(q.get('noext4'))document.getElementById('ext4css').disabled=true;})();
+</script>
 <script src="/tools/host/stub.js"></script>
-<script src="/js/version.js"></script><script src="/js/i18n4.js"></script><script src="/js/i18n5.js"></script><script src="/js/profile.js"></script><script src="/js/share.js"></script><script src="/js/tour.js"></script><script src="/js/polish.js"></script><script>if(!/notweaks/.test(location.search)){document.write('<script src="/js/tweaks.js"><\/script>')}else{document.getElementById("ext3css").disabled=true}</script>
+<script src="/js/version.js"></script><script src="/js/i18n6.js"></script><script src="/js/layout.js"></script><script src="/js/cropicons.js"></script><script src="/js/tweaks2.js"></script><script src="/js/textcheck.js"></script>
 <script>document.addEventListener('DOMContentLoaded',()=>MV.render())</script>
 </body></html>

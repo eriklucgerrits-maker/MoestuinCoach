@@ -1,9 +1,11 @@
 /* version.js - appversie. Verhoog 'v' bij elke release; de app vergelijkt dit met de versie op de server (updatebanner). */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.3.1', date: '2026-12-14',
+  v: '2.4.0', date: '2026-12-15',
   notes: {
-    nl: ['Foto’s (profielfoto en plantfoto’s) worden nu ook getoond op het gratis Appwrite-abonnement.', 'Plantendokter heet nu Planten scanner: herken een plant aan blad, bloem of vrucht. “Wat is er mis?” (gezondheid) is tijdelijk verborgen.', 'Uitloggen staat nu bovenaan in Profiel, direct onder je naam en e-mailadres.', 'Doorgaan met Google en Apple is van het inlogscherm gehaald (werkte nog niet). Google en Apple kun je los weer aanzetten in js/tweaks.js.'],
-    en: ['Photos (profile photo and plant photos) are now also shown on the free Appwrite plan.', 'Plant doctor is now Plant scanner: identify a plant from a leaf, flower or fruit. “What’s wrong?” (health) is hidden for now.', 'Log out is now at the top of Profile, right under your name and email.', 'Continue with Google and Apple has been removed from the login screen (it did not work yet). You can switch Google and Apple back on separately in js/tweaks.js.']
+    nl: ['Bovenkant van het scherm: statusbalk zonder blur-waas, alles een paar pixels lager en de achtergrond loopt helemaal naar boven (ook op iPad liggend). Voor iPhone/iPad: eenmalig de app opnieuw op je beginscherm zetten.', 'Eigen SVG-iconen voor alle gewassen, in plaats van emoji.',
+      'Uitlegteksten gecorrigeerd (installeren op iOS 26/27, rondleiding, balkon-tip, “Zaai 0 cm diep”) en een Tekstcontrole in het Testlab.', 'Profiel: dubbele “Profiel aanpassen” weggehaald; een plant opent weer op het tabblad Plan.'],
+    en: ['Top of the screen: status bar without the blur haze, everything a few pixels lower and the background runs all the way up (iPad landscape too). On iPhone/iPad: re-add the app to your Home Screen once.', 'Own SVG icons for all crops instead of emoji.',
+      'Explanation texts corrected (installing on iOS 26/27, tour, balcony tip, “Sow 0 cm deep”) and a Text check in the Test lab.', 'Profile: duplicate “Edit profile” removed; a plant opens on the Plan tab again.']
   }
 };

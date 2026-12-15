@@ -1,4 +1,4 @@
-/* ext5.css - versie 2.5: wachtwoord en beveiliging. Gebruikt de variabelen en klassen uit app.css. */
+/* ext5.css - versie 2.5: wachtwoord/beveiliging, begeleiding (pop-ups), kalender/seizoen, legenda, talen. Gebruikt de variabelen en klassen uit app.css. */
 
 /* ---------- wachtwoordvelden ---------- */
 .pw{position:relative;display:flex;align-items:center}.pw input{padding-right:50px}
@@ -13,11 +13,45 @@
 .sec-ver{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:var(--r-md);background:var(--surface2);margin-bottom:10px}.sec-ver.ok>svg{color:var(--ok)}.sec-ver.no>svg{color:var(--warn)}
 .sec-ver .sv-t{flex:1 1 150px;min-width:0;display:flex;flex-direction:column}.sec-card .acc{margin-top:6px}.sec-card .acc ul{padding-left:1.1em}.sec-card .acc li{margin:.4em 0;font-size:.9rem}
 
+/* ---------- begeleiding: pop-ups ---------- */
+.tipsheet .sheet-body{display:flex;flex-direction:column;gap:12px}
+.tip-hero{display:flex;align-items:center;gap:12px}.tip-hero p{margin:0}.tip-ico{width:56px;height:56px;border-radius:18px;background:var(--tint-soft);display:grid;place-items:center;flex:none;font-size:2rem}.tip-ico .cico{width:40px;height:40px}
+.tip-block{padding:10px 12px;border-radius:var(--r-md);background:var(--surface2)}.tip-block h4{margin:0 0 4px;display:flex;align-items:center;gap:6px;font-size:.84rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tip-block p{margin:.2em 0}.tip-block ul{margin:.2em 0 0;padding-left:1.1em}.tip-block li{margin:.35em 0;font-size:.93rem}.tip-block .link{display:inline-block;margin-top:4px}
+.tip-daily{margin:0;padding:0 4px;font-size:.86rem;line-height:1.4}.tip-chips{display:flex;gap:8px;flex-wrap:wrap}.tip-hide{margin-top:2px;font-size:.88rem;color:var(--muted)}
+.info-btn{display:inline-grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:var(--tint-soft);color:var(--tint);margin-left:8px;vertical-align:middle;cursor:pointer;padding:0;transition:transform .2s var(--spring)}.info-btn:active{transform:scale(.9)}
+.stepper .st[data-act=stepInfo]{cursor:pointer;border-radius:12px}.stepper .st[data-act=stepInfo]:focus-visible{outline:3px solid color-mix(in srgb,var(--tint) 55%,transparent);outline-offset:2px}.stepper .st[data-act=stepInfo]:active span{color:var(--tint)}
+
+/* ---------- seizoensbalk: deze maand = zachte kolomgloed in plaats van een wit kader ---------- */
+.season{position:relative}.season>.season-head,.season>.season-row{position:relative;z-index:1}
+.season-band{position:absolute;z-index:0;border-radius:12px;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--tint) 24%,transparent),color-mix(in srgb,var(--tint) 6%,transparent))}
+.season-head span.cur{color:var(--tint);font-weight:800}
+.season-row i.cur{outline:none}.season-row i.cur:not(.on){background:color-mix(in srgb,var(--tint) 12%,var(--surface2))}
+.mini-season{margin-bottom:7px}.mini-season i.cur{outline:none;position:relative}.mini-season i.cur::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--tint)}
+.matrix thead th.cur{color:var(--tint);font-weight:800}.matrix tbody td.cur{background:color-mix(in srgb,var(--tint) 9%,transparent)}.matrix .cur{background:color-mix(in srgb,var(--tint) 9%,var(--surface))}
+
+/* ---------- legenda ---------- */
+.lgd{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;font-size:.78rem;color:var(--muted)}
+.lgd li{display:flex;align-items:center;gap:6px;min-width:0}.lgd li span{min-width:0;overflow-wrap:anywhere;line-height:1.2;letter-spacing:-.005em}
+.lgd i{flex:none;width:14px;height:8px;border-radius:5px;display:inline-block;font-style:normal}
+.lgd i.lg-V{background:#7FA8E6}.lgd i.lg-Z{background:#F0B35A}.lgd i.lg-U{background:#9A8CE6}.lgd i.lg-O{background:#6FAF7B}
+.lgd i.lg-l{width:17px;height:17px;line-height:17px;border-radius:6px;text-align:center;font-weight:700;font-size:.68rem;color:#10233f}.lgd i.lg-Z.lg-l{color:#3a2506}.lgd i.lg-U.lg-l{color:#1f1640}.lgd i.lg-O.lg-l{color:#0f2c16}
+@media(min-width:520px){.lgd{grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 22px;font-size:.82rem}}
+
+/* ---------- talen: langere menulabels (Entdecken, Übersicht, Découvrir, Descubrir) blijven op één regel ---------- */
+html:lang(de) .tb,html:lang(fr) .tb,html:lang(es) .tb{font-size:10px;letter-spacing:-.03em}
+html:lang(de) .tb{font-size:9.8px}
+html:lang(de) .tb .nl,html:lang(fr) .tb .nl,html:lang(es) .tb .nl{padding:0 1px}
+
+/* ---------- talen: provinciechips zijn alleen voor Nederland ---------- */
+html:lang(de) .loc>.chips,html:lang(fr) .loc>.chips,html:lang(es) .loc>.chips{display:none}
+
 /* titel op inlog-/herstelschermen */
 .auth-card>h1{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
 
 /* kop van het inlog-/herstelscherm: merknaam en taalkeuze blijven binnen de kaart (ook op 320 px) */
-.auth-top{gap:10px;min-width:0}
-.auth-top .brand{min-width:0;overflow:hidden;white-space:nowrap}
+.auth-top{gap:8px 10px;min-width:0;flex-wrap:wrap}
+.auth-top .brand{min-width:0;white-space:nowrap}
 .auth-top .brand b{overflow:hidden;text-overflow:ellipsis}
-.auth-top select{flex:none;max-width:none}
+.auth-top select{flex:none;max-width:none;font-size:.88rem;padding:4px 8px;margin-left:auto}
+.auth-top .brand{font-size:.95rem;gap:8px}

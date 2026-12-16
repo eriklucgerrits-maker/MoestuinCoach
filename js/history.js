@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.7.1', date: '2026-12-16',
+    nl: ['Nieuw: “Waarom krijg ik dit advies?” – per gewas de herkomst van kiem-, zaai-, uitplant-, oogst-, afstands- en vorstadviezen, met bron, link en betrouwbaarheid.', 'Nieuw overzicht “Bronnen & betrouwbaarheid” in Profiel met alle bronnen en de uitleg van de drie niveaus.', 'Waar bronnen elkaar tegenspreken staan ze naast elkaar.'],
+    en: ['New: “Why am I getting this advice?” – per crop the origin of germination, sowing, planting-out, harvest, spacing and frost advice, with source, link and reliability.', 'New overview “Sources & reliability” in Profile with all sources and an explanation of the three levels.', 'Where sources contradict each other they are shown side by side.'] },
   { v: '2.7.0', date: '2026-12-15',
     nl: ['Versiegeschiedenis: tik onderin het menu op het versienummer om te zien wat er in elke versie is veranderd.', 'Het versienummer staat nu onderin het menu (in de zijbalk en onder de tabbalk).', 'De kaart “Scan een plant” is van Home gehaald; de Planten scanner staat in het menu.'],
     en: ['Version history: tap the version number at the bottom of the menu to see what changed in each version.', 'The version number now sits at the bottom of the menu (in the sidebar and below the tab bar).', 'The “Scan a plant” card was removed from Home; the Plant scanner is in the menu.'] },

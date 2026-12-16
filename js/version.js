@@ -2,9 +2,9 @@
    LET OP: de eerste 'v:' in dit bestand moet het versienummer zijn (de updatecontrole leest die). De volledige geschiedenis staat in js/history.js. */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.7.0', date: '2026-12-15',
+  v: '2.7.1', date: '2026-12-16',
   notes: {
-    nl: ['Versiegeschiedenis: tik onderin het menu op het versienummer om te zien wat er in elke versie is veranderd.', 'Het versienummer staat nu onderin het menu (in de zijbalk en onder de tabbalk).', 'De kaart “Scan een plant” is van Home gehaald; de Planten scanner staat in het menu.'],
-    en: ['Version history: tap the version number at the bottom of the menu to see what changed in each version.', 'The version number now sits at the bottom of the menu (in the sidebar and below the tab bar).', 'The “Scan a plant” card was removed from Home; the Plant scanner is in the menu.']
+    nl: ['Nieuw: “Waarom krijg ik dit advies?” – per gewas de herkomst van kiem-, zaai-, uitplant-, oogst-, afstands- en vorstadviezen, met bron, link en betrouwbaarheid.', 'Nieuw overzicht “Bronnen & betrouwbaarheid” in Profiel: alle bronnen, uitleg van de niveaus en welke gewassen een bron hebben.', 'Waar bronnen elkaar tegenspreken staan ze naast elkaar.'],
+    en: ['New: “Why am I getting this advice?” – per crop the origin of germination, sowing, planting-out, harvest, spacing and frost advice, with source, link and reliability.', 'New overview “Sources & reliability” in Profile: all sources, an explanation of the levels and which crops have a source.', 'Where sources contradict each other they are shown side by side.']
   }
 };

@@ -1,0 +1,8 @@
+/* ext7.css - versie 2.8: rassen, bijdragen en beheerkaart. Gebruikt de variabelen en klassen uit app.css. */
+.var-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}.var-lbl{font-size:.8rem;font-weight:700;color:var(--muted)}.var-chip{min-height:34px}
+.var-opt{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:var(--r-md);background:var(--surface2);cursor:pointer}.var-opt input{width:20px;height:20px;margin-top:2px;flex:none}.var-opt span{display:flex;flex-direction:column;min-width:0}.var-opt b{overflow-wrap:anywhere}
+.vi{display:flex;flex-direction:column;gap:10px}.vf{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--surface2);border-radius:var(--r-md);overflow:hidden}
+.vf-r{display:flex;justify-content:space-between;gap:12px;padding:9px 14px}.vf-r+.vf-r{border-top:1px solid var(--line)}.vf dt{color:var(--muted);font-size:.86rem;flex:none}.vf dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.ct-link{align-self:flex-start}
+.ct-list{display:flex;flex-direction:column;gap:10px;margin:8px 0}.ct-item{padding:12px 14px;border-radius:var(--r-md);background:var(--surface2);display:flex;flex-direction:column;gap:6px;min-width:0}.ct-item.done{opacity:.55}
+.ct-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ct-h b{overflow-wrap:anywhere;min-width:0}.ct-h small{margin-left:auto}.ct-url{overflow-wrap:anywhere;font-size:.86rem}.ct-note{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}

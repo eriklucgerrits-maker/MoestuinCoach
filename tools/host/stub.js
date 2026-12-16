@@ -1,34 +1,47 @@
-/* Nabootsing van de hoofd-app voor de 2.7.1-tests (zelfde publieke contracten: MV.util, MV.i18n, MV.ui.modal, MV.store, MV.onRender, data-act-klikken). */
-window.MV = {}; window.__toasts = [];
+/* Nabootsing van de hoofd-app voor de 2.8-tests: dezelfde publieke contracten (MV.util, MV.i18n, MV.ui, MV.store, MV.prefs, MV.cropIcons, MV.sources, MV.onRender, data-act/data-form/data-change). */
+window.MV = {}; window.__toasts = []; window.__queries = []; window.__saved = [];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-MV.util = { esc };
+MV.util = { esc, today: () => window.__today || new Date().toISOString().slice(0, 10) };
 const DEF = { nl: {}, en: {}, de: {}, fr: {}, es: {} };
 MV.i18n = { lang: localStorage.getItem('mv.lang') || 'nl', DEF, extend(nl, en) { Object.assign(DEF.nl, nl); Object.assign(DEF.en, en); }, addRows(rows) { rows.forEach((r) => { DEF.de[r[0]] = r[1]; DEF.fr[r[0]] = r[2]; DEF.es[r[0]] = r[3]; }); },
   t(k, p) { let s = DEF[MV.i18n.lang][k]; if (s == null) s = DEF.en[k]; if (s == null) s = DEF.nl[k]; if (s == null) { (window.__missing = window.__missing || new Set()).add(k); s = k; } return p ? s.replace(/\{(\w+)\}/g, (m, x) => (p[x] != null ? p[x] : m)) : s; } };
-MV.i18n.extend({ 'common.close': 'Sluiten', 'ver.title': 'Versie & verversen' }, { 'common.close': 'Close', 'ver.title': 'Version & refresh' });
-MV.i18n.addRows([['common.close', 'Schließen', 'Fermer', 'Cerrer'], ['ver.title', 'Version & Aktualisierung', 'Version et actualisation', 'Versión y actualización']]);
+MV.i18n.extend({ 'common.close': 'Sluiten', 'ver.title': 'Versie & verversen' }, { 'common.close': 'Close', 'ver.title': 'Version & refresh' }); MV.i18n.addRows([['common.close', 'Schließen', 'Fermer', 'Cerrar']]);
 MV.icon = (n, s) => `<svg class="ic" data-i="${n}" width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/></svg>`;
-MV.ui = { modal(o) { MV.ui.closeModal(); const el = document.createElement('div'); el.className = 'sheet-wrap'; el.id = 'modal'; el.innerHTML = `<div class="sheet-bg" data-act="closeModal"></div><div class="sheet glass-strong ${o.cls || ''}" role="dialog"><div class="sheet-head"><h2>${esc(o.title)}</h2></div><div class="sheet-body">${o.body || ''}</div>${o.foot ? `<div class="sheet-foot">${o.foot}</div>` : ''}</div>`; document.body.appendChild(el); return el; }, closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); } };
-const CROPS = [
-  { id: 'tomaat-rond', species: 'tomaat', name: { nl: 'Tomaat – Rond', en: 'Tomato – Round' }, emoji: '🍅', sow_indoor: [3, 4], sow_outdoor: [], transplant: [5, 6], harvest: [7, 8, 9, 10], harvest_days: 85, germ_days: 7, enabled: true },
-  { id: 'sla-boter', species: 'sla', name: { nl: 'Sla – Boter', en: 'Lettuce – Butterhead' }, emoji: '🥬', sow_indoor: [2, 3], sow_outdoor: [3, 4, 5, 6, 7, 8], transplant: [4, 5, 6], harvest: [5, 6, 7, 8, 9, 10], harvest_days: 55, germ_days: 7, enabled: true },
-  { id: 'sperzieboon', species: 'boon', name: { nl: 'Sperzieboon', en: 'French bean' }, emoji: '🌱', sow_indoor: [4], sow_outdoor: [5, 6, 7], transplant: [5], harvest: [7, 8], harvest_days: 60, germ_days: 8, enabled: true },
-  { id: 'rode-biet', species: 'biet', name: { nl: 'Rode biet', en: 'Beetroot' }, emoji: '🌱', sow_indoor: [], sow_outdoor: [4, 5, 6, 7], transplant: [], harvest: [7, 8, 9, 10], harvest_days: 80, germ_days: 10, enabled: true },
-  { id: 'plantui', species: 'ui', name: { nl: 'Plantui', en: 'Onion sets' }, emoji: '🧅', sow_indoor: [], sow_outdoor: [3, 4], transplant: [], harvest: [7, 8], harvest_days: 120, germ_days: 12, enabled: true },
-  { id: 'mais-zoet', species: 'mais', name: { nl: 'Suikermais', en: 'Sweetcorn' }, emoji: '🌽', sow_indoor: [4], sow_outdoor: [5], transplant: [6], harvest: [8, 9], harvest_days: 100, germ_days: 8, enabled: true },
-  { id: 'paprika-hete-peper', species: 'paprika', name: { nl: 'Paprika – Hete peper', en: 'Pepper – Hot' }, emoji: '🌶️', sow_indoor: [2, 3], sow_outdoor: [], transplant: [5, 6], harvest: [7, 8, 9, 10], harvest_days: 110, germ_days: 14, enabled: true }];
-MV.store = { user: { $id: 'u1' }, crops: CROPS, settings: { frostDate: '05-15' }, crop: (id) => CROPS.find((c) => c.id === id) };
-MV.cropIcon = (c, s) => `<span class="cico" style="--cs:${s || 20}px">☘</span>`;
+MV.ui = { toast(m) { window.__toasts.push(m); }, modal(o) { MV.ui.closeModal(); const el = document.createElement('div'); el.className = 'sheet-wrap'; el.id = 'modal'; el.innerHTML = `<div class="sheet-bg" data-act="closeModal"></div><div class="sheet ${o.cls || ''}" role="dialog"><div class="sheet-head"><h2>${esc(o.title)}</h2></div><div class="sheet-body">${o.body || ''}</div>${o.foot ? `<div class="sheet-foot">${o.foot}</div>` : ''}</div>`; document.body.appendChild(el); return el; }, closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); } };
+const C = (id, species, nl, en, group, o) => Object.assign({ id, species, name: { nl, en }, group, emoji: '🌱', enabled: true, sort: 1, sow_indoor: [], sow_outdoor: [], transplant: [], harvest: [], germ_days: 7, prick_days: 14, transplant_days: 42, harvest_days: 90, spacing: [30, 30], intro: { nl: 'intro ' + nl, en: 'intro ' + en }, tip: { nl: 'tip ' + nl, en: 'tip ' + en }, problems: ['slakken'] }, o || {});
+const CROPS = [C('wortel', 'wortel', 'Wortel', 'Carrot', 'wortelgewas', { sow_outdoor: [3, 4, 5, 6, 7], harvest: [6, 7, 8, 9, 10], germ_days: 14 }), C('biet', 'biet', 'Rode biet', 'Beetroot', 'wortelgewas', { sow_outdoor: [4, 5, 6] }), C('broccoli', 'broccoli', 'Broccoli', 'Broccoli', 'koolgewas', { sow_indoor: [3, 4, 5], transplant: [5, 6] }), C('boerenkool', 'boerenkool', 'Boerenkool', 'Kale', 'koolgewas'),
+  C('plantui', 'ui', 'Plantui', 'Onion sets', 'bolgewas', { sow_outdoor: [3, 4] }), C('prei', 'prei', 'Prei', 'Leek', 'bolgewas'), C('knoflook', 'knoflook', 'Knoflook', 'Garlic', 'bolgewas'), C('aardbei', 'aardbei', 'Aardbei', 'Strawberry', 'fruit', { transplant: [4, 5, 8], harvest: [6, 7], harvest_days: 365 }),
+  C('sla', 'sla', 'Sla', 'Lettuce', 'bladgewas', { sort: 5 }), C('radijs', 'radijs', 'Radijs', 'Radish', 'wortelgewas', { sort: 6 }), C('tomaat-rond', 'tomaat', 'Tomaat – Rond', 'Tomato – Round', 'vruchtgewas', { sort: 7 }), C('uit', 'sla', 'Uitgeschakeld', 'Disabled', 'bladgewas', { enabled: false })];
+const S = MV.store = { user: { $id: 'u1', name: 'Erik', email: 'e@x.nl', labels: window.__admin ? ['admin'] : [] }, isAdmin: !!window.__admin, crops: [], plants: [{ $id: 'p1', name: 'Kaaltje', cropId: 'boerenkool', startDate: '2027-04-01', state: {} }, { $id: 'p2', name: 'Peentje', cropId: 'wortel', startDate: '2027-04-01', state: {} }], settings: { frostDate: '05-15' },
+  mode: () => 'appwrite', crop: (id) => S.crops.find((c) => c.id === id),
+  async loadPublic() { window.__loads = (window.__loads || 0) + 1; S.crops = CROPS.map((c) => JSON.parse(JSON.stringify(c))).concat(window.__dbExtra || []); },
+  async logQuery(q) { if (window.__failLog) throw new Error('offline'); window.__queries.push(Object.assign({ $id: 'q' + (window.__queries.length + 1), $createdAt: new Date().toISOString() }, { category: q.category, result: q.result, question: q.question, diagnosis: q.diagnosis, cropId: q.cropId })); },
+  async listQueries() { if (window.__noRead) throw new Error('geen toegang'); return window.__queries.slice(); } };
+if (window.__saveCrop) S.saveCrop = async (c) => { window.__saved.push(c); window.__dbExtra = (window.__dbExtra || []).concat([Object.assign({ $id: 'db-' + c.id }, c)]); };
+// ---- MV.prefs (zoals profile.js): per gebruiker, bewaard in localStorage + 'server'
+MV.prefs = { data: {}, _for: null, ready() { return this._for === S.user.$id; }, get(k, d) { const v = this.data[k]; return v === undefined || v === '' || v === null ? d : v; }, async save(p) { Object.assign(this.data, p); localStorage.setItem('mv.prefs.' + S.user.$id, JSON.stringify(this.data)); window.__prefSaves = (window.__prefSaves || 0) + 1; } };
+try { MV.prefs.data = JSON.parse(localStorage.getItem('mv.prefs.u1') || '{}'); } catch (e) { MV.prefs.data = {} } MV.prefs._for = window.__noPrefs ? null : 'u1';
+MV.cropIcons = { draw: {}, byId: {}, has: () => true, svgFor: () => '<svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>' }; MV.cropIcon = (c, s) => `<span class="cico">${esc((c && c.emoji) || '')}</span>`;
+MV.helpers = { cname: (c) => (c.name && (c.name[MV.i18n.lang] || c.name.en || c.name.nl)) || c.id, calc: () => ({}) };
+// ---- MV.sources: kopie van de niveau-logica uit js/sources.js (2.7.1) + enkele bestaande bronnen
+MV.sources = { sources: { uc: ['Seed Germination Temperature and Timing', 'UC', 'universitaire voorlichting', 'https://ucanr.edu/x', 'green'], csu: ['Seed Germination Chart', 'GrowersGuide.ca', 'universitaire voorlichting', 'https://growersguide.ca/x', 'green', 'GrowersGuide.ca'], eco_ui: ['Wanneer ui zaaien', 'EcoTuinen', 'zaaikalender', 'https://ecotuinen.com/x', 'orange'] },
+  data: { boerenkool: { kiemen: [], zaaien: [['uc', {}]], uitplanten: [], oogst: [], afstand: [], vorst: [] }, wortel: { kiemen: [], zaaien: [['uc', {}]], oogst: [], afstand: [], vorst: [] }, ui: { kiemen: [['uc', { tmin: 0, topt: [18, 29], tmax: 35 }], ['csu', { tmin: 2, tfast: 27, tmax: 32, d: [7, 12], depth: [0.6] }], ['eco_ui', { tmin: 5, d: [10, 14], depth: [1.5] }]] } },
+  topics: ['kiemen', 'zaaien', 'uitplanten', 'oogst', 'afstand', 'vorst'], LV: { green: 3, orange: 2, red: 1 },
+  entryLevel(e) { const s = MV.sources.sources[e[0]]; if (!s) return 'red'; return s[4] === 'green' && e[1].q ? 'orange' : s[4]; },
+  topicLevel(key, topic) { const arr = key && MV.sources.data[key] && MV.sources.data[key][topic]; if (!arr || !arr.length) return 'red'; return arr.map(MV.sources.entryLevel).sort((a, b) => MV.sources.LV[b] - MV.sources.LV[a])[0]; } };
 MV.act = {}; MV.form = {}; MV.inp = {}; MV.chg = {}; MV.act.closeModal = () => MV.ui.closeModal();
 const hooks = []; MV.onRender = (fn) => hooks.push(fn); MV.afterRender = function () { hooks.forEach((h) => { try { h(); } catch (e) { console.error('hook', e); } }); };
+const crop = (id) => S.crop(id) || { name: { nl: id, en: id }, emoji: '' };
 MV.views = {
-  settings: () => `<div class="page"><h1 class="large-title">Profiel</h1><section class="card profile-head"><div class="me-big">E</div><b>Erik</b></section><section class="sec" data-ext="ver"><div class="sec-head"><h2>${esc(MV.i18n.t('ver.title'))}</h2></div><div class="card"><b>Versie</b></div></section><section class="sec"><div class="group"><div class="row">Uitloggen</div></div></section></div>`,
-  crop: (id) => { const c = MV.store.crop(id) || CROPS[0]; return `<div class="page crop-page"><section class="card hero"><div class="hero-em">${esc(c.emoji)}</div><div class="hero-main"><h1 class="large-title">${esc(c.name.nl)}</h1></div></section></div>`; },
-  home: () => '<div class="page"><h1 class="large-title">Home</h1></div>', other: () => '<div class="page"><h1 class="large-title">Elders</h1></div>'
+  home: () => '<div class="page"><h1 class="large-title">Home</h1></div>',
+  settings: () => `<div class="page"><h1 class="large-title">Profiel</h1><section class="sec" data-ext="ver"><div class="sec-head"><h2>Versie</h2></div><div class="card">v</div></section><section class="sec" data-ext="srcbtn"><div class="group"><button class="row link-row">Bronnen</button></div></section></div>`,
+  start: () => `<div class="page"><div class="title-row"><h1 class="large-title">Nieuwe plant</h1></div><section class="card"><select name="crop" id="startsel">${S.crops.filter((c) => c.enabled !== false).sort((a, b) => (a.sort || 0) - (b.sort || 0)).map((c) => `<option value="${c.id}">${esc(MV.helpers.cname(c))}</option>`).join('')}</select></section></div>`,
+  plant: (id) => { const p = S.plants.find((x) => x.$id === id) || S.plants[0]; const c = crop(p.cropId); return `<div class="page plant-page"><section class="card"><div class="ph-title"><h1 class="large-title">${esc(p.name)}</h1><button class="icon-btn" data-act="x">✎</button></div><p class="muted">${esc(MV.helpers.cname(c))}</p></section></div>`; },
+  crop: (id) => { const c = crop(id); return `<div class="page crop-page"><section class="card hero"><div class="hero-main"><h1 class="large-title">${esc(MV.helpers.cname(c))}</h1></div></section></div>`; },
+  admin: () => '<div class="page wide"><h1 class="large-title">Beheer</h1><section class="card">tabs</section></div>', testlab: () => '<div class="page"><h1 class="large-title">Testlab</h1></div>'
 };
-MV.render = function () {
-  const h = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean); const name = h[0] || 'home'; document.body.dataset.route = name;
-  document.getElementById('app').innerHTML = `<header class="topbar"><span>logo</span></header><main id="view" class="main">${(MV.views[name] || MV.views.other)(h[1])}</main>`; MV.afterRender();
-};
-window.addEventListener('hashchange', () => MV.render());
+MV.render = function () { const h = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean); const name = h[0] || 'home'; document.body.dataset.route = name; document.getElementById('app').innerHTML = `<main id="view" class="main">${(MV.views[name] || MV.views.home)(h[1])}</main>`; MV.afterRender(); };
+window.addEventListener('hashchange', () => { MV.ui.closeModal(); MV.render(); });
 document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el) return; const f = MV.act[el.dataset.act]; if (f) { if (el.tagName === 'BUTTON' || el.tagName === 'A') e.preventDefault(); f(el, e); } });
+document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-form]'); if (f) { e.preventDefault(); const h = MV.form[f.dataset.form]; if (h) Promise.resolve(h(f, e)).catch((err) => { console.error(err); window.__formErr = err.message; }); } });
+document.addEventListener('change', (e) => { const el = e.target.closest('[data-change]'); if (el && MV.chg[el.dataset.change]) MV.chg[el.dataset.change](el, e); });

@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.8.0', date: '2026-12-16',
+    nl: ['Nieuwe gewassen: knolselderij, paksoi, pastinaak, zaaiui en zachtfruit (framboos, braam, rode bes, zwarte bes, kruisbes, blauwe bes).', 'Rassen zijn optioneel: zeven rassen van De Bolster met de gegevens van de zaadleverancier.', 'Iets missen? Meld het: een ontbrekend gewas kun je meteen zelf gebruiken en de beheerder krijgt een bericht om de kennisbank aan te vullen.', 'Meer bronnen in “Bronnen & betrouwbaarheid”.'],
+    en: ['New crops: celeriac, pak choi, parsnip, onion from seed and soft fruit (raspberry, blackberry, redcurrant, blackcurrant, gooseberry, blueberry).', 'Varieties are optional: seven De Bolster varieties with the seed supplier’s data.', 'Something missing? Report it: you can use a missing crop right away and the administrator gets a message to complete the knowledge base.', 'More sources in “Sources & reliability”.'] },
   { v: '2.7.1', date: '2026-12-16',
     nl: ['Nieuw: “Waarom krijg ik dit advies?” – per gewas de herkomst van kiem-, zaai-, uitplant-, oogst-, afstands- en vorstadviezen, met bron, link en betrouwbaarheid.', 'Nieuw overzicht “Bronnen & betrouwbaarheid” in Profiel met alle bronnen en de uitleg van de drie niveaus.', 'Waar bronnen elkaar tegenspreken staan ze naast elkaar.'],
     en: ['New: “Why am I getting this advice?” – per crop the origin of germination, sowing, planting-out, harvest, spacing and frost advice, with source, link and reliability.', 'New overview “Sources & reliability” in Profile with all sources and an explanation of the three levels.', 'Where sources contradict each other they are shown side by side.'] },

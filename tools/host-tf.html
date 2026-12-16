@@ -1,0 +1,50 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Testhost 2.8.1</title></head><body><div id="app"><section data-ext="textcheck"><div class="btn-row" id="row"></div></section></div>
+<script>
+/* Nabootsing: MV.i18n (zoals de app), MV.store.crops, MV.sources (gegevens uit js/sources.js 2.7.1 voor enkele gewassen) en MV.textcheck met de ORIGINELE meldingen uit het rapport van de gebruiker. */
+window.MV={util:{},__toasts:[]};window.__toasts=[];
+var DEF={nl:{},en:{},de:{},fr:{},es:{}};
+MV.i18n={lang:localStorage.getItem('mv.lang')||'nl',DEF:DEF,extend:function(a,b){Object.assign(DEF.nl,a);Object.assign(DEF.en,b)},addRows:function(r){r.forEach(function(x){DEF.de[x[0]]=x[1];DEF.fr[x[0]]=x[2];DEF.es[x[0]]=x[3]})},
+ t:function(k,p){var s=DEF[MV.i18n.lang][k];if(s==null)s=DEF.en[k];if(s==null)s=DEF.nl[k];if(s==null){(window.__missing=window.__missing||new Set()).add(k);s=k}return p?s.replace(/\{(\w+)\}/g,function(m,x){return p[x]!=null?p[x]:m}):s}};
+MV.icon=function(){return ''};MV.ui={toast:function(m){window.__toasts.push(m)}};MV.act={};
+var hooks=[];MV.onRender=function(f){hooks.push(f)};MV.afterRender=function(){hooks.forEach(function(h){h()})};
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(el&&MV.act[el.dataset.act])MV.act[el.dataset.act](el)});
+/* teksten uit het rapport */
+DEF.nl['sh.text.garden']='Mijn moestuin: {plants} planten, {harvests} oogsten en {streak} dagen reeks 🌱 #Moestuinvriendje';DEF.en['sh.text.garden']='My vegetable garden: {plants} plants, {harvests} harvests and a {streak}-day streak 🌱 #Moestuinvriendje';
+DEF.nl['sh.text.plant']='{name} ({crop}) is op dag {day} en groeit goed 🌱 #Moestuinvriendje';DEF.en['sh.text.plant']='{name} ({crop}) is on day {day} and growing well 🌱 #Moestuinvriendje';
+DEF.nl['tour.fout']='Dit is een lange uitlegtekst die echt zonder leesteken eindigt en dus wel een fout is';
+DEF.nl['plant.doctorLog']='Plantendokter: {diag}';DEF.en['plant.doctorLog']='Plant doctor: {diag}';DEF.de['plant.doctorLog']='Pflanzenarzt: {diag}';DEF.fr['plant.doctorLog']='Docteur des plantes : {diag}';DEF.es['plant.doctorLog']='Doctor de plantas: {diag}';
+DEF.nl['auth.title']='Inloggen';DEF.en['auth.title']='Log in';DEF.de['auth.title']='Anmelden';DEF.fr['auth.title']='Se connecter';DEF.es['auth.title']='Iniciar sesión';
+DEF.nl['auth.google']='Doorgaan met Google';DEF.en['auth.google']='Continue with Google';DEF.nl['auth.apple']='Doorgaan met Apple';DEF.en['auth.apple']='Continue with Apple';
+DEF.nl['auth.forgotSub']='We sturen je een link.';DEF.en['auth.forgotSub']='We will send you a link.';DEF.nl['auth.forgotSend']='Stuur link';DEF.en['auth.forgotSend']='Send link';
+['auth.other1','auth.other2','auth.other3'].forEach(function(k){DEF.nl[k]='nl '+k;DEF.en[k]='en '+k});
+DEF.nl['admin.newCrop']='Nieuw gewas';DEF.en['admin.newCrop']='New crop';DEF.nl['admin.x']='X';DEF.en['admin.x']='X';DEF.nl['admin.y']='Y';DEF.en['admin.y']='Y';
+['plant.a','plant.b','plant.c'].forEach(function(k){DEF.nl[k]='nl';DEF.en[k]='en';DEF.de[k]='de';DEF.fr[k]='fr';DEF.es[k]='es'});
+var C=function(id,nl,o){return Object.assign({id:id,name:{nl:nl,en:nl},enabled:true,sow_indoor:[],sow_outdoor:[],transplant:[],harvest:[]},o||{})};
+MV.store={crops:[C('knolvenkel','Knolvenkel',{sow_indoor:[3]}),C('pompoen-oranje','Pompoen – Oranje',{sow_indoor:[4]}),C('prei-herfst','Prei – Herfst',{sow_indoor:[2,3],sow_outdoor:[3]}),C('prei-winter','Prei – Winter',{sow_indoor:[3],sow_outdoor:[4]}),C('sla-ijsberg','Sla – IJsberg',{sow_indoor:[2]}),C('tomaat-cherry-kort','Tomaat – Cherry korte plant',{sow_indoor:[3]}),C('veldsla','Veldsla',{sow_outdoor:[3]}),C('rode-biet','Rode biet',{sow_indoor:[3]}),C('boerenkool','Boerenkool',{sow_indoor:[4]}),
+ C('framboos','Framboos',{transplant:[11,12,1,2,3],perennial:true}),C('braam','Braam',{transplant:[10,11,3]}),C('rode-bes','Rode bes',{transplant:[11,12],perennial:true}),C('zwarte-bes','Zwarte bes',{transplant:[11]}),C('kruisbes','Kruisbes',{transplant:[10,11]}),C('blauwe-bes','Blauwe bes',{transplant:[10,11]}),C('courgette-leeg','Courgette – Leeg')]};
+var ex=function(a){var s=new Set();(Array.isArray(a[0])?a:[a]).forEach(function(r){var x=r[0],y=r[1]==null?r[0]:r[1];if(x<=y)for(var i=x;i<=y;i++)s.add(i);else{for(i=x;i<=12;i++)s.add(i);for(i=1;i<=y;i++)s.add(i)}});return s};
+var KEY={'prei-herfst':'prei','prei-winter':'prei','pompoen-oranje':'pompoen','rode-biet':'biet','boerenkool':'boerenkool','sla-ijsberg':'sla','tomaat-cherry-kort':'tomaat'};
+MV.sources={expand:ex,keyOf:function(id){return KEY[id]||null},data:{
+ prei:{oogst:[['eenm_prei',{harvest:[7,3]}],['robbie_prei',{harvest:[7,3]}],['blomea_prei',{}]]},
+ pompoen:{oogst:[['happy_pom',{harvest:[9,10]}],['mmp_pom',{harvest:[9,10],days:[100,160]}]]},
+ boerenkool:{oogst:[['happy_boe',{harvest:[10,3]}],['mooie_boe',{harvest:[11,2]}],['zaden_boe',{harvest:[10,3]}],['bol_dark',{harvest:[8,11]}]]},
+ biet:{oogst:[['eco_bie',{harvest:[6,11],weeks:[10,14]}],['robbie_bie',{harvest:[7,10]}],['eenm_bie',{weeks:[8,14]}],['pluk_bie',{days:[45,60]}]]},
+ sla:{oogst:[['vorden_sla',{harvest:[5,10]}],['gw_sla',{harvest:[5,10]}],['zt_sla',{harvest:[4,10],days:[40,60]}],['groei_sla',{weeks:[10]}]]},
+ tomaat:{oogst:[['eenm_tom',{harvest:[7,10]}]]}}};
+/* originele controles: geven precies de meldingen uit het rapport van de gebruiker terug */
+var R=function(id,level,items){return {id:id,level:level,items:items}};
+MV.textcheck={
+ parity:async function(){return R('parity','ok',[])},
+ hygiene:async function(){var l=['NL zin eindigt zonder leesteken: sh.text.garden','NL zin eindigt zonder leesteken: sh.text.plant','EN zin eindigt zonder leesteken: sh.text.garden','EN zin eindigt zonder leesteken: sh.text.plant'];if(window.__realHyg)l.push('NL zin eindigt zonder leesteken: tour.fout');return R('hygiene','warn',l)},
+ labels:async function(){var l=['NL lab.accountLive: “tester” komt nergens als knop/label voor','NL pe.err404: “photos” komt nergens als knop/label voor','EN lab.accountLive: “tester” komt nergens als knop/label voor'];if(window.__realLab)l.push('Testlab-verhaal: “Start deze plant” komt nergens als knop/label voor');return R('labels','err',l)},
+ retired:async function(){var o=[];['nl','en'].forEach(function(l){var v=DEF[l]['plant.doctorLog'];[['Plantendokter','Planten scanner'],['Plant doctor','Plant scanner']].forEach(function(p){if(v.indexOf(p[0])>=0)o.push(l.toUpperCase()+' plant.doctorLog: “'+p[0]+'” → gebruik “'+p[1]+'”')})});return R('retired',o.length?'err':'ok',o)},
+ cropsData:async function(){var l=['Framboos','Braam','Rode bes','Zwarte bes','Kruisbes','Blauwe bes'].map(function(n){return n+': geen zaaimaanden'});l.push('Courgette – Leeg: geen zaaimaanden');return R('crops','warn',l)},
+ plan:async function(){return R('plan','warn',['Knolvenkel: voorzaaien in maart → eerste oogst juni, kalender zegt aug/sep/okt','Pompoen – Oranje: voorzaaien in april → eerste oogst juli, kalender zegt sep/okt','Prei – Herfst: voorzaaien in februari → eerste oogst juni, kalender zegt sep/okt/nov','Prei – Herfst: voorzaaien in maart → eerste oogst juli, kalender zegt sep/okt/nov','Prei – Herfst: buiten zaaien in maart → eerste oogst juli, kalender zegt sep/okt/nov','Prei – Winter: voorzaaien in maart → eerste oogst augustus, kalender zegt nov/dec/jan/feb/maa','Prei – Winter: buiten zaaien in april → eerste oogst september, kalender zegt nov/dec/jan/feb/maa','Sla – IJsberg: voorzaaien in februari → eerste oogst april, kalender zegt jun/jul/aug/sep/okt','Tomaat – Cherry korte plant: voorzaaien in maart → eerste oogst mei, kalender zegt jul/aug/sep/okt','Veldsla: buiten zaaien in maart → eerste oogst mei, kalender zegt okt/nov/dec/jan/feb/maa','Rode biet: voorzaaien in maart → eerste oogst mei, kalender zegt jul/aug/sep/okt/nov','Boerenkool: voorzaaien in april → eerste oogst augustus, kalender zegt okt/nov/dec/jan/feb'])},
+ langs:async function(){return R('langs','warn',['DE: 18 teksten vallen terug op het Engels (bijv. auth.google, auth.apple, auth.forgotSub, auth.forgotSend)'])},
+ run:async function(){var o=[];for(var k of ['parity','hygiene','labels','retired','cropsData','plan','langs']){o.push(await MV.textcheck[k]())}return o},
+ summary:function(res){return {err:res.filter(function(r){return r.level==='err'}).reduce(function(n,r){return n+r.items.length},0),warn:res.filter(function(r){return r.level==='warn'}).reduce(function(n,r){return n+r.items.length},0),ok:res.filter(function(r){return r.level==='ok'}).length}}};
+window.__orig=MV.textcheck.plan;
+</script>
+<script src="/js/i18n10.js"></script>
+<script>if(!/nofix=1/.test(location.search)){document.write('<script src="/js/textfix.js"><\/script>')}</script>
+<script>MV.afterRender()</script></body></html>

@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.8.1', date: '2026-12-16',
+    nl: ['Tekstcontrole: fout-alarmen weggehaald (hashtags, technische namen, gewassen die je als plant koopt) en bij de planning-waarschuwingen staat nu wat de bronnen zeggen.', '“Plantendokter” in het plantlogboek heet nu “Planten scanner”.', 'Nieuw in de Tekstcontrole: de knop “Kopieer ontbrekende vertalingen”.'],
+    en: ['Text check: false alarms removed (hashtags, technical names, crops you buy as plants) and the planning warnings now say what the sources say.', '“Plant doctor” in the plant log is now “Plant scanner”.', 'New in the Text check: the “Copy missing translations” button.'] },
   { v: '2.8.0', date: '2026-12-16',
     nl: ['Nieuwe gewassen: knolselderij, paksoi, pastinaak, zaaiui en zachtfruit (framboos, braam, rode bes, zwarte bes, kruisbes, blauwe bes).', 'Rassen zijn optioneel: zeven rassen van De Bolster met de gegevens van de zaadleverancier.', 'Iets missen? Meld het: een ontbrekend gewas kun je meteen zelf gebruiken en de beheerder krijgt een bericht om de kennisbank aan te vullen.', 'Meer bronnen in “Bronnen & betrouwbaarheid”.'],
     en: ['New crops: celeriac, pak choi, parsnip, onion from seed and soft fruit (raspberry, blackberry, redcurrant, blackcurrant, gooseberry, blueberry).', 'Varieties are optional: seven De Bolster varieties with the seed supplier’s data.', 'Something missing? Report it: you can use a missing crop right away and the administrator gets a message to complete the knowledge base.', 'More sources in “Sources & reliability”.'] },

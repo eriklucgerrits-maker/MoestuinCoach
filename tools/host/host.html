@@ -1,6 +1,7 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testhost 2.9.4</title>
-<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"dark"</script><link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext11.css" id="ext11"></head>
-<body><div id="app"></div><script>window.__bare=/bare=1/.test(location.search);if(window.__bare)document.getElementById('ext11').disabled=true</script>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Testhost 2.9.5</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"dark";if(/quirk=1/.test(location.search))document.documentElement.classList.add('quirk')</script>
+<link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/tools/host/baseline.css"><link rel="stylesheet" href="/css/ext12.css" id="ext12"></head>
+<body><div id="app"></div><script>window.__bare=/bare=1/.test(location.search);if(window.__bare)document.getElementById('ext12').disabled=true</script>
 <script src="/tools/host/stub.js"></script>
-<script>if(!window.__bare)document.write('<script src="/js/i18n14.js"><\/script><script src="/js/homeadd.js"><\/script><script src="/js/intros.js"><\/script>')</script>
-<script>document.addEventListener('DOMContentLoaded',function(){MV.render()})</script></body></html>
+<script>if(!window.__bare)document.write('<script src="/js/i18n15.js"><\/script><script src="/js/align.js"><\/script>')</script>
+<script>document.addEventListener('DOMContentLoaded',function(){MV.render();var s=new URLSearchParams(location.search).get('screen');if(s)MV.show(s)})</script></body></html>

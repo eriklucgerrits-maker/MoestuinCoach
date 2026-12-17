@@ -1,0 +1,60 @@
+/* ext12.css - versie 2.9.5: pop-ups netjes op iPhone/iPad/desktop, en een nettere indeling van Home, Profiel en Testlab op desktop.
+   Laadt na ext8 t/m ext11 en gebruikt de variabelen uit app.css. Zonder dit bestand (en js/align.js) werkt de app als 2.9.4. */
+
+/* ============================================================ 1. POP-UPS ============================================================ */
+/* plekken (Volle grond, Kas, …): gelijke chips in een raster, 44 px hoog; op een smal scherm 2 kolommen, daarna 3, op een iPad of desktop alle 5 naast elkaar */
+.plz-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.plz-places .plz-chip{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;padding:6px 4px;font-size:.82rem;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* gewassenlijst in de planner: iets compacter, zodat lange namen (Meloen – Italian Cantaloupe) op twee regels blijven */
+.plz-crop{gap:6px;padding:8px 10px}.plz-crop span:last-child{font-size:.84rem;hyphens:auto;-webkit-hyphens:auto}
+/* Eigen datum: onder elkaar op een telefoon (datum, soort, knop), op een iPad of desktop in één rij */
+.plz-custom{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:end}
+.plz-custom>*{min-width:0}
+.plz-custom label{position:relative;display:flex;flex-direction:column;gap:6px;flex:none}
+.plz-custom select,.plz-custom .btn{width:100%;min-height:48px}
+@media (min-width:560px){.plz-custom{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.plz-custom .btn{width:auto}}
+/* datumvelden: op iOS hebben ze een eigen minimumbreedte en liepen ze over hun buurman; dit dwingt ze in hun vak */
+.sheet input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:48px;margin:0;text-align:left;line-height:1.2}
+.sheet input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em;margin:0}
+.sheet input[type=date]::-webkit-calendar-picker-indicator{opacity:.75}
+/* een leeg datumveld is op iOS helemaal blanco: toon een tekst (alleen op iPhone/iPad; elders heeft het veld zelf een opmaak) */
+.ux-ios label[data-empty="1"]{position:relative}
+.ux-ios label[data-empty="1"] input[type=date]::-webkit-datetime-edit{opacity:0}
+.ux-ios label[data-empty="1"]::after{content:attr(data-ph);position:absolute;left:14px;bottom:0;height:48px;display:flex;align-items:center;color:var(--muted);pointer-events:none;font-size:1rem}
+/* onderste knoppen: nooit op twee regels; passen ze niet naast elkaar, dan staan ze onder elkaar over de volle breedte */
+.plz-sheet .sheet-foot{display:flex;flex-wrap:wrap;gap:10px}
+.plz-sheet .sheet-foot .btn{flex:1 1 auto;min-width:0;white-space:nowrap;padding-inline:14px;font-size:.95rem}
+.plz-sheet .sheet-foot .btn:last-child:not(:first-child){flex-grow:2}
+/* alle formulierelementen in een pop-up blijven binnen hun vak */
+.sheet input:not([type=checkbox]):not([type=radio]),.sheet select,.sheet textarea{max-width:100%;min-width:0}
+/* aanraakdoelen van minstens 44 px op een scherm dat je met je vinger bedient */
+@media (pointer:coarse){
+  .sheet .btn.sm,.sheet .btn.plain,.sheet select,.sheet input:not([type=checkbox]):not([type=radio]):not([type=range]),.sheet summary{min-height:44px}
+  .sheet .sheet-x,.sheet .icon-btn{min-width:44px;min-height:44px}
+}
+
+/* ============================================================ 2. DESKTOP: HOME, PROFIEL, TESTLAB ============================================================ */
+/* reserve als de klasse 'wide' van de app niets verbreedt */
+.page.wide.ux-wide{max-width:1024px;margin-inline:auto;width:100%}   /* één klasse sterker dan .page.wide van de app zelf, zodat dit wint als die regel niets verbreedt */
+/* Mijn plantvriendjes: de eerste kaart staat precies onder de titel; de rij loopt tot de rand van het scherm door (op desktop met een zachte uitloop) */
+.ph-row.ux-padded{padding-inline:var(--ux-bleed,16px);scroll-padding-inline:var(--ux-bleed,16px)}
+@media (min-width:900px){.ph-row.ux-padded{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--ux-bleed,16px),#000 calc(100% - var(--ux-bleed,16px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--ux-bleed,16px),#000 calc(100% - var(--ux-bleed,16px)),transparent 100%)}}
+/* Home op een breed scherm: kop, weer, planner en planten over de volle breedte; Vandaag te doen en In december naast elkaar */
+@media (min-width:1100px){
+  .page.ux-home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:20px;row-gap:16px;align-items:start;align-content:start}
+  .ux-home-grid>[data-ux]{min-width:0}
+  .ux-home-grid>[data-ux=head],.ux-home-grid>[data-ux=wx],.ux-home-grid>[data-ux=entry],.ux-home-grid>[data-ux=plants]{grid-column:1/-1}
+  .ux-home-grid>[data-ux=tasks],.ux-home-grid>[data-ux=month]{order:1;align-self:stretch;display:flex;flex-direction:column}
+  .ux-home-grid>[data-ux=tasks]{grid-column:1}.ux-home-grid>[data-ux=month]{grid-column:2}
+  .ux-home-grid>[data-ux=plants]{order:2}
+  .ux-home-grid>[data-ux=tasks]>:last-child,.ux-home-grid>[data-ux=month]>:last-child{flex:1 1 auto}
+}
+/* Profiel en Testlab op een breed scherm: twee kolommen, kaarten worden niet doormidden gesneden */
+@media (min-width:1180px){
+  .page.ux-cols{display:block;column-count:2;column-gap:20px}
+  .page.ux-cols>*{break-inside:avoid;margin:0 0 16px}
+  .page.ux-cols>:first-child{column-span:all}
+  .page.ux-cols>h2,.page.ux-cols>h3,.page.ux-cols>.sec-head{break-after:avoid}
+}
+/* ruimte boven een veld in een kaart (Thema, Glas, Taal …) */
+.ux-flabel{margin-top:14px}

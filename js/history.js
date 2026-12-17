@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.9.5', date: '2026-12-17',
+    nl: ['Pop-ups van de Zaaiplanner netjes op iPhone, iPad en desktop: het datumveld past in zijn vak, de plekken staan in een gelijk raster en de onderste knoppen breken niet meer af.', 'Home, Profiel en Testlab hebben op desktop dezelfde breedte en uitlijning als Mijn tuin; Home en Testlab in twee kolommen.', 'Knoppen zijn op een telefoon minstens 44 px hoog.'],
+    en: ['Sowing planner pop-ups tidy on iPhone, iPad and desktop: the date field fits its box, the places sit in an even grid and the bottom buttons no longer wrap.', 'Home, Profile and Test lab have the same width and alignment as My garden on desktop; Home and Test lab in two columns.', 'Buttons are at least 44 px high on a phone.'] },
   { v: '2.9.4', date: '2026-12-17',
     nl: ['Home: je plantvriendjes staan gesorteerd op taken (meeste eerst) en krijgen een bolletje met het aantal taken van vandaag of verlopen. Hetzelfde bolletje staat in Mijn tuin.', 'De rij Mijn plantvriendjes loopt rond: na de laatste kaart volgt de eerste. Nieuwe plant is nu een klein plus-knopje naast de titel.', 'Introducties voor 49 gewassen die er nog geen hadden, op basis van de RHS.'],
     en: ['Home: your plant friends are sorted by tasks (most first) and get a badge with the number of tasks due today or overdue. The same badge appears in My garden.', 'The My plant friends row loops: after the last card comes the first. New plant is now a small plus button next to the title.', 'Introductions for 49 crops that had none yet, based on the RHS.'] },

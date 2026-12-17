@@ -1,0 +1,14 @@
+/* ext10.css - versie 2.9.3: "Nieuwe plant" vooraan, Kennis aanvullen (Beheer). Gebruikt de variabelen en klassen uit app.css. */
+/* ---- kaart 'Nieuwe plant' in de rij Mijn plantvriendjes: neemt de maat van de plantkaarten over, met stippellijn ---- */
+.ph-add{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border:1.5px dashed var(--tint)!important;background:var(--tint-soft)!important;color:var(--tint)!important;text-decoration:none;cursor:pointer}
+.ph-add .ph-add-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--on-tint);font-size:28px;font-weight:300;line-height:1}
+.ph-add .ph-add-t,.ph-add b{font-size:.85rem;font-weight:700;color:var(--tint);overflow-wrap:anywhere}
+.ph-add:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+/* ---- Beheer: Kennis aanvullen ---- */
+.kn{padding:0}.kn>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}.kn>summary::-webkit-details-marker{display:none}
+.kn>summary b{flex:1 1 140px;min-width:0}.kn>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:4px}.kn[open]>summary::after{transform:rotate(-135deg)}
+.kn-b{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}.kn-b p{margin:0}
+.kn-fields,.kn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kn-list{border-radius:var(--r-md);background:var(--surface2);overflow:hidden}.kn-list>summary{padding:11px 14px;cursor:pointer;font-weight:650;list-style:none}.kn-list>summary::-webkit-details-marker{display:none}
+.kn-rows{display:flex;flex-direction:column;gap:2px;padding:0 14px 12px}.kn-row{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line);min-width:0}.kn-row b{overflow-wrap:anywhere}
+.ct-diag{display:block;margin-top:6px;overflow-wrap:anywhere}

@@ -1,0 +1,14 @@
+/* ext11.css - versie 2.9.4: taakbolletje, klein plus-knopje naast de titel, rondlopende rij. Gebruikt de variabelen uit app.css waar die er zijn. */
+:root{--ph-dot:#C4704F;--ph-dot-text:#14100D}   /* meest gebruikte potkleur uit je screenshot; donkere tekst haalt contrast 5,2 (wit 3,6) */
+/* ---- bolletje met aantal taken (Home en Mijn tuin) ---- */
+.ph-card{position:relative}
+.ph-badge{position:absolute;top:8px;right:8px;z-index:2;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ph-dot);color:var(--ph-dot-text);font:800 12px/22px system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--surface,#141914);pointer-events:none;font-variant-numeric:tabular-nums}
+/* ---- titel met klein plus-knopje ---- */
+.ph-title-wrap{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.ph-mini{position:relative;display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 10px 0 7px;border-radius:999px;border:1.5px solid var(--ph-dot);background:transparent;color:var(--ph-dot);text-decoration:none;flex:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.ph-mini::before{content:"";position:absolute;inset:-8px -6px}   /* tikgebied ± 46 × 46 px zonder het knopje groter te maken */
+.ph-mini:hover,.ph-mini:focus-visible{background:color-mix(in srgb,var(--ph-dot) 16%,transparent)}.ph-mini:active{transform:scale(.96)}
+.ph-mini:focus-visible{outline:2px solid var(--ph-dot);outline-offset:2px}
+.ph-mini-pot,.ph-mini-plus{flex:none;display:block}
+/* ---- rij: geen scrollbalk-gedoe bij het rondlopen ---- */
+.ph-row{overscroll-behavior-x:contain}

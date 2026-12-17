@@ -2,9 +2,9 @@
    LET OP: de eerste 'v:' in dit bestand moet het versienummer zijn (de updatecontrole leest die). De volledige geschiedenis staat in js/history.js. */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.9.3', date: '2026-12-17',
+  v: '2.9.4', date: '2026-12-17',
   notes: {
-    nl: ['Home: de knop Nieuwe plant staat nu als eerste in de rij Mijn plantvriendjes.', 'Beheer: nieuwe kaart Kennis aanvullen. Hij laat zien welke gewassen kennis missen en vult lege tips en oogsttips aan met cijfers uit de bronnen.', 'Beheer: de kaart Verzoeken van gebruikers staat nu onder de tabbladen in plaats van boven de titel.'],
-    en: ['Home: the New plant button is now the first item in the My plant friends row.', 'Admin: new card Complete the knowledge. It shows which crops lack knowledge and fills empty tips and harvest tips with figures from the sources.', 'Admin: the User requests card now sits under the tabs instead of above the title.']
+    nl: ['Home: je plantvriendjes staan gesorteerd op taken (meeste eerst) en krijgen een bolletje met het aantal taken van vandaag of verlopen. Hetzelfde bolletje staat in Mijn tuin.', 'De rij Mijn plantvriendjes loopt rond: na de laatste kaart volgt de eerste. Nieuwe plant is nu een klein plus-knopje naast de titel.', 'Introducties voor 49 gewassen die er nog geen hadden, op basis van de RHS.'],
+    en: ['Home: your plant friends are sorted by tasks (most first) and get a badge with the number of tasks due today or overdue. The same badge appears in My garden.', 'The My plant friends row loops: after the last card comes the first. New plant is now a small plus button next to the title.', 'Introductions for 49 crops that had none yet, based on the RHS.']
   }
 };

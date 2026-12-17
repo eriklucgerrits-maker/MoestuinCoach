@@ -26,3 +26,10 @@
 .plz-invite{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.plz-invite p{margin:0}
 .plz-home .plz-row{background:none}
 .plz-how p{margin:0 0 8px}.plz-src{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.plz-src li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plz-src a{overflow-wrap:anywhere;min-width:0}
+
+/* 2.9.1: datum wijzigen en plek bij de plant */
+.plz-edit{display:flex;flex-direction:column;gap:12px}.plz-edit label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.plz-edit .note{margin:0}
+.plz-edit .plz-main{flex:0 0 auto}
+/* de rij 'Ras' / 'Plek' op de plantpagina (staat ook in ext7.css; dubbel is onschadelijk) */
+.var-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}.var-lbl{font-size:.8rem;font-weight:700;color:var(--muted)}.var-chip{min-height:34px}

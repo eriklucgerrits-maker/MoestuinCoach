@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.9.1', date: '2026-12-17',
+    nl: ['Zaaiplanner: twee extra plekken, balkon en vensterbank.', 'De plek die je in de planner kiest wordt bij de plant bewaard en staat op de plantpagina, waar je hem kunt aanpassen.', 'Je kunt nu de datum van een gepland moment wijzigen.'],
+    en: ['Sowing planner: two extra places, balcony and windowsill.', 'The place you choose in the planner is saved with the plant and shown on the plant page, where you can change it.', 'You can now change the date of a planned moment.'] },
   { v: '2.9.0', date: '2026-12-17',
     nl: ['Nieuw: Zaaiplanner. Plan wat je later wilt kweken: de app adviseert zaai- en plantmomenten, je kiest er een of meer, en je krijgt een herinnering.', 'Per gewas kies je meerdere plekken: volle grond, kas en bak of pot. De kas begint in het voorjaar ongeveer vier weken eerder.', 'Herinneringen op Home en als agenda-bestand (.ics) met meldingen buiten de app.'],
     en: ['New: Sowing planner. Plan what you want to grow later: the app advises sowing and planting moments, you choose one or more, and you get a reminder.', 'Per crop you choose several places: open ground, greenhouse and raised bed or pot. The greenhouse starts about four weeks earlier in spring.', 'Reminders on Home and as a calendar file (.ics) with notifications outside the app.'] },

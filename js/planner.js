@@ -12,7 +12,7 @@
   const U = MV.util || {}; const E = U.esc || ((s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const t = (k, p) => MV.i18n.t(k, p); const ic = (n, s) => (MV.icon ? MV.icon(n, s) : ''); const st = () => MV.store; const PR = () => MV.prefs; const lang = () => (MV.i18n && MV.i18n.lang) || 'nl';
   const DAY = 864e5, MAX = 60, LSK = 'mv.plans.local', TOASTK = 'mv.pl.toast';
-  const Pl = MV.planner = { version: '2.9.0', MAX, PLACES: ['ground', 'greenhouse', 'bed'], KINDS: ['indoor', 'direct', 'plant'], REMINDS: [0, 3, 7], GH_HARDY: 28, GH_TENDER: 21 };
+  const Pl = MV.planner = { version: '2.9.1', MAX, PLACES: ['ground', 'greenhouse', 'bed', 'balcony', 'windowsill'], KINDS: ['indoor', 'direct', 'plant'], REMINDS: [0, 3, 7], GH_HARDY: 28, GH_TENDER: 21 };
 
   // ------------------------------------------------------------------ datums (op 12:00 lokale tijd: veilig bij zomer-/wintertijd)
   const pad = (n) => String(n).padStart(2, '0'); const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -73,9 +73,10 @@
   Pl.moments = function (c, place, T) {
     T = T || today(); const out = []; const tender = Pl.isTender(c); const src = { indoor: c.sow_indoor, direct: c.sow_outdoor, plant: c.transplant };
     Pl.kindsOf(c).forEach((kind) => {
+      if (place === 'windowsill' && kind !== 'indoor') return;   // vensterbank: alleen voorzaaien (binnen)
       windows(src[kind], T).forEach((w) => {
         const a = adjust(w, kind, place, tender); if (!a || a.end < T) return; const first = a.start > T ? a.start : T;
-        stepsOf(first, a.end, c).forEach((d, i) => { const notes = a.notes.slice(); if (kind === 'indoor') notes.push({ c: 'indoor' });
+        stepsOf(first, a.end, c).forEach((d, i) => { const notes = a.notes.slice(); if (kind === 'indoor') notes.push({ c: place === 'windowsill' ? 'windowsill' : 'indoor' });
           out.push({ key: `${c.id}|${kind}|${d}`, c: c.id, kind, date: d, winStart: a.start, winEnd: a.end, rec: i === 0, last: i === 0 && diff(a.end, d) < 7, now: d === T, place, notes }); });
       });
     }); return out;
@@ -95,7 +96,7 @@
     if (!Array.isArray(raw)) return []; const seen = new Set(), out = [];
     raw.forEach((x) => { if (!x || typeof x !== 'object') return; if (typeof x.c !== 'string' || !/^[A-Za-z0-9._-]{1,60}$/.test(x.c) || !isoOk(x.d) || !Pl.KINDS.includes(x.k)) return;
       const places = Array.isArray(x.p) ? x.p.filter((p, i, a) => Pl.PLACES.includes(p) && a.indexOf(p) === i) : []; let id = typeof x.i === 'string' && /^[a-z0-9]{4,12}$/.test(x.i) ? x.i : uid(); while (seen.has(id)) id = uid(); seen.add(id);
-      out.push({ i: id, c: x.c, p: places.length ? places : ['ground'], k: x.k, d: x.d, r: Pl.REMINDS.includes(x.r) ? x.r : 3, s: x.s ? 1 : 0 }); });
+      out.push({ i: id, c: x.c, p: places.length ? places : ['ground'], k: x.k, d: x.d, r: Pl.REMINDS.includes(x.r) ? x.r : 3, s: x.s ? 1 : 0, m: Number.isInteger(x.m) && x.m > 0 && x.m < 1000 ? x.m : 0 }); });
     return out.slice(0, MAX);
   };
   Pl.items = function () { const p = PR(); if (p && p.ready && p.ready()) { const v = p.get('plans', null); return Pl.sanitize(v == null ? lget(LSK, []) : v); } return Pl.sanitize(lget(LSK, [])); };
@@ -122,7 +123,7 @@
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Moestuinvriendje//Zaaiplanner//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(t('pl.title'))]; const stamp = utcStamp();
     items.forEach((it) => {
       const c = cropOf(it.c), name = cname(c, it.c), kind = t('pl.kind.' + it.k), places = it.p.map((p) => t('pl.place.' + p)).join(', ');
-      L.push('BEGIN:VEVENT', `UID:${it.i}-${compact(it.d)}@moestuinvriendje`, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + compact(it.d), 'DTEND;VALUE=DATE:' + compact(add(it.d, 1)), 'SUMMARY:' + icsEsc(`${kind}: ${name}`),
+      L.push('BEGIN:VEVENT', `UID:${it.i}@moestuinvriendje`, 'DTSTAMP:' + stamp, 'SEQUENCE:' + (it.m || 0), 'DTSTART;VALUE=DATE:' + compact(it.d), 'DTEND;VALUE=DATE:' + compact(add(it.d, 1)), 'SUMMARY:' + icsEsc(`${kind}: ${name}`),
         'DESCRIPTION:' + icsEsc(t('pl.ics.desc', { kind, crop: name }) + ' (' + places + ')'), 'TRANSP:TRANSPARENT');
       const url = appUrl().replace(/[\r\n]/g, ''); if (url) L.push('URL:' + url);
       if (it.r > 0) { const days = it.r - 1; L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(t('pl.ics.alarm', { crop: name })), 'TRIGGER:' + (days ? `-P${days}DT15H` : '-PT15H'), 'END:VALARM'); }
@@ -150,7 +151,7 @@
   function rowHtml(it, T) {
     const c = cropOf(it.c), name = cname(c, it.c), s = Pl.statusOf(it, T), places = it.p.map((p) => t('pl.place.' + p)).join(' · '); const open = s.code !== 'done' && s.code !== 'started';
     return `<div class="plz-row ${s.code}" data-id="${E(it.i)}"><span class="plz-ic">${cicon(c, 26)}</span><div class="plz-main"><b>${E(name)}</b><small class="muted">${E(t('pl.kind.' + it.k))} · ${E(places)}</small><small>${E(fmt(it.d))}</small></div><span class="chip ${chipCls(s)}">${E(label(s))}</span>
-      <div class="plz-acts">${open ? `<button type="button" class="btn sm" data-act="plzStart" data-id="${E(it.i)}">${E(t('pl.act.start'))}</button><button type="button" class="btn tonal sm" data-act="plzSnooze" data-id="${E(it.i)}">${E(t('pl.act.snooze'))}</button>` : ''}
+      <div class="plz-acts">${open ? `<button type="button" class="btn sm" data-act="plzStart" data-id="${E(it.i)}">${E(t('pl.act.start'))}</button><button type="button" class="btn tonal sm" data-act="plzSnooze" data-id="${E(it.i)}">${E(t('pl.act.snooze'))}</button><button type="button" class="btn plain sm" data-act="plzEdit" data-id="${E(it.i)}">${E(t('pl.act.edit'))}</button>` : ''}
       <button type="button" class="btn plain sm" data-act="plzDone" data-id="${E(it.i)}">${E(t(it.s ? 'pl.act.undo' : 'pl.act.done'))}</button><button type="button" class="btn plain sm bad-t" data-act="plzDel" data-id="${E(it.i)}" aria-label="${E(t('pl.act.del'))}">${E(t('pl.act.del'))}</button></div></div>`;
   }
   Pl.overviewHtml = function (T) {
@@ -173,7 +174,7 @@
     return list.map((c) => { const on = W.sel.includes(c.id); return `<button type="button" class="plz-crop ${on ? 'on' : ''}" aria-pressed="${on}" data-act="plzCrop" data-crop="${E(c.id)}" data-name="${E(cname(c).toLowerCase())}">${cicon(c, 28)}<span>${E(cname(c))}</span></button>`; }).join('');
   }
   Pl.cropsHtml = () => `<div class="plz-wiz"><p class="muted">${E(t('pl.intro'))}</p><h3 class="plz-h">${E(t('pl.places'))}</h3><div class="plz-places">${Pl.PLACES.map((p) => placeChip(p, W.places.includes(p), `data-act="plzPlace" data-p="${p}"`)).join('')}</div>
-    <p class="muted small">${E(t('pl.places.hint'))}</p>${W.places.includes('greenhouse') ? `<p class="muted small">${E(t('pl.place.greenhouse.hint'))}</p>` : ''}
+    <p class="muted small">${E(t('pl.places.hint'))}</p>${W.places.includes('greenhouse') ? `<p class="muted small">${E(t('pl.place.greenhouse.hint'))}</p>` : ''}${W.places.includes('balcony') ? `<p class="muted small">${E(t('pl.place.balcony.hint'))}</p>` : ''}${W.places.includes('windowsill') ? `<p class="muted small">${E(t('pl.place.windowsill.hint'))}</p>` : ''}
     <h3 class="plz-h">${E(t('pl.step.crops'))}</h3><input type="search" class="plz-search" data-input="plzSearch" placeholder="${E(t('pl.search'))}" aria-label="${E(t('pl.search'))}" value="${E(W.q)}" autocomplete="off"><div class="plz-grid" id="plz-grid">${cropButtons()}</div></div>`;
   const cropsFoot = () => `<button class="btn tonal" data-act="plzClose">${E(t('common.close'))}</button><button class="btn" id="plz-next" data-act="plzNext">${E(t('pl.next'))} (${E(t('pl.chosen', { n: W.sel.length }))})</button>`;
   Pl.openWizard = function (pre) { if (pre) Pl.resetWiz(pre); W.step = 'crops'; show(Pl.cropsHtml(), cropsFoot()); filterGrid(); };
@@ -191,7 +192,7 @@
         <small>${E(t('pl.kind.' + m.kind))} · ${E((m.places || []).map((p) => t('pl.place.' + p)).join(' · '))}</small>${custom ? `<small class="muted">${E(t('pl.custom'))}</small>` : `<small class="muted">${E(t('pl.window', { a: fmt(m.winStart), b: fmt(m.winEnd) }))}</small>`}${h ? `<small class="muted">${E(t('pl.harvest', { m: mAndY(h) }))}</small>` : ''}${nts}</span></label>`; };
     const cm = customs.map((x) => { const key = `${cid}|${x.k}|${x.d}`; return rowOf({ key, kind: x.k, date: x.d, places: x.p, notes: [] }, true); }).join('');
     const empty = !adv.moments.length && !adv.hasKinds ? `<p class="muted small">${E(t('pl.note.none'))}</p>` : '';
-    const dropped = adv.dropped.map((p) => `<p class="muted small">${E(t('pl.note.noMoment', { place: t('pl.place.' + p) }))}</p>`).join('');
+    const dropped = adv.dropped.map((p) => `<p class="muted small">${E(p === 'windowsill' ? t('pl.note.noWindowsill') : t('pl.note.noMoment', { place: t('pl.place.' + p) }))}</p>`).join('');
     const kinds = Pl.kindsOf(c).length ? Pl.kindsOf(c) : Pl.KINDS;
     return `<section class="plz-card" data-card="${E(cid)}"><div class="plz-card-h">${cicon(c, 28)}<b>${E(cname(c))}</b><button type="button" class="btn plain sm" data-act="plzHow" data-crop="${E(cid)}">${E(t('pl.why'))}</button></div>
       <div class="plz-places">${Pl.PLACES.map((p) => placeChip(p, places.includes(p), `data-act="plzCropPlace" data-crop="${E(cid)}" data-p="${p}"`)).join('')}</div>${empty}${dropped}
@@ -241,8 +242,59 @@
     await Pl.save(cur); if (added) MV.ui.toast(t('pl.toast.added', { n: added })); else if (dupes) MV.ui.toast(t('pl.toast.dupe')); if (full) MV.ui.toast(t('pl.toast.limit', { n: MAX }), 'warn');
     W.picks = {}; W.init = {}; W.sel = []; W.custom = {}; if (MV.render) MV.render({ keepScroll: true }); Pl.openOverview();
   };
-  MV.act.plzStart = (el) => { const it = need(el.dataset.id); if (!it) return; MV.ui.closeModal(); location.hash = startHref(it); };
-  MV.act.plzSnooze = async (el) => { const list = Pl.items(); const it = list.find((x) => x.i === el.dataset.id); if (!it) return; const base = it.d < today() ? today() : it.d; it.d = add(base, 7); await Pl.save(list); MV.ui.toast(t('pl.toast.snoozed', { d: fmt(it.d) })); refresh(); };
+  // ---- Nu starten: de gekozen plek wordt bij de nieuwe plant bewaard (accountvoorkeuren: plantPlace). De app heeft geen eigen plekveld; de plek is informatie, de planning van de plant verandert er niet door.
+  const PENDK = 'mv.pl.pending', PEND_MS = 3 * 3600e3, PP_MAX = 200;
+  const plantIds = () => ((st() && st().plants) || []).map((x) => x && x.$id).filter(Boolean);
+  Pl.pending = function () { try { const v = JSON.parse(localStorage.getItem(PENDK) || 'null'); if (!v) return null; if (typeof v.c !== 'string' || !Pl.PLACES.includes(v.p) || !Array.isArray(v.ids) || !(Date.now() - v.at < PEND_MS)) { localStorage.removeItem(PENDK); return null; } return v; } catch (e) { return null; } };
+  Pl.plantPlaces = () => { const p = PR(); const m = p && p.ready && p.ready() ? p.get('plantPlace', {}) : {}; return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; };
+  Pl.placeOf = (id) => { const v = Pl.plantPlaces()[id]; return Pl.PLACES.includes(v) ? v : null; };
+  Pl.setPlace = async function (id, place) {
+    const p = PR(); if (!p || !p.save || !p.ready || !p.ready() || typeof id !== 'string' || !id) return false; const m = Object.assign({}, Pl.plantPlaces());
+    if (place && !Pl.PLACES.includes(place)) return false;   // een ongeldige plek wijzigt niets
+    if (place) { delete m[id]; m[id] = place; } else delete m[id]; const keys = Object.keys(m); while (keys.length > PP_MAX) delete m[keys.shift()];
+    await p.save({ plantPlace: m }); return true;
+  };
+  Pl.claim = function () {   // een nieuwe plant van het gewas dat je via de planner startte krijgt de gekozen plek
+    const pd = Pl.pending(); if (!pd) return false; const p = PR(); if (!(p && p.ready && p.ready())) return false;
+    const np = ((st() && st().plants) || []).find((x) => x && x.cropId === pd.c && x.$id && !pd.ids.includes(x.$id)); if (!np) return false;
+    try { localStorage.removeItem(PENDK); } catch (e) { /* ignore */ } Pl.setPlace(np.$id, pd.p); return true;
+  };
+  function goStart(it, place) { try { localStorage.setItem(PENDK, JSON.stringify({ c: it.c, p: place, ids: plantIds(), at: Date.now() })); } catch (e) { /* ignore */ } MV.ui.closeModal(); location.hash = startHref(it); }
+  MV.act.plzStart = (el) => {
+    const it = need(el.dataset.id); if (!it) return; const places = it.p.filter((x) => Pl.PLACES.includes(x)); if (places.length <= 1) { goStart(it, places[0] || 'ground'); return; }
+    MV.ui.modal({ title: t('pl.start.where'), cls: 'plz-sheet', body: `<p class="muted">${E(t('pl.start.where.p'))}</p><div class="group">${places.map((x) => `<button type="button" class="row link-row" data-act="plzStartAt" data-id="${E(it.i)}" data-p="${x}"><span class="row-main"><b>${E(t('pl.place.' + x))}</b></span>${ic('chevron-r', 16)}</button>`).join('')}</div>`, foot: `<button class="btn tonal" data-act="closeModal">${E(t('pl.back'))}</button>` });
+  };
+  MV.act.plzStartAt = (el) => { const it = need(el.dataset.id); if (!it || !Pl.PLACES.includes(el.dataset.p)) return; goStart(it, el.dataset.p); };
+  MV.act.plzPlantPlace = (el) => {
+    const pid = el.dataset.plant; const cur = Pl.placeOf(pid);
+    MV.ui.modal({ title: t('pl.place.title'), cls: 'plz-sheet', body: `<p class="muted">${E(t('pl.place.intro'))}</p><div class="group">${Pl.PLACES.map((x) => `<button type="button" class="row link-row" data-act="plzSetPlace" data-plant="${E(pid)}" data-p="${x}"><span class="row-main"><b>${E(t('pl.place.' + x))}</b></span>${cur === x ? '<span class="chip tint">✓</span>' : ''}</button>`).join('')}${cur ? `<button type="button" class="row link-row" data-act="plzSetPlace" data-plant="${E(pid)}" data-p=""><span class="row-main"><b>${E(t('pl.place.none'))}</b></span></button>` : ''}</div>`, foot: `<button class="btn" data-act="closeModal">${E(t('common.close'))}</button>` });
+  };
+  MV.act.plzSetPlace = async (el) => { await Pl.setPlace(el.dataset.plant, el.dataset.p || ''); MV.ui.closeModal(); MV.ui.toast(t('pl.place.saved')); if (MV.render) MV.render({ keepScroll: true }); };
+  // ---- datum van een moment wijzigen
+  Pl.dateFit = function (it, d) {   // true/false = binnen/buiten de geadviseerde periode; null = geen oordeel mogelijk
+    const c = cropOf(it.c), T = today(); if (!c || !isoOk(d) || diff(d, T) > 360) return null; const ms = []; it.p.forEach((x) => Pl.moments(c, x, T).forEach((m) => { if (m.kind === it.k) ms.push(m); }));
+    return ms.length ? ms.some((m) => d >= m.winStart && d <= m.winEnd) : null;
+  };
+  let editFromHome = false;
+  MV.act.plzEdit = (el) => {
+    const it = need(el.dataset.id); if (!it) return; editFromHome = !document.querySelector('#modal .plz-over'); const c = cropOf(it.c), T = today(), val = it.d >= T ? it.d : T;
+    MV.ui.modal({ title: t('pl.edit.title'), cls: 'plz-sheet', body: `<div class="plz-edit"><div class="plz-main"><b>${E(cname(c, it.c))}</b><small class="muted">${E(t('pl.kind.' + it.k))} · ${E(it.p.map((x) => t('pl.place.' + x)).join(' · '))}</small><small class="muted">${E(t('pl.edit.current', { d: fmtY(it.d) }))}</small></div>
+      <label>${E(t('pl.edit.date'))}<input type="date" id="plz-edit-date" min="${E(T)}" max="${E(add(T, 730))}" value="${E(val)}" data-change="plzEditDate" data-id="${E(it.i)}"></label>
+      <div class="note mid" id="plz-edit-warn" style="display:none">${ic('alert', 18)}<p>${E(t('pl.edit.out'))}</p></div><div class="note high" id="plz-edit-err" style="display:none"><p>${E(t('pl.edit.err'))}</p></div></div>`,
+      foot: `<button class="btn tonal" data-act="plzEditCancel">${E(t('pl.back'))}</button><button class="btn" data-act="plzEditSave" data-id="${E(it.i)}">${E(t('pl.edit.save'))}</button>` });
+    MV.chg.plzEditDate(document.getElementById('plz-edit-date'));
+  };
+  MV.chg = MV.chg || {};
+  MV.chg.plzEditDate = (el) => { if (!el) return; const it = need(el.dataset.id); const w = document.getElementById('plz-edit-warn'), e = document.getElementById('plz-edit-err'); if (e) e.style.display = 'none'; if (w) w.style.display = it && Pl.dateFit(it, el.value) === false ? '' : 'none'; };
+  const afterEdit = () => { if (editFromHome) MV.ui.closeModal(); else Pl.openOverview(); if (MV.render) MV.render({ keepScroll: true }); };
+  MV.act.plzEditCancel = () => { if (editFromHome) MV.ui.closeModal(); else Pl.openOverview(); };
+  MV.act.plzEditSave = async (el) => {
+    const inp = document.getElementById('plz-edit-date'), d = inp && inp.value, T = today(), err = document.getElementById('plz-edit-err');
+    if (!isoOk(d) || d < T || diff(d, T) > 730) { if (err) err.style.display = ''; return; }
+    const list = Pl.items(), it = list.find((x) => x.i === el.dataset.id); if (!it) { MV.ui.closeModal(); return; }
+    if (it.d !== d) { it.d = d; it.m = (it.m || 0) + 1; await Pl.save(list); } MV.ui.toast(t('pl.toast.dateChanged', { d: fmt(d) })); afterEdit();
+  };
+  MV.act.plzSnooze = async (el) => { const list = Pl.items(); const it = list.find((x) => x.i === el.dataset.id); if (!it) return; const base = it.d < today() ? today() : it.d; it.d = add(base, 7); it.m = (it.m || 0) + 1; await Pl.save(list); MV.ui.toast(t('pl.toast.snoozed', { d: fmt(it.d) })); refresh(); };
   MV.act.plzDone = async (el) => { const list = Pl.items(); const it = list.find((x) => x.i === el.dataset.id); if (!it) return; it.s = it.s ? 0 : 1; await Pl.save(list); refresh(); };
   MV.act.plzDel = async (el) => { const list = Pl.items().filter((x) => x.i !== el.dataset.id); await Pl.save(list); MV.ui.toast(t('pl.toast.deleted')); refresh(); };
   const refresh = () => { if (document.querySelector('#modal .plz-over')) Pl.openOverview(); if (MV.render) MV.render({ keepScroll: true }); };
@@ -253,7 +305,7 @@
     ['Tuinkassenwinkel – Teeltmogelijkheden in de kas', 'https://www.tuinkassenwinkel.nl/info-over-kweken/teeltmogelijkheden-in-de-kas.html', 'orange'], ['Greenhouse Stores – When to plant tomatoes in an unheated greenhouse', 'https://www.greenhousestores.co.uk/blog/when-to-plant-tomatoes-in-an-unheated-greenhouse/', 'orange']];
   MV.act.plzHow = (el) => {
     const cid = el.dataset.crop; const hasSrc = MV.sources && typeof MV.sources.open === 'function' && MV.sources.data && MV.sources.keyOf && MV.sources.keyOf(cid);
-    MV.ui.modal({ title: t('pl.how'), cls: 'plz-sheet', body: `<div class="plz-how"><p>${E(t('pl.how.p1'))}</p><p>${E(t('pl.how.p2', { d: fmt(Pl.frostFor(+today().slice(0, 4))) }))}</p><p>${E(t('pl.how.p3'))}</p><p>${E(t('pl.how.p4'))}</p><h3 class="cl-h">${E(t('pl.how.src'))}</h3>
+    MV.ui.modal({ title: t('pl.how'), cls: 'plz-sheet', body: `<div class="plz-how"><p>${E(t('pl.how.p1'))}</p><p>${E(t('pl.how.p2', { d: fmt(Pl.frostFor(+today().slice(0, 4))) }))}</p><p>${E(t('pl.how.p3'))}</p><p>${E(t('pl.how.p4'))}</p><p>${E(t('pl.place.balcony.hint'))}</p><p>${E(t('pl.place.windowsill.hint'))}</p><h3 class="cl-h">${E(t('pl.how.src'))}</h3>
       <ul class="plz-src">${HOW.map((s) => `<li><span class="chip ${s[2] === 'green' ? 'tint' : 'warn'}">${E(t('pl.how.lvl.' + s[2]))}</span> <a href="${E(s[1])}" target="_blank" rel="noopener noreferrer">${E(s[0])}</a></li>`).join('')}</ul></div>`,
       foot: `<button class="btn tonal" data-act="plzResume">${E(t('pl.back'))}</button>${hasSrc ? `<button class="btn tonal" data-act="plzSrc" data-crop="${E(cid)}">${E(t('src.overview'))}</button>` : ''}` });
   };
@@ -272,10 +324,17 @@
   MV.onRender(function () {
     const route = document.body.dataset.route || ''; const page = document.querySelector('#view .page'); if (!page || !st()) return; const p = PR(); const T = today();
     if (!migrated && p && p.ready && p.ready()) { migrated = true; const loc = lget(LSK, null); if (Array.isArray(loc) && loc.length && p.get('plans', null) == null) Pl.save(loc); }
+    Pl.claim();
+    if (route === 'plant' && !page.querySelector('[data-ext=plantplace]') && p && p.ready && p.ready()) {
+      const m = /#\/plant\/([^/?#]+)/.exec(location.hash); const pid = m && decodeURIComponent(m[1]); const title = page.querySelector('.ph-title');
+      if (pid && title) { const anchor = page.querySelector('[data-ext=varrow]') || title; const cur = Pl.placeOf(pid);
+        anchor.insertAdjacentHTML('afterend', `<div class="var-row" data-ext="plantplace"><span class="var-lbl">${E(t('pl.place.row'))}</span>${cur ? `<button type="button" class="chip tint var-chip" data-act="plzPlantPlace" data-plant="${E(pid)}">${E(t('pl.place.' + cur))}</button><button type="button" class="btn plain sm" data-act="plzPlantPlace" data-plant="${E(pid)}">${E(t('pl.place.change'))}</button>` : `<button type="button" class="btn tonal sm" data-act="plzPlantPlace" data-plant="${E(pid)}">${ic('plus', 14)}<span>${E(t('pl.place.pick'))}</span></button>`}</div>`); }
+    }
     if (route === 'home' && !page.querySelector('[data-ext=plhome]')) { const h = homeHtml(T); if (h) { const wx = page.querySelector('.wx'); if (wx) wx.insertAdjacentHTML('afterend', h); else { const hd = page.querySelector('header, .page-head'); if (hd) hd.insertAdjacentHTML('afterend', h); else page.insertAdjacentHTML('afterbegin', h); } } }
     if (route === 'home' && !Pl._toasted && p && p.ready && p.ready()) { Pl._toasted = true; let last = null; try { last = localStorage.getItem(TOASTK); } catch (e) { /* ignore */ } const d = Pl.due(T);
       if (d.length && last !== T) { try { localStorage.setItem(TOASTK, T); } catch (e) { /* ignore */ } const names = d.slice(0, 3).map((x) => cname(cropOf(x.it.c), x.it.c)).join(', ') + (d.length > 3 ? '…' : ''); MV.ui.toast(t('pl.toast.due', { names })); } }
     if (route === 'start' && !page.querySelector('[data-ext=plstart]')) { const row = page.querySelector('.title-row'); if (row) row.insertAdjacentHTML('afterend', `<section class="plz-start" data-ext="plstart"><p class="muted">${E(t('pl.start.p'))}</p><button type="button" class="btn tonal sm" data-act="plzFromStart">${ic('calendar', 16)}<span>${E(t('pl.start.btn'))}</span></button></section>`); }
+    if (route === 'start' && !page.querySelector('[data-ext=plstartplace]')) { const pd = Pl.pending(); if (pd) { const anchor = page.querySelector('[data-ext=plstart]') || page.querySelector('.title-row'); if (anchor) anchor.insertAdjacentHTML('afterend', `<p class="muted small" data-ext="plstartplace">${E(t('pl.start.place', { place: t('pl.place.' + pd.p), crop: cname(cropOf(pd.c), pd.c) }))}</p>`); } }
     if (route === 'crop') { const m = /#\/crop\/([^/?#]+)/.exec(location.hash); const host = page.querySelector('.crop-page .hero-main, .hero-main'); if (m && host && !host.querySelector('[data-ext=plcrop]')) host.insertAdjacentHTML('beforeend', `<button type="button" class="btn tonal sm plz-cropbtn" data-ext="plcrop" data-act="plzFromCrop" data-crop="${E(decodeURIComponent(m[1]))}">${ic('calendar', 14)}<span>${E(t('pl.crop.btn'))}</span></button>`); }
     if (route === 'settings' && !page.querySelector('[data-ext=plprof]')) {
       const anchor = page.querySelector('[data-ext=ctbtn]') || page.querySelector('[data-ext=srcbtn]') || page.querySelector('[data-ext=ver]'); const n = Pl.items().filter((x) => !x.s).length;

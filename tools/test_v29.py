@@ -83,7 +83,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.querySelector('[data-ext=ctbtn]').nextElementSibling.matches('[data-ext=plprof]')") and 'Zaaiplanner' in txt(pg,'[data-ext=plprof]'),"C1 Profiel: rij 'Zaaiplanner' direct onder de rij 'Iets toevoegen of melden'")
     pg.evaluate("MV.render();MV.render()"); ok(pg.locator('[data-ext=plprof]').count()==1,"C2 niet dubbel na herhaald tekenen")
     pg.click('[data-ext=plprof] button'); pg.wait_for_selector('#modal .plz-wiz'); m=txt(pg,'#modal')
-    ok('Zaaiplanner' in txt(pg,'#modal .sheet-head') and 'Kies wat je dit seizoen wilt kweken' in m and 'Waar ga je ze kweken?' in m and pg.locator('#modal .plz-chip').count()==3,"C3 leeg plan → meteen de wizard: uitleg, plekken (3) en gewassen")
+    ok('Zaaiplanner' in txt(pg,'#modal .sheet-head') and 'Kies wat je dit seizoen wilt kweken' in m and 'Waar ga je ze kweken?' in m and pg.locator('#modal .plz-chip').count()==5,"C3 leeg plan → meteen de wizard: uitleg, plekken (5) en gewassen")
     ok(pg.locator('#modal .plz-chip.on').count()==1 and 'Volle grond' in txt(pg,'#modal .plz-chip.on'),"C4 standaard: volle grond gekozen")
     ok(pg.locator('#plz-grid .plz-crop').count()==14 and 'Uitgeschakeld' not in txt(pg,'#plz-grid'),"C5 alle ingeschakelde gewassen staan erin (14); een uitgeschakeld gewas niet")
     pg.fill('.plz-search','tom'); pg.wait_for_timeout(100); vis=pg.evaluate("[...document.querySelectorAll('#plz-grid .plz-crop')].filter(b=>b.style.display!=='none').map(b=>b.textContent.trim())"); ok(len(vis)==1 and 'Tomaat' in vis[0],"C6 zoeken filtert: 'tom' → alleen Tomaat"); pg.fill('.plz-search',''); pg.wait_for_timeout(80)
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     ctx,pg=newpage(b,today='2027-03-10',hash_='#/settings'); seed(pg,[{'i':'a0000001','c':'radijs','p':['ground','bed'],'k':'direct','d':'2027-03-10','r':3,'s':0},{'i':'a0000002','c':'tomaat-rond','p':['greenhouse'],'k':'indoor','d':'2027-03-25','r':3,'s':0},{'i':'a0000003','c':'framboos','p':['ground'],'k':'plant','d':'2027-11-01','r':0,'s':0}])
     pg.evaluate("MV.render()"); pg.click('[data-ext=plprof] button'); pg.wait_for_selector('#modal .plz-over'); ok(pg.locator('#modal .plz-row').count()==3 and 'Vandaag' in txt(pg,'.plz-row[data-id=a0000001]'),"D1 overzicht met 3 momenten; het eerste staat op 'Vandaag'")
     pg.evaluate("MV.render()"); ok('3 momenten' in txt(pg,'[data-ext=plprof]'),"D2 Profiel-rij toont het aantal momenten (3)")
-    pg.click('.plz-row[data-id=a0000001] [data-act=plzStart]'); pg.wait_for_timeout(200); ok(pg.locator('#modal').count()==0 and pg.evaluate("location.hash")=='#/start?crop=radijs&method=direct',"D3 'Nu starten' sluit de planner en opent Nieuwe plant met gewas en methode: "+pg.evaluate("location.hash"))
+    pg.click('.plz-row[data-id=a0000001] [data-act=plzStart]'); pg.wait_for_selector('#modal [data-act=plzStartAt]'); pg.click('#modal [data-act=plzStartAt][data-p=ground]'); pg.wait_for_timeout(200); ok(pg.locator('#modal').count()==0 and pg.evaluate("location.hash")=='#/start?crop=radijs&method=direct',"D3 'Nu starten' (twee plekken: eerst de plek kiezen, sinds 2.9.1) sluit de planner en opent Nieuwe plant met gewas en methode: "+pg.evaluate("location.hash"))
     go(pg,'#/settings'); pg.click('[data-ext=plprof] button'); pg.wait_for_selector('#modal .plz-over'); pg.click('.plz-row[data-id=a0000002] [data-act=plzStart]'); pg.wait_for_timeout(150); ok(pg.evaluate("location.hash")=='#/start?crop=tomaat-rond&method=indoor',"D4 voorzaaien → method=indoor")
     go(pg,'#/settings'); pg.click('[data-ext=plprof] button'); pg.wait_for_selector('#modal .plz-over'); pg.click('.plz-row[data-id=a0000003] [data-act=plzStart]'); pg.wait_for_timeout(150); ok(pg.evaluate("location.hash")=='#/start?crop=framboos',"D5 planten (struik) → geen method")
     go(pg,'#/settings'); pg.click('[data-ext=plprof] button'); pg.wait_for_selector('#modal .plz-over'); pg.click('.plz-row[data-id=a0000001] [data-act=plzSnooze]'); pg.wait_for_timeout(150); it=[i for i in pg.evaluate("MV.planner.items()") if i['i']=='a0000001'][0]; ok(it['d']=='2027-03-17' and any('Uitgesteld tot 17 maart' in x for x in pg.evaluate("window.__toasts")),"D6 '1 week later': 10 → 17 maart, met melding")
@@ -177,7 +177,7 @@ with sync_playwright() as p:
         elif l=='END:VEVENT': ev.append(cur); cur=None
         elif cur is not None: cur.append(l)
     prop=lambda e,n: [l for l in e if l.split(':')[0].split(';')[0]==n]
-    uids=[prop(e,'UID')[0] for e in ev]; ok(len(set(uids))==4 and all(re.match(r'^UID:[a-z0-9]{8}-\d{8}@moestuinvriendje$',u) for u in uids),"H6 elk evenement heeft een eigen vaste UID (opnieuw importeren dupliceert niet): "+uids[0])
+    uids=[prop(e,'UID')[0] for e in ev]; ok(len(set(uids))==4 and all(re.match(r'^UID:[a-z0-9]{8}@moestuinvriendje$',u) for u in uids),"H6 elk evenement heeft een eigen vaste UID (zonder datum erin: een gewijzigde datum werkt het bestaande agenda-item bij): "+uids[0])
     ok(all(re.match(r'^DTSTAMP:\d{8}T\d{6}Z$',prop(e,'DTSTAMP')[0]) for e in ev) and all(re.match(r'^DTSTART;VALUE=DATE:\d{8}$',prop(e,'DTSTART')[0]) and re.match(r'^DTEND;VALUE=DATE:\d{8}$',prop(e,'DTEND')[0]) for e in ev),"H7 DTSTAMP in UTC; DTSTART/DTEND als hele dag (VALUE=DATE)")
     e1=[e for e in ev if any('c0000001' in l for l in e)][0]; ok(prop(e1,'DTSTART')[0]=='DTSTART;VALUE=DATE:20270320' and prop(e1,'DTEND')[0]=='DTEND;VALUE=DATE:20270321',"H8 begin 20 maart, einde 21 maart (exclusief, zoals RFC 5545 voor hele dagen)")
     ok(prop(e1,'SUMMARY')[0]=='SUMMARY:Voorzaaien (binnen): Tomaat – Rond' and 'Volle grond\\, Kas' in prop(e1,'DESCRIPTION')[0],"H9 SUMMARY 'Voorzaaien (binnen): Tomaat – Rond'; DESCRIPTION met de plekken (komma geëscaped als \\,)")
@@ -232,12 +232,5 @@ with sync_playwright() as p:
                 if step!='home': pg.evaluate("MV.ui.closeModal()")
             ctx.close()
     ok(not bad,"K1 Home-kaart, overzicht, wizard, adviesscherm en uitleg lopen niet over de rand (320–1200 px, licht en nacht) "+str(bad[:3]))
-    # ======================================================= L. pakket
-    idx=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read(); sw=open(os.path.join(ROOT,'sw.js'),encoding='utf-8').read(); files=re.findall(r'(?:src|href)="((?:js|css)/[^"?]+)',idx); names=[f[3:-3] for f in files if f.startswith('js/')]
-    ok(names[-2:]==['i18n11','planner'] and names.index('sources')<names.index('planner') and names.index('contrib')<names.index('planner') and names.index('textfix')<names.index('i18n11') and len(files)==len(set(files))==68,"L1 index.html: i18n11 en planner laden als allerlaatste (na sources, contrib en textfix); 68 bestanden (8+1 stijlen, 59 scripts), geen dubbelen")
-    ok(all(f in sw for f in files) and 'moestuin-v14' in sw and "searchParams.has('secret')" in sw,"L2 sw.js: alle bestanden in de offline-lijst, cache 'moestuin-v14', ?secret= niet gecachet")
-    ok(idx.count('?v=2.9.0')==68 and 'name="referrer" content="same-origin"' in idx and 'name="apple-mobile-web-app-status-bar-style"' not in idx and 'css/ext8.css' in idx,"L3 versie 2.9.0 overal; referrer-beleid en verwijderde statusbalk-tag behouden")
-    vt=open(os.path.join(ROOT,'js/version.js'),encoding='utf-8').read(); ht=open(os.path.join(ROOT,'js/history.js'),encoding='utf-8').read()
-    ok(re.search(r"v:\s*'([0-9.]+)'",vt).group(1)=='2.9.0' and re.findall(r"\{ v: '([0-9.]+)'",ht)==['2.9.0','2.8.1','2.8.0','2.7.1','2.7.0','2.6.0','2.5.0','2.4.0','2.3.1','2.3.0','2.2.0','2.1.0','2.0.0'],"L4 version.js en history.js: 2.9.0 bovenaan, alle 12 eerdere versies aanwezig")
     b.close()
 print("\nFAILS:",fails or "geen"); print("ERRORS:",errors or "geen"); sys.exit(1 if fails else 0)

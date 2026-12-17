@@ -1,0 +1,28 @@
+/* ext8.css - versie 2.9: Zaaiplanner. Gebruikt de variabelen en klassen uit app.css. */
+.plz-sheet .sheet-body{max-height:68dvh}
+.plz-h{margin:14px 0 6px;font-size:.95rem}.plz-wiz{display:flex;flex-direction:column;gap:10px;min-width:0}
+.plz-places{display:flex;flex-wrap:wrap;gap:8px}
+.plz-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
+.plz-chip.on{background:var(--tint);color:var(--on-tint);border-color:var(--tint)}
+.plz-search{width:100%;margin-bottom:4px}
+.plz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.plz-crop{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.plz-crop span:last-child{min-width:0;overflow-wrap:anywhere;font-size:.88rem;font-weight:600;line-height:1.2}.plz-crop.on{border-color:var(--tint);background:var(--tint-soft)}
+.plz-card{padding:12px;border-radius:var(--r-lg);background:var(--surface2);display:flex;flex-direction:column;gap:10px;min-width:0}
+.plz-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plz-card-h b{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+.plz-moments{display:flex;flex-direction:column;gap:6px}
+.plz-m{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-md);background:var(--surface);border:1.5px solid transparent;cursor:pointer;min-width:0}
+.plz-m.on{border-color:var(--tint)}.plz-m input{width:22px;height:22px;margin-top:1px;flex:none}
+.plz-mb{display:flex;flex-direction:column;gap:2px;min-width:0}.plz-mb b{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plz-mb small{overflow-wrap:anywhere}.plz-note{color:var(--warn)}
+.plz-custom{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.plz-custom label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600;flex:1 1 150px;min-width:0}
+.plz-custom select{flex:1 1 150px;min-width:0}
+.plz-remind{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.plz-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px}.plz-row+.plz-row{border-top:1px solid var(--line)}
+.plz-over .plz-row{border-radius:var(--r-md);background:var(--surface2);margin-bottom:6px}.plz-over .plz-row+.plz-row{border-top:0}
+.plz-row.today,.plz-row.overdue{box-shadow:inset 3px 0 0 var(--warn)}
+.plz-ic{flex:none;display:inline-grid;place-items:center;width:34px}.plz-main{flex:1 1 140px;min-width:0;display:flex;flex-direction:column}.plz-main b{overflow-wrap:anywhere}
+.plz-acts{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}.bad-t{color:var(--bad)!important}
+.plz-start{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.plz-start p{margin:0}.plz-cropbtn{align-self:flex-start;margin-top:8px}
+.plz-invite{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.plz-invite p{margin:0}
+.plz-home .plz-row{background:none}
+.plz-how p{margin:0 0 8px}.plz-src{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.plz-src li{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plz-src a{overflow-wrap:anywhere;min-width:0}

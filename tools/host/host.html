@@ -1,7 +1,6 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testhost 2.8</title>
-<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"light"</script><link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext7.css" id="ext7"></head>
-<body><div id="app"></div>
-<script>(function(){var q=new URLSearchParams(location.search);window.__admin=q.get('admin')==='1';window.__failLog=q.get('faillog')==='1';window.__noRead=q.get('noread')==='1';window.__saveCrop=q.get('saver')==='1';window.__noPrefs=q.get('noprefs')==='1';})();</script>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testhost 2.9</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("mv.theme")||"light"</script><link rel="stylesheet" href="/tools/host/host.css"><link rel="stylesheet" href="/css/ext8.css" id="ext8"></head>
+<body><div id="app"></div><script>(function(){var q=new URLSearchParams(location.search);window.__today=q.get('today')||null;if(q.get('bare')==='1'){window.__bare=1}})();</script>
 <script src="/tools/host/stub.js"></script>
-<script src="/js/version.js"></script><script src="/js/i18n9.js"></script><script src="/js/crops-extra.js"></script><script src="/js/sources-extra.js"></script><script src="/js/contrib.js"></script>
-<script>MV.store.loadPublic().then(function(){ if(MV.extra) MV.extra.inject(); MV.render(); });</script></body></html>
+<script>if(!window.__bare){document.write('<script src="/js/i18n11.js"><\/script><script src="/js/planner.js"><\/script>')}</script>
+<script>document.addEventListener('DOMContentLoaded',function(){MV.render()})</script></body></html>

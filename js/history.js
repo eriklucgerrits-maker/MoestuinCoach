@@ -2,6 +2,9 @@
    Notities bestaan in nl en en; in Deutsch, Français en Español wordt de Engelse tekst getoond. */
 window.MV = window.MV || {};
 MV.HISTORY = [
+  { v: '2.9.0', date: '2026-12-17',
+    nl: ['Nieuw: Zaaiplanner. Plan wat je later wilt kweken: de app adviseert zaai- en plantmomenten, je kiest er een of meer, en je krijgt een herinnering.', 'Per gewas kies je meerdere plekken: volle grond, kas en bak of pot. De kas begint in het voorjaar ongeveer vier weken eerder.', 'Herinneringen op Home en als agenda-bestand (.ics) met meldingen buiten de app.'],
+    en: ['New: Sowing planner. Plan what you want to grow later: the app advises sowing and planting moments, you choose one or more, and you get a reminder.', 'Per crop you choose several places: open ground, greenhouse and raised bed or pot. The greenhouse starts about four weeks earlier in spring.', 'Reminders on Home and as a calendar file (.ics) with notifications outside the app.'] },
   { v: '2.8.1', date: '2026-12-16',
     nl: ['Tekstcontrole: fout-alarmen weggehaald (hashtags, technische namen, gewassen die je als plant koopt) en bij de planning-waarschuwingen staat nu wat de bronnen zeggen.', '“Plantendokter” in het plantlogboek heet nu “Planten scanner”.', 'Nieuw in de Tekstcontrole: de knop “Kopieer ontbrekende vertalingen”.'],
     en: ['Text check: false alarms removed (hashtags, technical names, crops you buy as plants) and the planning warnings now say what the sources say.', '“Plant doctor” in the plant log is now “Plant scanner”.', 'New in the Text check: the “Copy missing translations” button.'] },

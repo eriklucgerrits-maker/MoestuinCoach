@@ -1,0 +1,29 @@
+/* ext13.css - versie 2.9.6: vernieuwde rondleiding. Gebruikt de variabelen en klassen uit app.css (kleuren, afrondingen); eigen namen beginnen met tr3- zodat ze niets raken. */
+.tr3-ov{position:fixed;inset:0;z-index:400;background:transparent;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+.tr3-ov.nohole{background:rgba(8,14,10,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.tr3-ov.nohole .tr3-hole{display:none}
+/* de spotlight: een gat in de verduistering, met een lichte rand; beweegt zacht van stap naar stap */
+.tr3-hole{position:fixed;border-radius:18px;pointer-events:none;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 200vmax rgba(8,14,10,.62);transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease}
+.tr3-sat,.tr3-sab{position:absolute;left:0;width:0;pointer-events:none}.tr3-sat{top:0;height:env(safe-area-inset-top,0px)}.tr3-sab{bottom:0;height:env(safe-area-inset-bottom,0px)}
+.tr3-card{position:fixed;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:18px 20px 16px;border-radius:26px;background:var(--surface,#fff);color:var(--text,#1B241D);border:1px solid var(--line,rgba(0,0,0,.08));box-shadow:0 24px 60px rgba(0,0,0,.38);max-height:calc(100dvh - 24px);overflow:auto;outline:0;animation:tr3-in .22s ease both}
+.tr3-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}
+.tr3-count{font-size:.78rem;font-weight:700;color:var(--muted,#66716A);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr3-dots{display:flex;align-items:center;gap:5px;min-width:0}.tr3-dots i{display:block;width:6px;height:6px;border-radius:99px;background:var(--line,rgba(0,0,0,.2));flex:none;transition:width .25s ease,background .25s ease}
+.tr3-dots i.done{background:color-mix(in srgb,var(--tint,#3B7A50) 45%,transparent)}.tr3-dots i.on{width:20px;background:var(--tint,#3B7A50)}
+.tr3-title{margin:0;font-size:1.2rem;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.tr3-text{margin:0;font-size:.97rem;line-height:1.5;color:var(--text,#1B241D);opacity:.92;overflow-wrap:anywhere}
+.tr3-btns{display:flex;align-items:center;gap:8px;margin-top:10px}.tr3-sp{flex:1 1 auto}
+.tr3-btns button{min-height:44px;padding:0 16px;border:0;border-radius:999px;font:inherit;font-size:.93rem;font-weight:700;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.tr3-btns button[hidden]{display:none}
+.tr3-skip{background:transparent;color:var(--muted,#66716A);padding:0 4px!important}
+.tr3-back{background:var(--tint-soft,rgba(59,122,80,.14));color:var(--tint,#3B7A50)}
+.tr3-next{background:var(--tint,#3B7A50);color:var(--on-tint,#fff)}
+.tr3-btns button:focus-visible{outline:2px solid var(--tint,#3B7A50);outline-offset:2px}
+.tr3-btns button:active{transform:scale(.97)}
+.tr3-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes tr3-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+/* bij weinig ruimte of een lange tekst: de hoofdknop bovenaan over de volle breedte, Terug en Overslaan eronder (klasse tr3-stack wordt door het script gezet als de knoppen niet passen) */
+.tr3-stack .tr3-btns{flex-wrap:wrap}.tr3-stack .tr3-sp{display:none}.tr3-stack .tr3-next{flex:1 1 100%;order:-1}.tr3-stack .tr3-back,.tr3-stack .tr3-skip{flex:1 1 40%}
+@media (prefers-reduced-motion:reduce){.tr3-hole,.tr3-dots i{transition:none}.tr3-card{animation:none}}
+/* tijdens de rondleiding scrollt de pagina erachter niet mee onder je vinger */
+html.tr3-on body{overscroll-behavior:contain}

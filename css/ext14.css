@@ -1,0 +1,62 @@
+/* ext14.css - versie 2.10.0: momenten-carrousel op Home, knop Instellingen op de plantpagina, het blad Instellingen en de prullenbak. Gebruikt de variabelen uit app.css. Eigen namen: pm-, ps-, mg-. */
+:root{--ph-dot:#C4704F}
+/* ============================================================ Home: komende zaai- en plantmomenten */
+.pm-title-wrap{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:100%}.pm-title-wrap h2{min-width:0}
+.pm-mini{position:relative;display:inline-flex;align-items:center;gap:1px;height:30px;padding:0 9px 0 6px;border-radius:999px;border:1.5px solid var(--ph-dot);background:transparent;color:var(--ph-dot);cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.pm-mini::before{content:"";position:absolute;inset:-8px -6px}   /* tikgebied ± 46 × 46 px zonder het knopje groter te maken */
+.pm-mini:hover,.pm-mini:focus-visible{background:color-mix(in srgb,var(--ph-dot) 16%,transparent)}.pm-mini:active{transform:scale(.96)}.pm-mini:focus-visible{outline:2px solid var(--ph-dot);outline-offset:2px}
+.pm-mini-cal{display:block;flex:none}.pm-mini-plus{font:700 17px/1 system-ui,-apple-system,sans-serif;margin:-1px 0 0 1px}
+.pm-sec .sec-head{flex-wrap:wrap;row-gap:4px}.pm-sec .sec-head>.btn{white-space:nowrap;margin-left:auto;min-height:44px}
+.pm-wrap{position:relative;min-width:0}
+.pm-row{position:relative;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 0 6px;align-items:stretch}
+.pm-row::-webkit-scrollbar{display:none}
+.pm-card{flex:none;width:232px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-lg);background:var(--surface);color:var(--text);box-shadow:var(--shadow);box-sizing:border-box;min-width:0}
+.pm-top{display:flex;align-items:center;gap:10px;min-width:0}.pm-ic{flex:none;display:inline-grid;place-items:center;width:34px;height:34px}
+.pm-name{font-size:1rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-chip{align-self:flex-start;min-height:26px}
+.pm-chip.pm-hot{background:color-mix(in srgb,var(--ph-dot) 20%,transparent);color:var(--ph-dot)}
+.pm-overdue,.pm-today{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ph-dot) 70%,transparent),var(--shadow)}
+.pm-date{font-size:1.3rem;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.pm-sub{font-size:.84rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.pm-until{font-size:.82rem;font-weight:650;color:var(--warn)}
+.pm-acts{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.pm-acts .btn{min-height:44px}.pm-go{flex:1 1 auto;white-space:nowrap}.pm-more{flex:none}
+/* pijltjes: alleen met een muis en alleen als de rij rondloopt */
+.pm-arrow{display:none}
+@media (hover:hover) and (pointer:fine){
+  .pm-looping .pm-arrow{display:grid;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:0;transition:opacity .2s}
+  .pm-prev{left:6px}.pm-next{right:6px}
+  .pm-wrap:hover .pm-arrow,.pm-wrap:focus-within .pm-arrow{opacity:1}
+}
+.pm-sheet .pm-danger b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.pm-mini,.pm-arrow{transition:none}}
+/* ============================================================ plantpagina: knop Instellingen */
+.ph-title{flex-wrap:wrap}
+.ps-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2,transparent);color:var(--text);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-left:4px}
+.ps-btn:hover{border-color:var(--tint);color:var(--tint)}.ps-btn:focus-visible{outline:2px solid var(--tint);outline-offset:2px}.ps-btn:active{transform:scale(.97)}
+.ps-ic{flex:none;display:block}
+@media (max-width:359px){.ps-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ps-btn{padding:0 12px}}
+/* ============================================================ het blad Instellingen */
+.ps-sheet .sheet-body{max-height:66dvh}
+.ps-form{display:flex;flex-direction:column;gap:14px}
+.ps-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.ps-form small{font-weight:400}
+.ps-mgroup{display:flex;flex-direction:column;gap:8px}.ps-ml{font-weight:600;font-size:.9rem}
+.ps-methods{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:480px){.ps-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ps-opt{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;min-height:48px;padding:10px 14px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:600}
+.ps-opt input{width:20px;height:20px;flex:none;margin:0}.ps-opt:has(input:checked){border-color:var(--tint);background:var(--tint-soft)}
+.ps-err{margin:0}
+.ps-sheet .group .row{min-height:52px}.ps-danger b,.ps-danger{color:var(--bad)}.ps-off{opacity:.55}
+/* prullenbak */
+.ps-trl{display:flex;flex-direction:column;gap:10px}
+.ps-tr{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface2)}
+.ps-tr-main{display:flex;flex-direction:column;gap:3px;min-width:0}.ps-tr-main b{overflow-wrap:anywhere}.ps-tr-main small{overflow-wrap:anywhere}
+.ps-tr-acts{display:flex;gap:8px;flex-wrap:wrap}.ps-tr-acts .btn{min-height:44px}
+.ps-trashlink{align-self:center;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ps-trashlink:hover{color:var(--tint)}
+/* ============================================================ registratie: melding onder het e-mailveld */
+.mg-msg{display:block;margin:6px 2px 0;color:var(--bad);font-size:.86rem;font-weight:600;line-height:1.35}
+input[aria-invalid=true]{border-color:var(--bad)!important}
+/* een verborgen foutvak blijft verborgen, ook al maakt .note van de app er een flex-blok van */
+.ps-err[hidden],.mg-msg[hidden]{display:none!important}

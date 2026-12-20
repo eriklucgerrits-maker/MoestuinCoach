@@ -2,9 +2,9 @@
    LET OP: de eerste 'v:' in dit bestand moet het versienummer zijn (de updatecontrole leest die). De volledige geschiedenis staat in js/history.js. */
 window.MV = window.MV || {};
 MV.VERSION = {
-  v: '2.9.6', date: '2026-12-17',
+  v: '2.10.0', date: '2026-12-20',
   notes: {
-    nl: ['Vernieuwde rondleiding: 11 korte stappen over Home, je plantvriendjes, de Zaaiplanner, het menu, de Planten scanner en je profiel. De spotlight wijst nu altijd het juiste aan.', 'Je start de rondleiding opnieuw via Profiel. Tijdens de rondleiding kun je met de pijltjestoetsen bladeren en met Escape sluiten.'],
-    en: ['Refreshed tour: 11 short steps about Home, your plant friends, the Sowing planner, the menu, the Plant scanner and your profile. The spotlight now always points at the right thing.', 'You restart the tour from Profile. During the tour you can page with the arrow keys and close with Escape.']
+    nl: ['Home: de komende zaai- en plantmomenten staan nu in een carrousel (zoals Mijn plantvriendjes), met een klein plus-knopje om er nog een te plannen.', 'Plantpagina: nieuwe knop Instellingen. Daar pas je naam, methode, startdatum en de datum van afgeronde stappen aan, rond je een plant af of verwijder je hem, en je kunt wijzigingen ongedaan maken en verwijderde planten 60 dagen herstellen.', 'Registreren met een bedrijfsmailadres is niet meer toegestaan.'],
+    en: ['Home: upcoming sowing and planting moments are now in a carousel (like My plant friends), with a small plus button to plan another one.', 'Plant page: new Settings button. Change name, method, start date and the date of finished steps, finish or delete a plant, undo changes and restore deleted plants for 60 days.', 'Registering with a company email address is no longer allowed.']
   }
 };
